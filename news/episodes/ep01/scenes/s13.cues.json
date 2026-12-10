@@ -1,0 +1,60 @@
+{
+ "duration": 21.5,
+ "voice": {
+  "file": "../voice.ogg",
+  "from": 735.0,
+  "vol": 1.0
+ },
+ "cues": [
+  {
+   "file": "whooshes/whoosh-slow-medium.wav",
+   "at": 0.1,
+   "vol": 0.45
+  },
+  {
+   "file": "pops/pop-medium-in.wav",
+   "at": 4.4,
+   "vol": 0.3
+  },
+  {
+   "file": "pops/pop-medium-in.wav",
+   "at": 5.4,
+   "vol": 0.3
+  },
+  {
+   "file": "foley/foley-card-slide.wav",
+   "at": 7.2,
+   "vol": 0.4
+  },
+  {
+   "file": "tones/tone-ding-mid.wav",
+   "at": 8.0,
+   "vol": 0.3
+  },
+  {
+   "file": "digital/digital-denied.wav",
+   "at": 11.9,
+   "vol": 0.3
+  },
+  {
+   "file": "whooshes/whoosh-slow-medium.wav",
+   "at": 14.6,
+   "vol": 0.4
+  },
+  {
+   "file": "tones/tone-ding-low.wav",
+   "at": 16.1,
+   "vol": 0.3
+  },
+  {
+   "file": "whooshes/whoosh-medium-soft.wav",
+   "at": 17.9,
+   "vol": 0.35
+  },
+  {
+   "file": "pops/pop-medium-in.wav",
+   "at": 19.4,
+   "vol": 0.3
+  }
+ ]
+}

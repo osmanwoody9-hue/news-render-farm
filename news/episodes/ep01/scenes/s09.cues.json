@@ -1,0 +1,20 @@
+{
+  "duration": 88.6,
+  "voice": {"file": "../voice.ogg", "from": 469.8, "vol": 1.0},
+  "cues": [
+    {"file": "whooshes/whoosh-slow-medium.wav", "at": 0.15, "vol": 0.55},
+    {"file": "foley/foley-fabric-slide.wav", "at": 0.5, "vol": 0.25, "dur": 10.0, "fout": 2.0},
+    {"file": "writing-and-drawing/writing-pen-draw.wav", "at": 9.0, "vol": 0.3},
+    {"file": "everyday-props/props-page-turn.wav", "at": 15.0, "vol": 0.6},
+    {"file": "interface/click-tap-firm.wav", "at": 34.3, "vol": 0.7},
+    {"file": "whooshes/whoosh-fast-medium.wav", "at": 39.4, "vol": 0.5},
+    {"file": "digital/digital-blip-clear.wav", "at": 41.0, "vol": 0.35},
+    {"file": "risers-and-fallers/riser-2s-soft.wav", "at": 41.5, "vol": 0.3},
+    {"file": "whooshes/whoosh-medium-soft.wav", "at": 67.0, "vol": 0.5},
+    {"file": "whooshes/whoosh-fast-medium.wav", "at": 70.4, "vol": 0.7},
+    {"file": "tones/tone-ding-high.wav", "at": 78.5, "vol": 0.5},
+    {"file": "tones/tone-ding-high.wav", "at": 80.5, "vol": 0.5},
+    {"file": "shimmers/shimmer-medium-soft.wav", "at": 85.0, "vol": 0.3},
+    {"file": "risers-and-fallers/faller-2s-soft.wav", "at": 86.0, "vol": 0.25}
+  ]
+}

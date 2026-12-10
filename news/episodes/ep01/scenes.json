@@ -1,0 +1,111 @@
+{
+ "_note": "t0/t1 بالثواني في voice.ogg. المشاهد 11-15 من توقيت Whisper المحلي (large-v3، نوافذ متداخلة). حدود مشهد 11 اتحركت من 599.2 لـ 597.5 لأن ذيل s09.json/s10.json (Gemini) متأخر ~1.7-3 ثواني عن الصوت الحقيقي (متأكد بمقارنة طاقة الصوت وحدود مقاطع النص)؛ وذيل مشهد 10 نفسه في s10.json متأخر بنفس المقدار، فاللقطات الأخيرة في s10.js غالباً متأخرة ~2 ثانية عن الصوت.",
+ "scenes": [
+  {
+   "scene": 1,
+   "t0": 0,
+   "t1": 66.6,
+   "duration": 66.6,
+   "words": "words/s01.json"
+  },
+  {
+   "scene": 2,
+   "t0": 66.6,
+   "t1": 142.1,
+   "duration": 75.5,
+   "words": "words/s01.json"
+  },
+  {
+   "scene": 3,
+   "t0": 142.1,
+   "t1": 220.9,
+   "duration": 78.8,
+   "words": "words/s03.json"
+  },
+  {
+   "scene": 4,
+   "t0": 220.9,
+   "t1": 272.3,
+   "duration": 51.4,
+   "words": "words/s03.json"
+  },
+  {
+   "scene": 5,
+   "t0": 272.3,
+   "t1": 310.4,
+   "duration": 38.1,
+   "words": "words/s03.json"
+  },
+  {
+   "scene": 6,
+   "t0": 310.4,
+   "t1": 345.6,
+   "duration": 35.2,
+   "words": "words/s06.json"
+  },
+  {
+   "scene": 7,
+   "t0": 345.4,
+   "t1": 441.2,
+   "duration": 95.8,
+   "words": "words/s07.json"
+  },
+  {
+   "scene": 8,
+   "t0": 441.2,
+   "t1": 469.8,
+   "duration": 28.6,
+   "words": "words/s08.json"
+  },
+  {
+   "scene": 9,
+   "t0": 469.8,
+   "t1": 555.6,
+   "duration": 85.8,
+   "words": "words/s09.json",
+   "_trim": "فيديو مشهد 9 المرندر طوله 88.6 — يتقص عند 85.8 في التجميع (سكوت 555.04-556.2 ثم «النهاردة» بتاعة مشهد 10)"
+  },
+  {
+   "scene": 10,
+   "t0": 555.6,
+   "t1": 597.5,
+   "duration": 41.9,
+   "words": "words/s10.json"
+  },
+  {
+   "scene": 11,
+   "t0": 597.5,
+   "t1": 711.0,
+   "duration": 113.5,
+   "words": "words/s11.json"
+  },
+  {
+   "scene": 12,
+   "t0": 711.0,
+   "t1": 735.0,
+   "duration": 24.0,
+   "words": "words/s12.json"
+  },
+  {
+   "scene": 13,
+   "t0": 735.0,
+   "t1": 756.5,
+   "duration": 21.5,
+   "words": "words/s13.json"
+  },
+  {
+   "scene": 14,
+   "t0": 756.5,
+   "t1": 834.3,
+   "duration": 77.8,
+   "words": "words/s14.json"
+  },
+  {
+   "scene": 15,
+   "t0": 834.3,
+   "t1": 842.6,
+   "duration": 8.3,
+   "words": "words/s15.json"
+  }
+ ]
+}

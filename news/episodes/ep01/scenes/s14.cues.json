@@ -1,0 +1,137 @@
+{
+ "duration": 77.8,
+ "voice": {
+  "file": "../voice.ogg",
+  "from": 756.5,
+  "vol": 1.0
+ },
+ "cues": [
+  {
+   "file": "whooshes/whoosh-slow-medium.wav",
+   "at": 0.1,
+   "vol": 0.4
+  },
+  {
+   "file": "pops/pop-medium-in.wav",
+   "at": 2.8,
+   "vol": 0.3
+  },
+  {
+   "file": "tones/tone-ding-low.wav",
+   "at": 5.6,
+   "vol": 0.3
+  },
+  {
+   "file": "booms-and-bass/bass-rumble-medium.wav",
+   "at": 9.3,
+   "vol": 0.2,
+   "fin": 1,
+   "dur": 5
+  },
+  {
+   "file": "whooshes/whoosh-medium-soft.wav",
+   "at": 18.6,
+   "vol": 0.3
+  },
+  {
+   "file": "pops/pop-medium-in.wav",
+   "at": 20.6,
+   "vol": 0.25
+  },
+  {
+   "file": "pops/pop-medium-in.wav",
+   "at": 22.0,
+   "vol": 0.25
+  },
+  {
+   "file": "pops/pop-medium-in.wav",
+   "at": 24.0,
+   "vol": 0.25
+  },
+  {
+   "file": "pops/pop-medium-in.wav",
+   "at": 29.1,
+   "vol": 0.25
+  },
+  {
+   "file": "whooshes/whoosh-slow-medium.wav",
+   "at": 31.6,
+   "vol": 0.35
+  },
+  {
+   "file": "pops/pop-medium-in.wav",
+   "at": 32.3,
+   "vol": 0.3
+  },
+  {
+   "file": "foley/foley-card-slide.wav",
+   "at": 37.8,
+   "vol": 0.35
+  },
+  {
+   "file": "impacts/impact-deep-soft.wav",
+   "at": 41.9,
+   "vol": 0.45
+  },
+  {
+   "file": "pops/pop-medium-in.wav",
+   "at": 46.0,
+   "vol": 0.3
+  },
+  {
+   "file": "pops/pop-medium-in.wav",
+   "at": 46.6,
+   "vol": 0.3
+  },
+  {
+   "file": "pops/pop-medium-in.wav",
+   "at": 47.2,
+   "vol": 0.3
+  },
+  {
+   "file": "whooshes/whoosh-slow-medium.wav",
+   "at": 49.6,
+   "vol": 0.35
+  },
+  {
+   "file": "tones/tone-ding-mid.wav",
+   "at": 56.0,
+   "vol": 0.3
+  },
+  {
+   "file": "pops/pop-medium-in.wav",
+   "at": 57.8,
+   "vol": 0.28
+  },
+  {
+   "file": "pops/pop-medium-in.wav",
+   "at": 59.6,
+   "vol": 0.28
+  },
+  {
+   "file": "pops/pop-medium-in.wav",
+   "at": 62.6,
+   "vol": 0.28
+  },
+  {
+   "file": "whooshes/whoosh-slow-medium.wav",
+   "at": 65.2,
+   "vol": 0.35
+  },
+  {
+   "file": "impacts/impact-deep-soft.wav",
+   "at": 68.6,
+   "vol": 0.45
+  },
+  {
+   "file": "shimmers/shimmer-medium-soft.wav",
+   "at": 71.6,
+   "vol": 0.3
+  },
+  {
+   "file": "tones/tone-ding-low.wav",
+   "at": 75.0,
+   "vol": 0.3
+  }
+ ]
+}

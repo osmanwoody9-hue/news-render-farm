@@ -1,0 +1,144 @@
+{
+ "duration": 41.9,
+ "voice": {
+  "file": "../voice.ogg",
+  "from": 555.6,
+  "vol": 1.0
+ },
+ "cues": [
+  {
+   "syn": "waves",
+   "at": 0,
+   "dur": 41.9,
+   "vol": 0.22,
+   "fin": 2,
+   "fout": 3
+  },
+  {
+   "file": "whooshes/whoosh-slow-soft.wav",
+   "at": 0.3,
+   "vol": 0.3,
+   "rate": 0.7,
+   "lp": 800
+  },
+  {
+   "file": "risers-and-fallers/riser-2s-soft.wav",
+   "at": 3.42,
+   "vol": 0.4,
+   "fin": 0.5
+  },
+  {
+   "file": "whooshes/whoosh-fast-hard.wav",
+   "at": 4.82,
+   "vol": 0.6,
+   "rate": 1.3
+  },
+  {
+   "file": "impacts/impact-heavy-firm.wav",
+   "at": 5.42,
+   "vol": 1.0
+  },
+  {
+   "file": "booms-and-bass/boom-hit-strong.wav",
+   "at": 5.42,
+   "vol": 0.85,
+   "lp": 300
+  },
+  {
+   "file": "everyday-props/props-splash.wav",
+   "at": 5.4399999999999995,
+   "vol": 0.9
+  },
+  {
+   "file": "impacts/impact-medium-hard.wav",
+   "at": 5.54,
+   "vol": 0.6
+  },
+  {
+   "syn": "ring",
+   "at": 5.42,
+   "dur": 2.5,
+   "vol": 0.5,
+   "fout": 1.5
+  },
+  {
+   "file": "cinematic-hits/cinematic-metal-big.wav",
+   "at": 5.87,
+   "vol": 0.35,
+   "rate": 0.4,
+   "lp": 1200
+  },
+  {
+   "file": "foley/foley-card-slide.wav",
+   "at": 8.8,
+   "vol": 0.4
+  },
+  {
+   "file": "digital/digital-blip-clear.wav",
+   "at": 13.2,
+   "vol": 0.35
+  },
+  {
+   "file": "pops/pop-medium-in.wav",
+   "at": 13.3,
+   "vol": 0.4
+  },
+  {
+   "file": "whooshes/whoosh-medium-soft.wav",
+   "at": 17.8,
+   "vol": 0.4
+  },
+  {
+   "file": "tones/tone-ding-mid.wav",
+   "at": 18.8,
+   "vol": 0.3
+  },
+  {
+   "file": "digital/digital-denied.wav",
+   "at": 22.6,
+   "vol": 0.25
+  },
+  {
+   "file": "pops/pop-medium-in.wav",
+   "at": 22.98,
+   "vol": 0.35
+  },
+  {
+   "file": "pops/pop-medium-in.wav",
+   "at": 24.2,
+   "vol": 0.35
+  },
+  {
+   "file": "pops/pop-medium-in.wav",
+   "at": 25.5,
+   "vol": 0.35
+  },
+  {
+   "file": "risers-and-fallers/riser-1s-soft.wav",
+   "at": 27.6,
+   "vol": 0.3
+  },
+  {
+   "file": "booms-and-bass/bass-rumble-medium.wav",
+   "at": 28.3,
+   "vol": 0.22,
+   "fin": 1,
+   "dur": 8
+  },
+  {
+   "file": "whooshes/whoosh-slow-medium.wav",
+   "at": 28.4,
+   "vol": 0.35
+  },
+  {
+   "file": "shimmers/shimmer-medium-soft.wav",
+   "at": 34.6,
+   "vol": 0.25
+  },
+  {
+   "file": "tones/tone-ding-low.wav",
+   "at": 39.3,
+   "vol": 0.3
+  }
+ ]
+}

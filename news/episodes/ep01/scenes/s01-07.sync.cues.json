@@ -1,0 +1,1057 @@
+{
+ "duration": 441.2,
+ "voice": {
+  "file": "../voice.ogg",
+  "from": 0,
+  "vol": 1.0
+ },
+ "cues": [
+  {
+   "file": "whooshes/whoosh-slow-medium.wav",
+   "at": 0.074,
+   "vol": 0.5
+  },
+  {
+   "file": "risers-and-fallers/riser-2s-soft.wav",
+   "at": 0.372,
+   "vol": 0.3,
+   "fin": 1.5
+  },
+  {
+   "file": "digital/digital-blip-clear.wav",
+   "at": 2.155,
+   "vol": 0.4
+  },
+  {
+   "file": "whooshes/whoosh-medium-soft.wav",
+   "at": 2.613,
+   "vol": 0.45
+  },
+  {
+   "file": "impacts/impact-light-firm.wav",
+   "at": 4.26,
+   "vol": 0.6
+  },
+  {
+   "file": "digital/digital-scan-subtle.wav",
+   "at": 4.523,
+   "vol": 0.25
+  },
+  {
+   "file": "whooshes/whoosh-fast-soft.wav",
+   "at": 9.795,
+   "vol": 0.5
+  },
+  {
+   "file": "impacts/impact-heavy-firm.wav",
+   "at": 10.899,
+   "vol": 0.85
+  },
+  {
+   "file": "booms-and-bass/bass-sub-drop-medium.wav",
+   "at": 11.309,
+   "vol": 0.7,
+   "lp": 300
+  },
+  {
+   "file": "digital/digital-denied.wav",
+   "at": 14.047,
+   "vol": 0.3
+  },
+  {
+   "file": "risers-and-fallers/faller-1s-soft.wav",
+   "at": 16.072,
+   "vol": 0.4
+  },
+  {
+   "file": "interface/click-tap-firm.wav",
+   "at": 16.94,
+   "vol": 0.5
+  },
+  {
+   "file": "pops/pop-medium-in.wav",
+   "at": 17.127,
+   "vol": 0.35
+  },
+  {
+   "file": "whooshes/whoosh-slow-soft.wav",
+   "at": 19.005,
+   "vol": 0.4
+  },
+  {
+   "file": "foley/foley-card-slide.wav",
+   "at": 34.16,
+   "vol": 0.45
+  },
+  {
+   "file": "ambience/room-tone-quiet.wav",
+   "at": 34.298,
+   "vol": 0.2,
+   "dur": 30,
+   "fin": 2,
+   "fout": 2
+  },
+  {
+   "file": "writing-and-drawing/writing-pen-draw.wav",
+   "at": 36.587,
+   "vol": 0.25
+  },
+  {
+   "file": "digital/digital-blip-subtle.wav",
+   "at": 36.994,
+   "vol": 0.3
+  },
+  {
+   "file": "writing-and-drawing/writing-pen-draw.wav",
+   "at": 41.318,
+   "vol": 0.25
+  },
+  {
+   "file": "digital/digital-process-subtle.wav",
+   "at": 41.758,
+   "vol": 0.25
+  },
+  {
+   "file": "pops/pop-medium-in.wav",
+   "at": 48.566,
+   "vol": 0.4
+  },
+  {
+   "file": "whooshes/whoosh-medium-soft.wav",
+   "at": 49.199,
+   "vol": 0.45
+  },
+  {
+   "file": "shimmers/shimmer-medium-soft.wav",
+   "at": 49.934,
+   "vol": 0.25
+  },
+  {
+   "file": "tones/tone-ding-low.wav",
+   "at": 56.506,
+   "vol": 0.3
+  },
+  {
+   "file": "risers-and-fallers/faller-2s-soft.wav",
+   "at": 57.041,
+   "vol": 0.3,
+   "fout": 2
+  },
+  {
+   "file": "whooshes/whoosh-slow-medium.wav",
+   "at": 59.154,
+   "vol": 0.55
+  },
+  {
+   "file": "risers-and-fallers/faller-2s-soft.wav",
+   "at": 59.892,
+   "vol": 0.25
+  },
+  {
+   "file": "impacts/impact-heavy-firm.wav",
+   "at": 61.246,
+   "vol": 0.6
+  },
+  {
+   "syn": "waves",
+   "at": 61.617,
+   "dur": 20,
+   "vol": 0.25,
+   "fin": 2,
+   "fout": 2
+  },
+  {
+   "file": "digital/digital-scan-subtle.wav",
+   "at": 66.877,
+   "vol": 0.3
+  },
+  {
+   "file": "digital/digital-blip-clear.wav",
+   "at": 71.684,
+   "vol": 0.35
+  },
+  {
+   "file": "data/data-countup-medium.wav",
+   "at": 69.936,
+   "vol": 0.4
+  },
+  {
+   "file": "data/data-countup-medium.wav",
+   "at": 70.621,
+   "vol": 0.4
+  },
+  {
+   "file": "pops/pop-medium-in.wav",
+   "at": 75.279,
+   "vol": 0.45
+  },
+  {
+   "file": "whooshes/whoosh-medium-soft.wav",
+   "at": 77.96,
+   "vol": 0.5
+  },
+  {
+   "file": "impacts/impact-medium-firm.wav",
+   "at": 80.41,
+   "vol": 0.7
+  },
+  {
+   "file": "swishes-and-zips/zip-in-soft.wav",
+   "at": 82.545,
+   "vol": 0.35
+  },
+  {
+   "file": "digital/digital-denied.wav",
+   "at": 85.498,
+   "vol": 0.25
+  },
+  {
+   "file": "writing-and-drawing/writing-pen-draw.wav",
+   "at": 86.884,
+   "vol": 0.25
+  },
+  {
+   "file": "digital/digital-glitch-subtle.wav",
+   "at": 87.723,
+   "vol": 0.3
+  },
+  {
+   "file": "cinematic-hits/cinematic-drum-big.wav",
+   "at": 89.869,
+   "vol": 0.4,
+   "rate": 0.8
+  },
+  {
+   "file": "digital/digital-process-subtle.wav",
+   "at": 93.087,
+   "vol": 0.25
+  },
+  {
+   "file": "impacts/impact-light-soft.wav",
+   "at": 94.3,
+   "vol": 0.3
+  },
+  {
+   "file": "whooshes/whoosh-slow-soft.wav",
+   "at": 96.929,
+   "vol": 0.4
+  },
+  {
+   "file": "digital/digital-breach.wav",
+   "at": 99.65,
+   "vol": 0.35
+  },
+  {
+   "file": "pops/pop-medium-in.wav",
+   "at": 101.715,
+   "vol": 0.4
+  },
+  {
+   "file": "digital/digital-signal-drop.wav",
+   "at": 104.791,
+   "vol": 0.3
+  },
+  {
+   "file": "impacts/impact-deep-soft.wav",
+   "at": 106.228,
+   "vol": 0.4
+  },
+  {
+   "file": "digital/digital-denied.wav",
+   "at": 108.931,
+   "vol": 0.3
+  },
+  {
+   "file": "interface/click-toggle-off-soft.wav",
+   "at": 109.619,
+   "vol": 0.25
+  },
+  {
+   "file": "risers-and-fallers/faller-1s-soft.wav",
+   "at": 111.84,
+   "vol": 0.3
+  },
+  {
+   "file": "booms-and-bass/bass-rumble-long.wav",
+   "at": 114.043,
+   "vol": 0.35,
+   "fin": 1.5,
+   "fout": 2
+  },
+  {
+   "file": "tones/tone-ding-low.wav",
+   "at": 114.652,
+   "vol": 0.25
+  },
+  {
+   "file": "whooshes/whoosh-slow-medium.wav",
+   "at": 116.394,
+   "vol": 0.5
+  },
+  {
+   "file": "gen/footstep-1.wav",
+   "at": 116.967,
+   "vol": 0.35
+  },
+  {
+   "file": "gen/footstep-2.wav",
+   "at": 117.803,
+   "vol": 0.3
+  },
+  {
+   "file": "gen/footstep-1.wav",
+   "at": 118.988,
+   "vol": 0.28
+  },
+  {
+   "file": "risers-and-fallers/riser-2s-soft.wav",
+   "at": 119.212,
+   "vol": 0.25
+  },
+  {
+   "file": "pops/pop-medium-in.wav",
+   "at": 120.414,
+   "vol": 0.5
+  },
+  {
+   "file": "pops/pop-medium-in.wav",
+   "at": 120.925,
+   "vol": 0.5
+  },
+  {
+   "file": "pops/pop-medium-in.wav",
+   "at": 121.397,
+   "vol": 0.55
+  },
+  {
+   "file": "foley/foley-fabric-slide.wav",
+   "at": 121.661,
+   "vol": 0.4,
+   "dur": 3.0,
+   "fout": 1.0
+  },
+  {
+   "file": "impacts/impact-light-soft.wav",
+   "at": 129.696,
+   "vol": 0.4
+  },
+  {
+   "file": "digital/digital-denied.wav",
+   "at": 133.196,
+   "vol": 0.35
+  },
+  {
+   "file": "whooshes/whoosh-medium-soft.wav",
+   "at": 138.665,
+   "vol": 0.45
+  },
+  {
+   "file": "writing-and-drawing/writing-pen-draw.wav",
+   "at": 141.946,
+   "vol": 0.3
+  },
+  {
+   "file": "writing-and-drawing/writing-pencil-draw.wav",
+   "at": 145.884,
+   "vol": 0.25
+  },
+  {
+   "file": "foley/foley-card-slide.wav",
+   "at": 161.634,
+   "vol": 0.45
+  },
+  {
+   "file": "swishes-and-zips/zip-in-soft.wav",
+   "at": 161.634,
+   "vol": 0.35
+  },
+  {
+   "file": "writing-and-drawing/writing-pen-draw.wav",
+   "at": 171.477,
+   "vol": 0.25
+  },
+  {
+   "file": "writing-and-drawing/writing-pen-draw.wav",
+   "at": 173.446,
+   "vol": 0.25
+  },
+  {
+   "file": "writing-and-drawing/writing-pen-draw.wav",
+   "at": 174.54,
+   "vol": 0.25
+  },
+  {
+   "file": "writing-and-drawing/writing-pen-draw.wav",
+   "at": 176.946,
+   "vol": 0.25
+  },
+  {
+   "file": "whooshes/whoosh-slow-soft.wav",
+   "at": 184.486,
+   "vol": 0.4
+  },
+  {
+   "file": "pops/pop-medium-in.wav",
+   "at": 184.644,
+   "vol": 0.4
+  },
+  {
+   "file": "risers-and-fallers/riser-1s-soft.wav",
+   "at": 187.062,
+   "vol": 0.3
+  },
+  {
+   "file": "swishes-and-zips/swish-soft.wav",
+   "at": 188.308,
+   "vol": 0.35
+  },
+  {
+   "file": "swishes-and-zips/swish-soft.wav",
+   "at": 188.8,
+   "vol": 0.35
+  },
+  {
+   "file": "digital/digital-blip-clear.wav",
+   "at": 198.1,
+   "vol": 0.3
+  },
+  {
+   "file": "digital/digital-blip-clear.wav",
+   "at": 198.927,
+   "vol": 0.3
+  },
+  {
+   "file": "digital/digital-blip-clear.wav",
+   "at": 199.739,
+   "vol": 0.3
+  },
+  {
+   "file": "whooshes/whoosh-medium-medium.wav",
+   "at": 200.457,
+   "vol": 0.4
+  },
+  {
+   "file": "shimmers/shimmer-medium-soft.wav",
+   "at": 201.222,
+   "vol": 0.3
+  },
+  {
+   "file": "data/data-number-land.wav",
+   "at": 209.828,
+   "vol": 0.45
+  },
+  {
+   "file": "risers-and-fallers/faller-2s-soft.wav",
+   "at": 216.063,
+   "vol": 0.25
+  },
+  {
+   "file": "tones/tone-ding-mid.wav",
+   "at": 218.906,
+   "vol": 0.3
+  },
+  {
+   "syn": "waves",
+   "at": 116.674,
+   "dur": 78.0,
+   "vol": 0.15,
+   "fin": 2.0,
+   "fout": 3.0,
+   "lp": 400
+  },
+  {
+   "file": "whooshes/whoosh-slow-medium.wav",
+   "at": 220.961,
+   "vol": 0.5
+  },
+  {
+   "file": "everyday-props/props-page-turn.wav",
+   "at": 221.27,
+   "vol": 0.4
+  },
+  {
+   "file": "interface/click-latch-firm.wav",
+   "at": 223.11,
+   "vol": 0.6
+  },
+  {
+   "file": "digital/digital-blip-clear.wav",
+   "at": 223.95,
+   "vol": 0.35
+  },
+  {
+   "file": "pops/pop-medium-in.wav",
+   "at": 229.79,
+   "vol": 0.3
+  },
+  {
+   "file": "pops/pop-medium-in.wav",
+   "at": 230.236,
+   "vol": 0.3
+  },
+  {
+   "file": "pops/pop-medium-in.wav",
+   "at": 230.85,
+   "vol": 0.3
+  },
+  {
+   "file": "writing-and-drawing/writing-pen-tick.wav",
+   "at": 235.15,
+   "vol": 0.35
+  },
+  {
+   "file": "interface/click-toggle-on-firm.wav",
+   "at": 240.352,
+   "vol": 0.45
+  },
+  {
+   "file": "notifications/notification-success-soft.wav",
+   "at": 242.77,
+   "vol": 0.4
+  },
+  {
+   "file": "digital/digital-denied.wav",
+   "at": 244.7,
+   "vol": 0.35
+  },
+  {
+   "file": "mechanical/mechanical-latch-heavy.wav",
+   "at": 248.37,
+   "vol": 0.7
+  },
+  {
+   "file": "whooshes/whoosh-medium-soft.wav",
+   "at": 248.834,
+   "vol": 0.4
+  },
+  {
+   "file": "writing-and-drawing/writing-pen-draw.wav",
+   "at": 252.7,
+   "vol": 0.25
+  },
+  {
+   "file": "foley/foley-card-slide.wav",
+   "at": 255.542,
+   "vol": 0.4
+  },
+  {
+   "file": "interface/click-toggle-off-soft.wav",
+   "at": 258.29,
+   "vol": 0.3
+  },
+  {
+   "file": "pops/pop-medium-in.wav",
+   "at": 262.05,
+   "vol": 0.35
+  },
+  {
+   "file": "pops/pop-medium-in.wav",
+   "at": 263.33,
+   "vol": 0.3
+  },
+  {
+   "file": "pops/pop-medium-in.wav",
+   "at": 263.795,
+   "vol": 0.3
+  },
+  {
+   "file": "pops/pop-medium-in.wav",
+   "at": 264.47,
+   "vol": 0.3
+  },
+  {
+   "file": "shape-changes/transform-grow.wav",
+   "at": 265.24,
+   "vol": 0.5
+  },
+  {
+   "file": "whooshes/whoosh-slow-soft.wav",
+   "at": 268.05,
+   "vol": 0.45
+  },
+  {
+   "file": "risers-and-fallers/riser-2s-soft.wav",
+   "at": 268.536,
+   "vol": 0.25,
+   "fin": 1.0
+  },
+  {
+   "file": "whooshes/whoosh-slow-soft.wav",
+   "at": 271.595,
+   "vol": 0.45
+  },
+  {
+   "file": "booms-and-bass/bass-rumble-long.wav",
+   "at": 271.894,
+   "vol": 0.15,
+   "fin": 2.0,
+   "lp": 200
+  },
+  {
+   "file": "whooshes/whoosh-medium-soft.wav",
+   "at": 273.552,
+   "vol": 0.4
+  },
+  {
+   "file": "digital/digital-scan-subtle.wav",
+   "at": 276.775,
+   "vol": 0.25
+  },
+  {
+   "file": "pops/pop-medium-in.wav",
+   "at": 277.429,
+   "vol": 0.35
+  },
+  {
+   "file": "booms-and-bass/bass-sub-drop-medium.wav",
+   "at": 284.321,
+   "vol": 0.6,
+   "lp": 300
+  },
+  {
+   "file": "impacts/impact-deep-soft.wav",
+   "at": 284.337,
+   "vol": 0.45
+  },
+  {
+   "file": "gen/electric-spark.wav",
+   "at": 290.53,
+   "vol": 0.5
+  },
+  {
+   "file": "gen/electric-zap.wav",
+   "at": 290.703,
+   "vol": 0.35
+  },
+  {
+   "file": "writing-and-drawing/writing-pen-draw.wav",
+   "at": 291.351,
+   "vol": 0.25
+  },
+  {
+   "file": "whooshes/whoosh-slow-medium.wav",
+   "at": 301.959,
+   "vol": 0.4
+  },
+  {
+   "file": "digital/digital-process-subtle.wav",
+   "at": 305.871,
+   "vol": 0.25
+  },
+  {
+   "file": "pops/pop-medium-in.wav",
+   "at": 306.37,
+   "vol": 0.35
+  },
+  {
+   "file": "shimmers/shimmer-medium-soft.wav",
+   "at": 307.331,
+   "vol": 0.2
+  },
+  {
+   "file": "tones/tone-ding-low.wav",
+   "at": 309.353,
+   "vol": 0.25
+  },
+  {
+   "file": "whooshes/whoosh-slow-medium.wav",
+   "at": 310.392,
+   "vol": 0.55
+  },
+  {
+   "file": "risers-and-fallers/faller-2s-soft.wav",
+   "at": 311.931,
+   "vol": 0.25
+  },
+  {
+   "file": "impacts/impact-heavy-firm.wav",
+   "at": 313.162,
+   "vol": 0.8
+  },
+  {
+   "syn": "waves",
+   "at": 313.429,
+   "dur": 9.6,
+   "vol": 0.35,
+   "fin": 1.0,
+   "fout": 1.5
+  },
+  {
+   "file": "cinematic-hits/cinematic-metal-big.wav",
+   "at": 313.748,
+   "vol": 0.12,
+   "rate": 0.55,
+   "lp": 1800
+  },
+  {
+   "syn": "engine",
+   "at": 313.875,
+   "dur": 2.15,
+   "vol": 0.55
+  },
+  {
+   "file": "digital/digital-scan-subtle.wav",
+   "at": 314.374,
+   "vol": 0.3
+  },
+  {
+   "file": "digital/digital-blip-clear.wav",
+   "at": 315.456,
+   "vol": 0.35
+  },
+  {
+   "file": "booms-and-bass/bass-sub-drop-medium.wav",
+   "at": 315.617,
+   "vol": 1.0,
+   "lp": 260
+  },
+  {
+   "file": "booms-and-bass/boom-hit-strong.wav",
+   "at": 315.658,
+   "vol": 0.75
+  },
+  {
+   "file": "cinematic-hits/cinematic-thunder-big.wav",
+   "at": 315.901,
+   "vol": 0.85
+  },
+  {
+   "syn": "ring",
+   "at": 316.13,
+   "dur": 1.5,
+   "vol": 0.6
+  },
+  {
+   "file": "cinematic-hits/cinematic-metal-massive.wav",
+   "at": 316.467,
+   "vol": 0.3,
+   "rate": 0.7
+  },
+  {
+   "file": "gen/water-drops.wav",
+   "at": 316.835,
+   "vol": 0.5
+  },
+  {
+   "file": "everyday-props/props-splash.wav",
+   "at": 317.097,
+   "vol": 0.4
+  },
+  {
+   "file": "gen/fire-crackle.wav",
+   "at": 316.731,
+   "vol": 0.3,
+   "dur": 4.8,
+   "fout": 1.5
+  },
+  {
+   "file": "foley/foley-card-slide.wav",
+   "at": 319.351,
+   "vol": 0.45
+  },
+  {
+   "file": "whooshes/whoosh-medium-soft.wav",
+   "at": 321.502,
+   "vol": 0.5
+  },
+  {
+   "file": "digital/digital-process-subtle.wav",
+   "at": 323.268,
+   "vol": 0.25
+  },
+  {
+   "file": "writing-and-drawing/writing-pen-draw.wav",
+   "at": 326.026,
+   "vol": 0.25
+  },
+  {
+   "file": "impacts/impact-heavy-hard.wav",
+   "at": 329.132,
+   "vol": 0.75
+  },
+  {
+   "file": "digital/digital-denied.wav",
+   "at": 329.149,
+   "vol": 0.25
+  },
+  {
+   "file": "foley/foley-card-slide.wav",
+   "at": 330.05,
+   "vol": 0.45
+  },
+  {
+   "file": "swishes-and-zips/zip-in-soft.wav",
+   "at": 330.05,
+   "vol": 0.35
+  },
+  {
+   "file": "pops/pop-medium-in.wav",
+   "at": 331.93,
+   "vol": 0.4
+  },
+  {
+   "file": "pops/pop-medium-in.wav",
+   "at": 334.014,
+   "vol": 0.4
+  },
+  {
+   "file": "digital/digital-glitch-subtle.wav",
+   "at": 337.439,
+   "vol": 0.3
+  },
+  {
+   "file": "risers-and-fallers/riser-2s-soft.wav",
+   "at": 337.666,
+   "vol": 0.3
+  },
+  {
+   "file": "impacts/impact-deep-soft.wav",
+   "at": 339.314,
+   "vol": 0.55
+  },
+  {
+   "file": "booms-and-bass/bass-rumble-long.wav",
+   "at": 337.805,
+   "vol": 0.3,
+   "fin": 1.0
+  },
+  {
+   "file": "shimmers/shimmer-medium-soft.wav",
+   "at": 339.634,
+   "vol": 0.25
+  },
+  {
+   "file": "tones/tone-ding-low.wav",
+   "at": 341.367,
+   "vol": 0.25
+  },
+  {
+   "file": "whooshes/whoosh-slow-medium.wav",
+   "at": 345.775,
+   "vol": 0.5
+  },
+  {
+   "file": "risers-and-fallers/riser-2s-soft.wav",
+   "at": 346.6,
+   "vol": 0.3,
+   "fin": 2.0
+  },
+  {
+   "file": "writing-and-drawing/writing-pen-draw.wav",
+   "at": 349.373,
+   "vol": 0.4
+  },
+  {
+   "file": "pops/pop-medium-in.wav",
+   "at": 350.46,
+   "vol": 0.35
+  },
+  {
+   "file": "pops/pop-medium-in.wav",
+   "at": 352.273,
+   "vol": 0.35
+  },
+  {
+   "file": "pops/pop-medium-in.wav",
+   "at": 354.024,
+   "vol": 0.3
+  },
+  {
+   "file": "pops/pop-medium-in.wav",
+   "at": 355.903,
+   "vol": 0.3
+  },
+  {
+   "file": "pops/pop-medium-in.wav",
+   "at": 357.413,
+   "vol": 0.3
+  },
+  {
+   "file": "whooshes/whoosh-medium-soft.wav",
+   "at": 359.974,
+   "vol": 0.45
+  },
+  {
+   "file": "writing-and-drawing/writing-pen-draw.wav",
+   "at": 361.252,
+   "vol": 0.4
+  },
+  {
+   "file": "pops/pop-medium-in.wav",
+   "at": 364.729,
+   "vol": 0.35
+  },
+  {
+   "file": "pops/pop-medium-in.wav",
+   "at": 365.44,
+   "vol": 0.35
+  },
+  {
+   "file": "digital/digital-blip-clear.wav",
+   "at": 367.432,
+   "vol": 0.4
+  },
+  {
+   "file": "pops/pop-medium-in.wav",
+   "at": 367.568,
+   "vol": 0.3
+  },
+  {
+   "file": "pops/pop-medium-in.wav",
+   "at": 367.772,
+   "vol": 0.3
+  },
+  {
+   "file": "pops/pop-medium-in.wav",
+   "at": 367.931,
+   "vol": 0.3
+  },
+  {
+   "file": "pops/pop-medium-in.wav",
+   "at": 368.067,
+   "vol": 0.3
+  },
+  {
+   "file": "pops/pop-medium-in.wav",
+   "at": 368.203,
+   "vol": 0.3
+  },
+  {
+   "file": "pops/pop-medium-in.wav",
+   "at": 368.338,
+   "vol": 0.3
+  },
+  {
+   "file": "pops/pop-medium-in.wav",
+   "at": 368.464,
+   "vol": 0.3
+  },
+  {
+   "file": "pops/pop-medium-in.wav",
+   "at": 368.575,
+   "vol": 0.3
+  },
+  {
+   "file": "foley/foley-card-slide.wav",
+   "at": 373.38,
+   "vol": 0.4
+  },
+  {
+   "file": "impacts/impact-heavy-firm.wav",
+   "at": 384.204,
+   "vol": 0.6
+  },
+  {
+   "file": "digital/digital-denied.wav",
+   "at": 389.701,
+   "vol": 0.5
+  },
+  {
+   "file": "impacts/impact-heavy-firm.wav",
+   "at": 389.701,
+   "vol": 0.6
+  },
+  {
+   "file": "writing-and-drawing/writing-pen-draw.wav",
+   "at": 392.457,
+   "vol": 0.35
+  },
+  {
+   "file": "whooshes/whoosh-slow-medium.wav",
+   "at": 395.415,
+   "vol": 0.5
+  },
+  {
+   "file": "digital/digital-process-subtle.wav",
+   "at": 397.697,
+   "vol": 0.3
+  },
+  {
+   "file": "swishes-and-zips/zip-in-soft.wav",
+   "at": 396.622,
+   "vol": 0.35
+  },
+  {
+   "file": "swishes-and-zips/zip-in-soft.wav",
+   "at": 398.285,
+   "vol": 0.35
+  },
+  {
+   "file": "risers-and-fallers/riser-2s-soft.wav",
+   "at": 404.344,
+   "vol": 0.25,
+   "fin": 1.5
+  },
+  {
+   "file": "impacts/impact-heavy-hard.wav",
+   "at": 411.354,
+   "vol": 0.7
+  },
+  {
+   "file": "cinematic-hits/cinematic-thunder-big.wav",
+   "at": 411.354,
+   "vol": 0.4,
+   "rate": 0.7
+  },
+  {
+   "file": "foley/foley-card-slide.wav",
+   "at": 413.425,
+   "vol": 0.45
+  },
+  {
+   "file": "foley/foley-card-slide.wav",
+   "at": 414.909,
+   "vol": 0.45
+  },
+  {
+   "file": "shimmers/shimmer-medium-soft.wav",
+   "at": 417.41,
+   "vol": 0.3
+  },
+  {
+   "file": "digital/digital-glitch-subtle.wav",
+   "at": 423.091,
+   "vol": 0.3
+  },
+  {
+   "file": "impacts/impact-deep-soft.wav",
+   "at": 427.695,
+   "vol": 0.5
+  },
+  {
+   "file": "pops/pop-medium-in.wav",
+   "at": 429.153,
+   "vol": 0.35
+  },
+  {
+   "file": "pops/pop-medium-in.wav",
+   "at": 429.534,
+   "vol": 0.35
+  },
+  {
+   "file": "tones/tone-ding-low.wav",
+   "at": 434.13,
+   "vol": 0.35
+  },
+  {
+   "file": "whooshes/whoosh-medium-soft.wav",
+   "at": 437.231,
+   "vol": 0.55
+  },
+  {
+   "syn": "waves",
+   "at": 382.34,
+   "dur": 25.0,
+   "vol": 0.25,
+   "fin": 2.0,
+   "fout": 3.0
+  },
+  {
+   "syn": "engine",
+   "at": 396.622,
+   "dur": 8.0,
+   "vol": 0.2,
+   "rate": 0.6
+  }
+ ]
+}

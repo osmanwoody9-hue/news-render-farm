@@ -1,0 +1,25 @@
+{
+  "duration": 28.6,
+  "voice": {"file": "../voice.ogg", "from": 441.2, "vol": 1.0},
+  "cues": [
+    {"file": "whooshes/whoosh-slow-medium.wav", "at": 0.1, "vol": 0.5},
+    {"file": "risers-and-fallers/riser-2s-soft.wav", "at": 0.5, "vol": 0.25, "fin": 1.0},
+    {"syn": "waves", "at": 2.0, "dur": 20.0, "vol": 0.2, "fin": 2.0, "fout": 2.0},
+    {"file": "digital/digital-blip-clear.wav", "at": 9.3, "vol": 0.45},
+    {"file": "digital/digital-blip-clear.wav", "at": 10.18, "vol": 0.45},
+    {"file": "data/data-countup-medium.wav", "at": 2.0, "vol": 0.35, "dur": 9.0},
+    {"file": "foley/foley-card-slide.wav", "at": 1.5, "vol": 0.45},
+    {"file": "gen/footstep-1.wav", "at": 11.38, "vol": 0.4, "dur": 10.0, "rate": 0.8},
+    {"file": "gen/footstep-2.wav", "at": 11.58, "vol": 0.35, "dur": 9.8, "rate": 0.85},
+    {"file": "swishes-and-zips/zip-in-soft.wav", "at": 11.38, "vol": 0.35},
+    {"file": "pops/pop-medium-in.wav", "at": 13.88, "vol": 0.4},
+    {"file": "pops/pop-medium-in.wav", "at": 16.56, "vol": 0.4},
+    {"file": "pops/pop-medium-in.wav", "at": 18.94, "vol": 0.4},
+    {"file": "digital/digital-process-subtle.wav", "at": 18.0, "vol": 0.25},
+    {"file": "digital/digital-denied.wav", "at": 22.0, "vol": 0.35},
+    {"file": "risers-and-fallers/faller-1s-soft.wav", "at": 22.0, "vol": 0.3},
+    {"file": "whooshes/whoosh-medium-soft.wav", "at": 25.46, "vol": 0.55},
+    {"file": "digital/digital-glitch-subtle.wav", "at": 25.8, "vol": 0.3},
+    {"file": "shimmers/shimmer-short-soft.wav", "at": 26.5, "vol": 0.25}
+  ]
+}

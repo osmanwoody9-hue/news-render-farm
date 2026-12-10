@@ -1,0 +1,21 @@
+صور الشخصيات للحلقة 1 — كل صورة باسم الملف ده بالظبط (jpg أو png)، صورة وش واضحة.
+من ويكيميديا كومنز: افتح الرابط، اختار صورة، Download، واحفظها هنا. اكتب اسم المصوّر/الرخصة في ملف credits.txt جنبها لو الرخصة CC BY أو CC BY-SA.
+
+بدر-عبد-العاطي.jpg      https://commons.wikimedia.org/w/index.php?search=Badr+Abdelatty
+عباس-عراقجي.jpg         https://commons.wikimedia.org/w/index.php?search=Abbas+Araghchi
+فيصل-بن-فرحان.jpg       https://commons.wikimedia.org/w/index.php?search=Faisal+bin+Farhan
+إبراهيم-العرجاني.jpg     https://commons.wikimedia.org/w/index.php?search=Ibrahim+Al-Organi
+لانا-نسيبة.jpg          https://commons.wikimedia.org/w/index.php?search=Lana+Nusseibeh
+زيلينسكي.jpg            https://commons.wikimedia.org/w/index.php?search=Volodymyr+Zelenskyy
+صدام-حفتر.jpg           https://commons.wikimedia.org/w/index.php?search=Saddam+Haftar
+حسن-رشاد.jpg            https://commons.wikimedia.org/w/index.php?search=Hassan+Rashad+Egypt
+عبد-الحميد-الدبيبة.jpg   https://commons.wikimedia.org/w/index.php?search=Abdul+Hamid+Dbeibeh
+السيسي.jpg              https://commons.wikimedia.org/w/index.php?search=Abdel+Fattah+el-Sisi
+نيكولاي-ملادينوف.jpg     https://commons.wikimedia.org/w/index.php?search=Nickolay+Mladenov
+أحمد-الشرع.jpg          https://commons.wikimedia.org/w/index.php?search=Ahmed+al-Sharaa
+نتنياهو.jpg             https://commons.wikimedia.org/w/index.php?search=Benjamin+Netanyahu
+آيزنكوت.jpg             https://commons.wikimedia.org/w/index.php?search=Gadi+Eisenkot
+ترامب.jpg               https://commons.wikimedia.org/w/index.php?search=Donald+Trump
+غوتيريش.jpg             https://commons.wikimedia.org/w/index.php?search=Antonio+Guterres
+كوشنر.jpg               https://commons.wikimedia.org/w/index.php?search=Jared+Kushner
+ويتكوف.jpg              https://commons.wikimedia.org/w/index.php?search=Steve+Witkoff

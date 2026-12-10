@@ -1,0 +1,84 @@
+name: render
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "episode folder under news/episodes (e.g. ep01)"
+        default: "ep01"
+      chunks:
+        description: 'chunk ids as JSON list, e.g. ["01","02"]; empty = all chunks in the manifest'
+        default: ""
+      test:
+        description: "test mode: render only s01 seconds 0-8 (ignores chunks)"
+        type: boolean
+        default: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          ep = "${{ inputs.episode }}"
+          if "${{ inputs.test }}" == "true":
+              ids = ["test8"]
+          else:
+              want = os.environ.get("WANT", "").strip()
+              m = json.load(open(f"news/episodes/{ep}/farm/manifest.json")) if os.path.exists(f"news/episodes/{ep}/farm/manifest.json") else json.load(open("farm/manifest.json"))
+              ids = [c.get("id", c.get("chunk", "")).replace("chunk-", "") for c in m["chunks"]]
+              if want: ids = [i for i in ids if i in json.loads(want)]
+          print("matrix=" + json.dumps({"chunk": ids}))
+          PY
+        env:
+          WANT: ${{ inputs.chunks }}
+
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: tools
+        run: |
+          which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          echo "CHROME=$(which google-chrome || which chromium || which chromium-browser)" >> "$GITHUB_ENV"
+          echo "NEWS_ROOT=$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+          npm install --no-audit --no-fund
+          nproc; free -g
+      - name: tiles cache
+        uses: actions/cache@v4
+        with:
+          path: news/cache/tiles
+          key: tiles-${{ inputs.episode }}-${{ matrix.chunk }}-${{ github.run_id }}
+          restore-keys: |
+            tiles-${{ inputs.episode }}-
+      - name: render
+        run: |
+          mkdir -p out
+          start=$(date +%s)
+          if [ "${{ matrix.chunk }}" = "test8" ]; then
+            node news/engine/render.cjs news/episodes/${{ inputs.episode }}/scenes/s01.js out/chunk-test8.mp4 --to 8 2>&1 | tee out/chunk-test8.log
+          else
+            bash farm/chunk-${{ matrix.chunk }}.sh 2>&1 | tee out/chunk-${{ matrix.chunk }}.log
+          fi
+          end=$(date +%s)
+          echo "WALL_SECONDS=$((end-start))" | tee -a out/chunk-${{ matrix.chunk }}.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.chunk }}
+          path: |
+            out/chunk-${{ matrix.chunk }}.mp4
+            out/chunk-${{ matrix.chunk }}.log
+          retention-days: 7

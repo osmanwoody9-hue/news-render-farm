@@ -1,0 +1,7 @@
+{
+  "name": "news-render-farm-worker",
+  "private": true,
+  "dependencies": {
+    "puppeteer-core": "^23.0.0"
+  }
+}

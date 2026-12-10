@@ -1,0 +1,35 @@
+{
+ "duration": 8.3,
+ "voice": {
+  "file": "../voice.ogg",
+  "from": 834.3,
+  "vol": 1.0
+ },
+ "cues": [
+  {
+   "file": "shimmers/shimmer-short-soft.wav",
+   "at": 0.4,
+   "vol": 0.3
+  },
+  {
+   "file": "pops/pop-medium-in.wav",
+   "at": 2.9,
+   "vol": 0.4
+  },
+  {
+   "file": "tones/tone-ding-mid.wav",
+   "at": 3.6,
+   "vol": 0.35
+  },
+  {
+   "file": "pops/pop-medium-in.wav",
+   "at": 4.7,
+   "vol": 0.4
+  },
+  {
+   "file": "shimmers/shimmer-medium-soft.wav",
+   "at": 5.9,
+   "vol": 0.3
+  }
+ ]
+}

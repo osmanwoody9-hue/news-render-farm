@@ -1,0 +1,29 @@
+{
+  "duration": 51.4,
+  "voice": {"file": "../voice.ogg", "from": 220.9, "vol": 1.0},
+  "cues": [
+    {"file": "whooshes/whoosh-slow-medium.wav", "at": 0.15, "vol": 0.5},
+    {"file": "everyday-props/props-page-turn.wav", "at": 0.44, "vol": 0.4},
+    {"file": "interface/click-latch-firm.wav", "at": 2.58, "vol": 0.6},
+    {"file": "digital/digital-blip-clear.wav", "at": 3.52, "vol": 0.35},
+    {"file": "pops/pop-medium-in.wav", "at": 9.16, "vol": 0.3},
+    {"file": "pops/pop-medium-in.wav", "at": 9.64, "vol": 0.3},
+    {"file": "pops/pop-medium-in.wav", "at": 10.3, "vol": 0.3},
+    {"file": "writing-and-drawing/writing-pen-tick.wav", "at": 14.54, "vol": 0.35},
+    {"file": "interface/click-toggle-on-firm.wav", "at": 19.9, "vol": 0.45},
+    {"file": "notifications/notification-success-soft.wav", "at": 22.18, "vol": 0.4},
+    {"file": "digital/digital-denied.wav", "at": 24.16, "vol": 0.35},
+    {"file": "mechanical/mechanical-latch-heavy.wav", "at": 28.14, "vol": 0.7},
+    {"file": "whooshes/whoosh-medium-soft.wav", "at": 28.5, "vol": 0.4},
+    {"file": "writing-and-drawing/writing-pen-draw.wav", "at": 32.26, "vol": 0.25},
+    {"file": "foley/foley-card-slide.wav", "at": 34.98, "vol": 0.4},
+    {"file": "interface/click-toggle-off-soft.wav", "at": 38.22, "vol": 0.3},
+    {"file": "pops/pop-medium-in.wav", "at": 41.5, "vol": 0.35},
+    {"file": "pops/pop-medium-in.wav", "at": 42.84, "vol": 0.3},
+    {"file": "pops/pop-medium-in.wav", "at": 43.24, "vol": 0.3},
+    {"file": "pops/pop-medium-in.wav", "at": 43.82, "vol": 0.3},
+    {"file": "shape-changes/transform-grow.wav", "at": 44.82, "vol": 0.5},
+    {"file": "whooshes/whoosh-slow-soft.wav", "at": 47.46, "vol": 0.45},
+    {"file": "risers-and-fallers/riser-2s-soft.wav", "at": 48.0, "vol": 0.25, "fin": 1.0}
+  ]
+}

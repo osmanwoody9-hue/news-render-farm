@@ -1,0 +1,31 @@
+{
+  "duration": 66.6,
+  "voice": {"file": "../voice.ogg", "from": 0.0, "vol": 1.0},
+  "cues": [
+    {"file": "whooshes/whoosh-slow-medium.wav", "at": 0.1, "vol": 0.5},
+    {"file": "risers-and-fallers/riser-2s-soft.wav", "at": 0.5, "vol": 0.3, "fin": 1.5},
+    {"file": "digital/digital-blip-clear.wav", "at": 2.5, "vol": 0.4},
+    {"file": "whooshes/whoosh-medium-soft.wav", "at": 3.0, "vol": 0.45},
+    {"file": "impacts/impact-light-firm.wav", "at": 4.46, "vol": 0.6},
+    {"file": "digital/digital-scan-subtle.wav", "at": 5.0, "vol": 0.25},
+    {"file": "whooshes/whoosh-fast-soft.wav", "at": 10.5, "vol": 0.5},
+    {"file": "impacts/impact-heavy-firm.wav", "at": 12.02, "vol": 0.85},
+    {"file": "booms-and-bass/bass-sub-drop-medium.wav", "at": 12.5, "vol": 0.7, "lp": 300},
+    {"file": "digital/digital-denied.wav", "at": 15.0, "vol": 0.3},
+    {"file": "risers-and-fallers/faller-1s-soft.wav", "at": 17.0, "vol": 0.4},
+    {"file": "interface/click-tap-firm.wav", "at": 17.62, "vol": 0.5},
+    {"file": "pops/pop-medium-in.wav", "at": 18.0, "vol": 0.35},
+    {"file": "whooshes/whoosh-slow-soft.wav", "at": 20.0, "vol": 0.4},
+    {"file": "foley/foley-card-slide.wav", "at": 36.8, "vol": 0.45},
+    {"file": "ambience/room-tone-quiet.wav", "at": 37.0, "vol": 0.2, "dur": 30, "fin": 2, "fout": 2},
+    {"file": "writing-and-drawing/writing-pen-draw.wav", "at": 39.9, "vol": 0.25},
+    {"file": "digital/digital-blip-subtle.wav", "at": 40.4, "vol": 0.3},
+    {"file": "writing-and-drawing/writing-pen-draw.wav", "at": 45.5, "vol": 0.25},
+    {"file": "digital/digital-process-subtle.wav", "at": 45.9, "vol": 0.25},
+    {"file": "pops/pop-medium-in.wav", "at": 53.0, "vol": 0.4},
+    {"file": "whooshes/whoosh-medium-soft.wav", "at": 54.0, "vol": 0.45},
+    {"file": "shimmers/shimmer-medium-soft.wav", "at": 55.0, "vol": 0.25},
+    {"file": "tones/tone-ding-low.wav", "at": 63.0, "vol": 0.3},
+    {"file": "risers-and-fallers/faller-2s-soft.wav", "at": 64.0, "vol": 0.3, "fout": 2}
+  ]
+}

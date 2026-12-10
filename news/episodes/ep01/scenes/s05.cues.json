@@ -1,0 +1,21 @@
+{
+  "duration": 38.1,
+  "voice": {"file": "../voice.ogg", "from": 272.3, "vol": 1.0},
+  "cues": [
+    {"file": "whooshes/whoosh-slow-soft.wav", "at": 0.1, "vol": 0.45},
+    {"file": "booms-and-bass/bass-rumble-long.wav", "at": 0.5, "vol": 0.15, "fin": 2.0, "lp": 200},
+    {"file": "whooshes/whoosh-medium-soft.wav", "at": 2.8, "vol": 0.4},
+    {"file": "digital/digital-scan-subtle.wav", "at": 6.0, "vol": 0.25},
+    {"file": "pops/pop-medium-in.wav", "at": 6.46, "vol": 0.35},
+    {"file": "booms-and-bass/bass-sub-drop-medium.wav", "at": 13.16, "vol": 0.6, "lp": 300},
+    {"file": "impacts/impact-deep-soft.wav", "at": 13.18, "vol": 0.45},
+    {"file": "gen/electric-spark.wav", "at": 19.42, "vol": 0.5},
+    {"file": "gen/electric-zap.wav", "at": 19.5, "vol": 0.35},
+    {"file": "writing-and-drawing/writing-pen-draw.wav", "at": 19.8, "vol": 0.25},
+    {"file": "whooshes/whoosh-slow-medium.wav", "at": 30.0, "vol": 0.4},
+    {"file": "digital/digital-process-subtle.wav", "at": 34.4, "vol": 0.25},
+    {"file": "pops/pop-medium-in.wav", "at": 34.98, "vol": 0.35},
+    {"file": "shimmers/shimmer-medium-soft.wav", "at": 36.0, "vol": 0.2},
+    {"file": "tones/tone-ding-low.wav", "at": 37.56, "vol": 0.25}
+  ]
+}
