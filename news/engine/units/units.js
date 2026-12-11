@@ -95,10 +95,80 @@
     return fh + (1 - fh) * ease(seg(t, he, t1));
   }
 
+
+  // ------ land/water check (ground units must not cross water) ------
+  let _landGeo = null, _landLoading = null;
+  function loadLand() {
+    if (_landGeo) return Promise.resolve(_landGeo);
+    if (_landLoading) return _landLoading;
+    const url = (location && location.origin ? location.origin : '') + '/news/engine/vendor/countries-50m.json';
+    _landLoading = fetch(url).then(r => r.json()).then(topo => {
+      const polys = [];
+      const obj = topo.objects && (topo.objects.countries || topo.objects.land);
+      if (!obj) { _landGeo = polys; return polys; }
+      const geoms = obj.type === 'GeometryCollection' ? obj.geometries : [obj];
+      const arcs = (topo.arcs || []).map(arc => {
+        let x = 0, y = 0; const out = [];
+        const sx = topo.transform ? topo.transform.scale[0] : 1;
+        const sy = topo.transform ? topo.transform.scale[1] : 1;
+        const tx = topo.transform ? topo.transform.translate[0] : 0;
+        const ty = topo.transform ? topo.transform.translate[1] : 0;
+        for (const p of arc) { x += p[0]; y += p[1]; out.push([x * sx + tx, y * sy + ty]); }
+        return out;
+      });
+      function ringFromArcIdx(indices) {
+        let ring = [];
+        for (const ai of (Array.isArray(indices) ? indices : [indices])) {
+          const a = ai >= 0 ? arcs[ai] : arcs[~ai].slice().reverse();
+          const seg = ring.length ? a.slice(1) : a;
+          for (const pt of seg) ring.push(pt);
+        }
+        return ring;
+      }
+      function collectGeom(g) {
+        if (!g) return;
+        if (g.type === 'Polygon') polys.push(g.arcs.map(ringFromArcIdx));
+        else if (g.type === 'MultiPolygon') g.arcs.forEach(poly => polys.push(poly.map(ringFromArcIdx)));
+        else if (g.type === 'GeometryCollection') (g.geometries||[]).forEach(collectGeom);
+      }
+      geoms.forEach(collectGeom);
+      _landGeo = polys;
+      return polys;
+    }).catch(() => { _landGeo = []; return _landGeo; });
+    return _landLoading;
+  }
+  function pointInRing(lon, lat, ring) {
+    let inside = false;
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const xi = ring[i][0], yi = ring[i][1], xj = ring[j][0], yj = ring[j][1];
+      const intersect = ((yi > lat) !== (yj > lat)) && (lon < (xj - xi) * (lat - yi) / ((yj - yi) || 1e-12) + xi);
+      if (intersect) inside = !inside;
+    }
+    return inside;
+  }
+  function pointOnLand(lon, lat) {
+    if (!_landGeo || !_landGeo.length) return null;
+    for (const poly of _landGeo) {
+      if (!poly.length) continue;
+      if (!pointInRing(lon, lat, poly[0])) continue;
+      let inHole = false;
+      for (let h = 1; h < poly.length; h++) { if (pointInRing(lon, lat, poly[h])) { inHole = true; break; } }
+      if (!inHole) return true;
+    }
+    return false;
+  }
+  function warnIfWater(pts, label) {
+    if (!_landGeo) { loadLand().then(() => warnIfWater(pts, label)); return; }
+    if (!_landGeo.length) return;
+    for (const p of (pts||[])) {
+      const on = pointOnLand(p[0], p[1]);
+      if (on === false) console.warn('[UNITS] ground path over water:', label || '', 'at', p[0].toFixed(3)+','+p[1].toFixed(3));
+    }
+  }
   // ------ رسم ------
   function zoomScale() {
     const g = G(), z = (g.map && g.map.getZoom) ? g.map.getZoom() : 5;
-    return clamp(0.66 * Math.pow(1.16, z - 3), 0.66, 1.6);
+    return clamp(0.44 * Math.pow(1.10, z - 4), 0.38, 1.15);
   }
   function shadow(c, x, y, ang, size, alt, s, alpha) {
     const rx = size * 0.30, ry = size * 0.13;
@@ -145,7 +215,7 @@
   }
 
   function drawJet(c, x, y, ang, s, opts, o) {
-    const t = opts.t, phase = opts.phase || 0, size = 150 * s;
+    const t = opts.t, phase = opts.phase || 0, size = 72 * s;
     const alt = 26, by = y - alt * .42 * s;
     // ذيل الدخان (كونترايل) — من نفس المسار، مش من حالة سابقة
     if (o.L && o.f > 0.015) {
@@ -179,7 +249,7 @@
   }
 
   function drawHeli(c, x, y, ang, s, opts, o) {
-    const t = opts.t, phase = opts.phase || 0, size = 165 * s;
+    const t = opts.t, phase = opts.phase || 0, size = 76 * s;
     const h = opts.hover;
     const hovering = h && h.t != null && t >= h.t && t <= h.t + (h.dur == null ? 1.8 : h.dur);
     const bob = Math.sin(t * 2.4 + phase) * 2.2 * s + (hovering ? Math.sin(t * 3.4 + phase) * 3.2 * s : 0);
@@ -193,7 +263,7 @@
     disc.addColorStop(0, 'rgba(210,215,220,.04)'); disc.addColorStop(.72, 'rgba(210,215,220,.13)'); disc.addColorStop(1, 'rgba(210,215,220,0)');
     c.fillStyle = disc; c.beginPath(); c.arc(x, by, size * .73, 0, 7); c.fill();
     c.restore();
-    sprite(c, 'heli-rotor', x, by, rot, 238 * s, o.alpha * .62);
+    sprite(c, 'heli-rotor', x, by, rot, 112 * s, o.alpha * .62);
     // مروحة الذيل الصغيرة
     c.save(); c.translate(x, by); c.rotate(ang); c.globalAlpha = o.alpha * .45; c.fillStyle = '#20261f';
     c.beginPath(); c.ellipse(-size * .46, 0, size * .015, size * .075, t * 30, 0, 7); c.fill(); c.restore();
@@ -207,14 +277,14 @@
   }
 
   function drawDrone(c, x, y, ang, s, opts, o) {
-    const t = opts.t, phase = opts.phase || 0, size = 122 * s, by = y - 18 * .4 * s;
+    const t = opts.t, phase = opts.phase || 0, size = 56 * s, by = y - 10 * .4 * s;
     shadow(c, x, y, ang, size, 18, s, o.alpha);
     prop(c, x + Math.cos(ang) * (-size * .34), by + Math.sin(ang) * (-size * .34), ang, size, t, phase, o.alpha * .55);
     sprite(c, 'drone', x, by, ang, size, o.alpha);
   }
 
   function drawQuad(c, x, y, ang, s, opts, o) {
-    const t = opts.t, phase = opts.phase || 0, size = 116 * s, by = y - 14 * .35 * s;
+    const t = opts.t, phase = opts.phase || 0, size = 54 * s, by = y - 8 * .35 * s;
     shadow(c, x, y, ang, size, 14, s, o.alpha);
     sprite(c, 'quad', x, by, ang, size, o.alpha);
     for (const [dx, dy] of [[.242, .242], [.242, -.242], [-.242, .242], [-.242, -.242]]) {
@@ -230,7 +300,7 @@
   }
 
   function drawTank(c, x, y, ang, s, opts, o) {
-    const t = opts.t, size = 158 * s;
+    const t = opts.t, size = 64 * s;
     dust(c, o.L, o.f, x, y, ang, s, o.alpha, t, 3);
     shadow(c, x, y, ang, size, 4, s, o.alpha);
     sprite(c, 'tank', x, y, ang, size, o.alpha);
@@ -243,15 +313,15 @@
       if (dt >= 0 && dt < .10) {
         c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha = o.alpha * (1 - dt / .10);
         const tip = [x + Math.cos(ta) * size * .5, y + Math.sin(ta) * size * .5];
-        const g = c.createRadialGradient(tip[0], tip[1], 0, tip[0], tip[1], 26 * s);
+        const g = c.createRadialGradient(tip[0], tip[1], 0, tip[0], tip[1], 14 * s);
         g.addColorStop(0, 'rgba(255,250,210,.95)'); g.addColorStop(.4, 'rgba(255,180,60,.7)'); g.addColorStop(1, 'rgba(255,80,0,0)');
-        c.fillStyle = g; c.beginPath(); c.arc(tip[0], tip[1], 26 * s, 0, 7); c.fill(); c.restore();
+        c.fillStyle = g; c.beginPath(); c.arc(tip[0], tip[1], 14 * s, 0, 7); c.fill(); c.restore();
       }
     }
   }
 
   function drawTruck(c, x, y, ang, s, opts, o) {
-    const t = opts.t, size = 154 * s;
+    const t = opts.t, size = 62 * s;
     dust(c, o.L, o.f, x, y, ang, s, o.alpha, t, 2);
     shadow(c, x, y, ang, size, 4, s, o.alpha);
     sprite(c, 'truck', x, y, ang, size, o.alpha);
@@ -259,7 +329,7 @@
 
   function drawSquad(c, x, y, ang, s, opts, o) {
     const t = opts.t, phase = opts.phase || 0;
-    const size = 96 * s, spacing = 31 * s;
+    const size = 38 * s, spacing = 14 * s;
     const form = opts.formation || [[0, 0], [-1.25, 1.05], [-1.25, -1.05], [-2.5, .5], [-2.5, -.5], [-3.65, 0]];
     const count = clamp(opts.count || form.length, 1, form.length) | 0;
     for (let i = 0; i < count; i++) {
@@ -284,7 +354,10 @@
     let alpha = t > t1 ? 1 - seg(t, t1, t1 + fade) : 1;
     alpha *= Math.min(1, seg(t, t0, t0 + .22));
     const key = String(unit || 'jet').toLowerCase();
-    const s = zoomScale() * (opts.scale || 1);
+    const isAir = /jet|fighter|heli|helicopter|drone|shahed|quad|quadcopter/.test(key);
+    const baseScale = (opts.scale == null) ? (isAir ? 1.15 : 1.0) : opts.scale;
+    const s = zoomScale() * baseScale;
+    if (!isAir && opts.checkLand !== false) warnIfWater(pts, key);
     const c = ctxOf(opts);
     const L = buildPath(pts);
     let f = 0, pos = null, ang = 0;
@@ -329,36 +402,95 @@
   }
 
   // ------ الذهب: سبائك لميعة بحواف مشطوفة وختم، مع لمعة بتمر ------
+  // ------ ذهب: سبيكة ذهب واقعية (معدن لامع، bevel، ختم 999.9) ------
   function ingot(c, cx, cy, w, rot, dark) {
-    const h = w * .34, top = h * .62;
+    const h = w * .36, top = h * .64;
+    const inset = w * .085;
     c.save(); c.translate(cx, cy); c.rotate(rot * Math.PI / 180);
-    // الوش التحتاني (الجانب)
+
+    // contact shadow
+    c.save(); c.globalAlpha = .28;
+    const sh = c.createRadialGradient(0, h * .72, 0, 0, h * .72, w * .72);
+    sh.addColorStop(0, 'rgba(0,0,0,.55)'); sh.addColorStop(1, 'rgba(0,0,0,0)');
+    c.fillStyle = sh; c.beginPath(); c.ellipse(0, h * .72, w * .62, h * .28, 0, 0, Math.PI * 2); c.fill();
+    c.restore();
+
+    // front face
     c.beginPath();
     c.moveTo(-w / 2, w * .06); c.lineTo(w / 2, w * .06); c.lineTo(w / 2 - w * .05, w * .06 + h);
     c.lineTo(-w / 2 + w * .05, w * .06 + h); c.closePath();
     const gf = c.createLinearGradient(0, w * .06, 0, w * .06 + h);
-    gf.addColorStop(0, dark ? '#b67c12' : '#d9a01f'); gf.addColorStop(.55, dark ? '#8a5a0a' : '#b07912'); gf.addColorStop(1, '#6f4405');
+    gf.addColorStop(0, dark ? '#c98a1c' : '#e3ad2e');
+    gf.addColorStop(.35, dark ? '#a66c10' : '#c48714');
+    gf.addColorStop(.7, dark ? '#7a4d08' : '#9a620c');
+    gf.addColorStop(1, dark ? '#5a3604' : '#724706');
     c.fillStyle = gf; c.fill();
-    c.strokeStyle = 'rgba(60,38,2,.75)'; c.lineWidth = Math.max(1, w * .018); c.stroke();
-    // الوش الفوقاني (بيلمع)
+    c.strokeStyle = 'rgba(55,34,2,.8)'; c.lineWidth = Math.max(1, w * .016); c.stroke();
+
+    // side bevel (right)
     c.beginPath();
-    c.moveTo(-w / 2, w * .06); c.lineTo(-w / 2 + w * .075, w * .06 - top);
-    c.lineTo(w / 2 - w * .075, w * .06 - top); c.lineTo(w / 2, w * .06); c.closePath();
-    const gt = c.createLinearGradient(-w * .5, -top, w * .5, w * .06);
-    gt.addColorStop(0, dark ? '#f4cf62' : '#fff0b0'); gt.addColorStop(.4, dark ? '#e0ad2c' : '#ffd85f'); gt.addColorStop(.72, dark ? '#c08a14' : '#e0a724'); gt.addColorStop(1, dark ? '#a06f0c' : '#c98f14');
+    c.moveTo(w / 2, w * .06); c.lineTo(w / 2 - inset, w * .06 - top);
+    c.lineTo(w / 2 - inset - w * .03, w * .06 - top + h * .08);
+    c.lineTo(w / 2 - w * .05, w * .06 + h); c.closePath();
+    const gs = c.createLinearGradient(w/2, 0, w/2 - w*.12, 0);
+    gs.addColorStop(0, dark ? '#8a5a0d' : '#b27612'); gs.addColorStop(1, dark ? '#6a4208' : '#8c580a');
+    c.fillStyle = gs; c.fill();
+
+    // top face
+    c.beginPath();
+    c.moveTo(-w / 2, w * .06); c.lineTo(-w / 2 + inset, w * .06 - top);
+    c.lineTo(w / 2 - inset, w * .06 - top); c.lineTo(w / 2, w * .06); c.closePath();
+    const gt = c.createLinearGradient(-w * .55, -top, w * .55, w * .08);
+    gt.addColorStop(0, dark ? '#f5d56a' : '#fff3a8');
+    gt.addColorStop(.18, dark ? '#f0c84a' : '#ffe06a');
+    gt.addColorStop(.42, dark ? '#d89f1f' : '#f0bf30');
+    gt.addColorStop(.58, dark ? '#f2cf56' : '#ffe27a');
+    gt.addColorStop(.78, dark ? '#c88912' : '#d99a18');
+    gt.addColorStop(1, dark ? '#a86d0d' : '#c48510');
     c.fillStyle = gt; c.fill();
-    c.strokeStyle = 'rgba(85,55,3,.62)'; c.lineWidth = Math.max(1, w * .015); c.stroke();
-    // حرف الحافة العلوية + خط الختم
-    c.strokeStyle = 'rgba(255,252,220,.85)'; c.lineWidth = Math.max(.8, w * .012);
-    c.beginPath(); c.moveTo(-w / 2 + w * .09, w * .06 - top * .96); c.lineTo(w / 2 - w * .09, w * .06 - top * .96); c.stroke();
-    c.strokeStyle = 'rgba(110,70,4,.35)'; c.lineWidth = Math.max(.7, w * .008);
-    c.beginPath(); c.moveTo(-w * .28, w * .06 - top * .34); c.lineTo(w * .28, w * .06 - top * .34); c.stroke();
-    // الختم 999.9 على الوش الجانبي
-    if (w > 48) {
-      c.fillStyle = 'rgba(74,46,2,.58)'; c.font = `700 ${Math.round(w * .12)}px Cairo`;
+    c.strokeStyle = 'rgba(92,58,4,.7)'; c.lineWidth = Math.max(1, w * .014); c.stroke();
+
+    // inner top bevel line
+    c.strokeStyle = 'rgba(255,248,200,.55)'; c.lineWidth = Math.max(.8, w * .01);
+    c.beginPath();
+    c.moveTo(-w / 2 + inset * 1.35, w * .06 - top * .82);
+    c.lineTo(w / 2 - inset * 1.35, w * .06 - top * .82);
+    c.stroke();
+
+    // specular highlight band
+    c.save();
+    c.beginPath();
+    c.moveTo(-w / 2, w * .06); c.lineTo(-w / 2 + inset, w * .06 - top);
+    c.lineTo(w / 2 - inset, w * .06 - top); c.lineTo(w / 2, w * .06); c.closePath();
+    c.clip();
+    const hl = c.createLinearGradient(-w * .2, -top, w * .1, 0);
+    hl.addColorStop(0, 'rgba(255,255,240,0)');
+    hl.addColorStop(.35, 'rgba(255,255,235,0)');
+    hl.addColorStop(.48, 'rgba(255,255,245,.55)');
+    hl.addColorStop(.55, 'rgba(255,255,245,.18)');
+    hl.addColorStop(1, 'rgba(255,255,240,0)');
+    c.fillStyle = hl; c.fillRect(-w, -top - 20, w * 2, top + 40);
+    c.restore();
+
+    // front face reflection stripe
+    const fr = c.createLinearGradient(-w*.3, w*.06, w*.2, w*.06+h);
+    fr.addColorStop(0,'rgba(255,245,190,0)'); fr.addColorStop(.45,'rgba(255,245,190,.16)'); fr.addColorStop(.55,'rgba(255,245,190,.04)'); fr.addColorStop(1,'rgba(255,245,190,0)');
+    c.fillStyle = fr;
+    c.beginPath();
+    c.moveTo(-w * .1, w * .08); c.lineTo(w * .18, w * .08); c.lineTo(w * .14, w * .06 + h * .92); c.lineTo(-w * .14, w * .06 + h * .92); c.closePath();
+    c.fill();
+
+    // stamp 999.9
+    if (w > 40) {
+      c.save();
+      c.fillStyle = 'rgba(92,58,8,.52)';
+      c.font = '700 ' + Math.round(w * .13) + 'px Arial';
       c.textAlign = 'center'; c.textBaseline = 'middle';
-      c.fillText('999.9', 0, w * .06 + h * .52);
-      c.textAlign = 'left'; c.textBaseline = 'alphabetic';
+      c.fillText('999.9', 0, w * .06 - top * .38);
+      c.strokeStyle = 'rgba(92,58,8,.28)'; c.lineWidth = Math.max(.7, w * .008);
+      const tw = w * .42, th = w * .16;
+      c.strokeRect(-tw/2, w * .06 - top * .38 - th/2, tw, th);
+      c.restore();
     }
     c.restore();
   }
@@ -368,9 +500,12 @@
     c.moveTo(-r, -r * .2); c.lineTo(-r * .45, -r * .8); c.lineTo(r * .35, -r * .95);
     c.lineTo(r, -r * .15); c.lineTo(r * .5, r * .75); c.lineTo(-r * .5, r * .8); c.closePath();
     const g = c.createLinearGradient(-r, -r, r, r);
-    g.addColorStop(0, '#fff3b8'); g.addColorStop(.45, '#f2c23c'); g.addColorStop(1, '#9a680c');
-    c.fillStyle = g; c.fill(); c.strokeStyle = 'rgba(90,56,2,.55)'; c.lineWidth = Math.max(.8, r * .18); c.stroke();
-    c.fillStyle = 'rgba(255,255,235,.75)'; c.beginPath(); c.ellipse(-r * .25, -r * .35, r * .28, r * .16, -.5, 0, 7); c.fill();
+    g.addColorStop(0, '#fff7c8'); g.addColorStop(.25, '#ffd95a'); g.addColorStop(.55, '#e6a818'); g.addColorStop(1, '#8a5a08');
+    c.fillStyle = g; c.fill();
+    c.strokeStyle = 'rgba(80,48,2,.6)'; c.lineWidth = Math.max(.8, r * .16); c.stroke();
+    const hl = c.createRadialGradient(-r*.25, -r*.35, 0, -r*.25, -r*.35, r*.7);
+    hl.addColorStop(0,'rgba(255,255,235,.85)'); hl.addColorStop(1,'rgba(255,255,235,0)');
+    c.fillStyle = hl; c.beginPath(); c.ellipse(-r * .2, -r * .3, r * .42, r * .22, -.5, 0, Math.PI*2); c.fill();
     c.restore();
   }
   function goldBars(at, t0, opts) {
@@ -391,9 +526,9 @@
     c.globalAlpha = alpha * Math.min(1, seg(t, t0, t0 + .18));
     c.translate(p[0], p[1]); c.rotate((opts.rot || 0) * Math.PI / 180); c.scale(k * s, k * s);
 
-    const glow = c.createRadialGradient(0, 0, 0, 0, 0, 150);
-    glow.addColorStop(0, 'rgba(255,206,84,.26)'); glow.addColorStop(.6, 'rgba(255,186,40,.10)'); glow.addColorStop(1, 'rgba(255,170,30,0)');
-    c.fillStyle = glow; c.beginPath(); c.arc(0, 0, 150, 0, 7); c.fill();
+    const glow = c.createRadialGradient(0, 10, 0, 0, 10, 130);
+    glow.addColorStop(0, 'rgba(255,214,110,.22)'); glow.addColorStop(.55, 'rgba(255,186,40,.09)'); glow.addColorStop(1, 'rgba(255,170,30,0)');
+    c.fillStyle = glow; c.beginPath(); c.arc(0, 10, 130, 0, 7); c.fill();
 
     if (opts.granules !== false && G().rng) {
       const r = G().rng(seed);
@@ -402,11 +537,11 @@
         nugget(c, Math.cos(a) * d, 30 + Math.sin(a) * d * .38, 4.5 + r() * 4.5, r() * 6);
       }
     }
-    ingot(c, -54, 30, 84, -3, false);
-    ingot(c, 44, 32, 82, 4, true);
-    ingot(c, -6, 6, 86, -1, false);
-    ingot(c, -4, -22, 80, 2, true);
-    ingot(c, 0, -46, 66, -2, false);
+    ingot(c, -46, 30, 74, -4, false);
+    ingot(c, 38, 32, 72, 5, true);
+    ingot(c, -6, 10, 78, -1, false);
+    ingot(c, -2, -16, 72, 2, true);
+    ingot(c, 0, -38, 60, -2, false);
 
     // لمعة بتمر على السبائك (المحسوب من t، مش مؤقت)
     if (opts.shine !== false) {
@@ -454,6 +589,6 @@
 
   window.UNITS = {
     load, path, gold: goldBars, goldBars, impact, note,
-    scale: zoomScale, files: FILES.slice(),
+    scale: zoomScale, files: FILES.slice(), loadLand, pointOnLand,
   };
 })();

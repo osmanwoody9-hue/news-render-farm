@@ -1,0 +1,31 @@
+name: sprites
+on: workflow_dispatch
+jobs:
+  sprites:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm install --no-audit --no-fund
+      - name: license check of model sources
+        run: |
+          mkdir -p out
+          for u in https://tevy.dev/models https://tevy.dev/models/main-battle-tank https://tevy.dev/license https://tevy.dev/; do
+            echo "== $u" >> out/license-check.txt
+            curl -sL -m 30 -w '\nHTTP %{http_code}\n' "$u" | sed 's/<[^>]*>/ /g' | tr -s ' \n' | grep -iE -o '.{0,120}(CC0|creative commons|public domain|license|licence).{0,120}' | head -20 >> out/license-check.txt || true
+          done
+          for m in main-battle-tank stealth-fighter utility-helicopter quad-rotor-recon-drone armoured-scrap-truck; do
+            curl -s -o /dev/null -w "$m %{http_code} %{size_download}\n" -m 60 "https://tevy.dev/models/$m/v1/lod0.glb" >> out/license-check.txt || true
+          done
+          cat out/license-check.txt
+      - name: render sprites
+        run: |
+          export CHROME=$(which google-chrome)
+          node news/engine/dev/render-unit-sprites.js 2>&1 | tee out/sprites.log || true
+          mkdir -p out/units && cp news/library/units/*.png out/units/ 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sprites
+          path: out/
