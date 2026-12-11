@@ -1,0 +1,18 @@
+{
+  "duration": 98.84,
+  "voice": {"file": "../input/voice-ep02-v2.mpeg", "from": 1641.6, "vol": 1.0},
+  "cues": [
+    {"file": "whooshes/whoosh-slow-medium.wav", "at": 0.2, "vol": 0.4},
+    {"file": "pops/pop-medium-in.wav", "at": 1.0, "vol": 0.5},
+    {"file": "writing-and-drawing/writing-pen-draw.wav", "at": 26.0, "vol": 0.3},
+    {"file": "pops/pop-soft-in.wav", "at": 27.0, "vol": 0.4},
+    {"file": "pops/pop-medium-in.wav", "at": 51.0, "vol": 0.5},
+    {"file": "writing-and-drawing/writing-pen-draw.wav", "at": 76.0, "vol": 0.3},
+    {"file": "pops/pop-soft-in.wav", "at": 77.0, "vol": 0.4},
+    {"file": "pops/pop-soft-in.wav", "at": 80.0, "vol": 0.4},
+    {"file": "pops/pop-soft-in.wav", "at": 84.0, "vol": 0.4},
+    {"file": "cinematic-hits/cinematic-thunder-soft.wav", "at": 93.7, "vol": 0.5},
+    {"syn": "ring", "at": 94.5, "dur": 4.34, "vol": 0.4, "fout": 3.0},
+    {"file": "risers-and-fallers/faller-2s-soft.wav", "at": 97.0, "vol": 0.2, "dur": 2.0, "fout": 2.0}
+  ]
+}

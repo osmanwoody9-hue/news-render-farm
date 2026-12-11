@@ -13,7 +13,13 @@ on:
         type: boolean
         default: false
       scene:
-        description: "render ONE scene file instead (path from repo root, e.g. news/engine/dev/units-demo.js); overrides test/chunks"
+        description: "render scene file(s) instead: one path or a comma list (e.g. news/episodes/ep02/scenes/s11.js,news/episodes/ep02/scenes/s12.js); overrides test/chunks"
+        default: ""
+      from_s:
+        description: "with scene: start second (default 0)"
+        default: "0"
+      to_s:
+        description: "with scene: end second (empty = whole scene)"
         default: ""
 
 jobs:
@@ -29,7 +35,8 @@ jobs:
           import json, os
           ep = "${{ inputs.episode }}"
           if "${{ inputs.scene }}":
-              ids = ["scene"]
+              sc = [x.strip() for x in "${{ inputs.scene }}".split(",") if x.strip()]
+              ids = ["scene"] if len(sc) == 1 else ["scene-" + os.path.basename(x).replace(".js", "") for x in sc]
           elif "${{ inputs.test }}" == "true":
               ids = ["test8"]
           else:
@@ -73,8 +80,13 @@ jobs:
         run: |
           mkdir -p out
           start=$(date +%s)
+          RANGE=""; [ "${{ inputs.from_s }}" != "0" ] && RANGE="--from ${{ inputs.from_s }}"; [ -n "${{ inputs.to_s }}" ] && RANGE="$RANGE --to ${{ inputs.to_s }}"
           if [ "${{ matrix.chunk }}" = "scene" ]; then
-            node news/engine/render.cjs "${{ inputs.scene }}" out/chunk-scene.mp4 2>&1 | tee out/chunk-scene.log
+            node news/engine/render.cjs "${{ inputs.scene }}" out/chunk-scene.mp4 $RANGE 2>&1 | tee out/chunk-scene.log
+          elif [[ "${{ matrix.chunk }}" == scene-* ]]; then
+            name="${{ matrix.chunk }}"; name="${name#scene-}"
+            f=$(echo "${{ inputs.scene }}" | tr ',' '\n' | grep "/$name.js" | head -1 | xargs)
+            node news/engine/render.cjs "$f" out/chunk-${{ matrix.chunk }}.mp4 $RANGE 2>&1 | tee out/chunk-${{ matrix.chunk }}.log
           elif [ "${{ matrix.chunk }}" = "test8" ]; then
             node news/engine/render.cjs news/episodes/${{ inputs.episode }}/scenes/s01.js out/chunk-test8.mp4 --to 8 2>&1 | tee out/chunk-test8.log
           else

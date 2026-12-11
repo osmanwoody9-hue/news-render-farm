@@ -1,0 +1,30 @@
+{
+  "duration": 223.2,
+  "voice": {"file": "../input/voice-ep02-v2.mpeg", "from": 629.47, "vol": 1.0},
+  "cues": [
+    {"file": "whooshes/whoosh-slow-medium.wav", "at": 0.2, "vol": 0.45},
+    {"file": "foley/foley-wind-soft.wav", "at": 2.0, "dur": 20.0, "vol": 0.15, "fin": 2.0, "fout": 3.0},
+    {"file": "pops/pop-soft-in.wav", "at": 23.7, "vol": 0.4},
+    {"file": "pops/pop-soft-in.wav", "at": 28.9, "vol": 0.4},
+    {"file": "digital/digital-blip-clear.wav", "at": 34.5, "vol": 0.35},
+    {"file": "pops/pop-soft-in.wav", "at": 40.7, "vol": 0.4},
+    {"file": "writing-and-drawing/writing-pen-draw.wav", "at": 7.2, "vol": 0.25},
+    {"file": "writing-and-drawing/writing-pen-draw.wav", "at": 48.5, "vol": 0.25},
+    {"file": "digital/digital-process-subtle.wav", "at": 54.5, "vol": 0.3},
+    {"file": "foley/foley-card-slide.wav", "at": 65.2, "vol": 0.3},
+    {"file": "pops/pop-medium-in.wav", "at": 89.1, "vol": 0.45},
+    {"file": "digital/digital-denied.wav", "at": 97.0, "vol": 0.4},
+    {"file": "cinematic-hits/cinematic-thunder-soft.wav", "at": 98.5, "vol": 0.5},
+    {"syn": "waves", "at": 98.5, "dur": 124.7, "vol": 0.12, "fin": 2.0, "fout": 3.0},
+    {"file": "whooshes/whoosh-medium-soft.wav", "at": 98.5, "vol": 0.3},
+    {"file": "foley/foley-deep-breath.wav", "at": 99.5, "vol": 0.25},
+    {"file": "digital/digital-scan-subtle.wav", "at": 113.5, "vol": 0.35},
+    {"file": "pops/pop-soft-in.wav", "at": 128.5, "vol": 0.4},
+    {"file": "pops/pop-soft-in.wav", "at": 143.5, "vol": 0.4},
+    {"file": "digital/digital-blip-clear.wav", "at": 158.5, "vol": 0.35},
+    {"file": "writing-and-drawing/writing-pen-draw.wav", "at": 173.5, "vol": 0.25},
+    {"file": "foley/foley-card-slide.wav", "at": 188.5, "vol": 0.3},
+    {"file": "cinematic-hits/cinematic-metal-big.wav", "at": 203.5, "vol": 0.2, "rate": 0.6},
+    {"syn": "ring", "at": 220.0, "dur": 3.2, "vol": 0.4, "fout": 2.0}
+  ]
+}
