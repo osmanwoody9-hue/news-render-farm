@@ -8,7 +8,8 @@
 // Sources (all CC0 1.0, see news/library/units/LICENSES.md):
 //   tevy.dev  - main-battle-tank, stealth-fighter, utility-helicopter,
 //               quad-rotor-recon-drone, armoured-scrap-truck, semi-truck
-//   Quaternius (poly.pizza) - Soldier (CC0)  [optional fallback: procedural]
+//   No soldier glTF on tevy.dev -> soldier built procedurally (top-down readable)
+//   gold      - procedural 3D bar(s) at real cast-bar proportions (1 kg / 400 oz)
 
 const fs = require('fs');
 const path = require('path');
@@ -33,13 +34,14 @@ const JOBS = [
   { name: 'heli-rotor',model: 'https://tevy.dev/models/utility-helicopter/v1/lod0.glb',           cam: { az: 35, el: 68, dist: 1.15, target: [0, 2.2, 0] }, only: ['main_rotor_hub','main_rotor_blades'], rotors: 'main' },
   { name: 'quad',      model: 'https://tevy.dev/models/quad-rotor-recon-drone/v1/lod0.glb',      cam: { az: 35, el: 55, dist: 1.35, target: [0, 0.1, 0] }, hide: [] },
   { name: 'truck',     model: 'https://tevy.dev/models/armoured-scrap-truck/v1/lod0.glb',         cam: { az: 35, el: 52, dist: 1.25, target: [0, 0.9, 0] }, hide: [] },
-  // soldier: procedural low-poly in three.js (no good free realistic soldier glTF with clear license)
+  // soldier: procedural, built to read from a top-down camera (tevy.dev has no infantry glTF)
   { name: 'soldier',   model: null, proc: 'soldier', cam: { az: 35, el: 52, dist: 2.2, target: [0, 0.9, 0] } },
   // shahed-like delta drone: procedural 3D (tevy has no shahed; quad model used for 'quad')
   { name: 'drone',     model: null, proc: 'shahed',  cam: { az: 35, el: 54, dist: 1.8, target: [0, 0.1, 0] } },
-  // gold: 3D PBR ingot(s), oblique camera (gold is NOT rotated with heading on the map)
-  { name: 'gold',       kind: 'gold',               cam: { az: 34, el: 40, fit: 1.2 } },
-  { name: 'gold-stack', kind: 'gold', stack: true,  cam: { az: 34, el: 40, fit: 1.15 } },
+  // gold: real-proportion 3D PBR bar(s), oblique camera (gold is NOT rotated with heading)
+  { name: 'gold',       kind: 'gold', bar: 'kg',               cam: { az: 34, el: 34, fit: 1.2 } },
+  { name: 'gold-gd',    kind: 'gold', bar: 'gd',               cam: { az: 34, el: 30, fit: 1.18 } },
+  { name: 'gold-stack', kind: 'gold', bar: 'kg', stack: true,  cam: { az: 34, el: 38, fit: 1.2 } },
 ];
 
 const PAGE = `<!doctype html><html><head><meta charset="utf-8">
@@ -141,27 +143,42 @@ function filterParts(root, only, hide) {
   });
 }
 
+// Soldier built to read clearly from a top-down (~85 deg) camera:
+// helmet dome on top, a wide shoulder bar, backpack behind (-X) and a rifle
+// running forward (+X) along the body, all in olive/khaki with dark accents.
+// No good free CC0 soldier glTF on tevy.dev (checked), so procedural it is.
 function makeSoldier() {
   const g = new THREE.Group();
-  const matBody = new THREE.MeshStandardMaterial({ color: 0x6f7f58, roughness: 0.85, metalness: 0.08 });
-  const matDark = new THREE.MeshStandardMaterial({ color: 0x3f4a35, roughness: 0.9, metalness: 0.05 });
-  const matSkin = new THREE.MeshStandardMaterial({ color: 0xc9a57a, roughness: 0.75, metalness: 0.02 });
-  const matGun  = new THREE.MeshStandardMaterial({ color: 0x2a2f28, roughness: 0.55, metalness: 0.35 });
-  const box = (w,h,d,m) => new THREE.Mesh(new THREE.BoxGeometry(w,h,d), m);
-  for (const s of [-1,1]) { const leg = box(0.18,0.55,0.2,matDark); leg.position.set(s*0.11,0.28,0); g.add(leg);
-    const boot = box(0.2,0.12,0.28, new THREE.MeshStandardMaterial({color:0x2a2a24,roughness:0.9})); boot.position.set(s*0.11,0.06,0.04); g.add(boot); }
-  const torso = box(0.42,0.48,0.24,matBody); torso.position.set(0,0.78,0); g.add(torso);
-  const vest = box(0.44,0.28,0.26,matDark); vest.position.set(0,0.82,0); g.add(vest);
-  for (const s of [-1,1]) { const arm = box(0.12,0.42,0.14,matBody); arm.position.set(s*0.3,0.72,0.06); arm.rotation.x = -0.45; arm.rotation.z = s*0.12; g.add(arm);
-    const hand = box(0.1,0.1,0.1,matSkin); hand.position.set(s*0.3,0.5,0.22); g.add(hand); }
-  const head = new THREE.Mesh(new THREE.SphereGeometry(0.15, 12, 10), matSkin); head.position.set(0,1.14,0); g.add(head);
-  const helm = new THREE.Mesh(new THREE.SphereGeometry(0.17, 12, 10, 0, Math.PI*2, 0, Math.PI*0.58), new THREE.MeshStandardMaterial({color:0x5f6b4a,roughness:0.8,metalness:0.12}));
-  helm.position.set(0,1.16,0); g.add(helm);
-  const brim = box(0.34,0.04,0.24, new THREE.MeshStandardMaterial({color:0x566044,roughness:0.85})); brim.position.set(0,1.14,0.02); g.add(brim);
-  const pack = box(0.28,0.34,0.16, new THREE.MeshStandardMaterial({color:0x7a6a4a,roughness:0.9})); pack.position.set(0,0.82,-0.2); g.add(pack);
-  const gun = box(0.07,0.07,0.72,matGun); gun.position.set(0.18,0.62,0.25); gun.rotation.y = -0.12; g.add(gun);
-  const barrel = box(0.04,0.04,0.35,matGun); barrel.position.set(0.2,0.64,0.7); barrel.rotation.y = -0.12; g.add(barrel);
-  const mag = box(0.06,0.18,0.1,matGun); mag.position.set(0.16,0.5,0.28); mag.rotation.x = 0.3; g.add(mag);
+  const matBody = new THREE.MeshStandardMaterial({ color: 0x6b7648, roughness: 0.9, metalness: 0.04 });
+  const matDark = new THREE.MeshStandardMaterial({ color: 0x39412b, roughness: 0.95, metalness: 0.04 });
+  const matPack = new THREE.MeshStandardMaterial({ color: 0x55603a, roughness: 0.95, metalness: 0.03 });
+  const matSkin = new THREE.MeshStandardMaterial({ color: 0xb9906a, roughness: 0.8, metalness: 0.02 });
+  const matGun  = new THREE.MeshStandardMaterial({ color: 0x20241f, roughness: 0.5, metalness: 0.4 });
+  const box = (w, h, d, m) => new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
+  // legs + boots (mostly hidden from above, but give a base)
+  for (const sz of [-1, 1]) {
+    const leg = box(0.16, 0.52, 0.16, matDark); leg.position.set(-0.02, 0.26, sz * 0.10); g.add(leg);
+    const boot = box(0.22, 0.10, 0.16, matDark); boot.position.set(0.06, 0.05, sz * 0.10); g.add(boot);
+  }
+  // torso: depth along X, width along Z
+  const torso = box(0.30, 0.50, 0.40, matBody); torso.position.set(0, 0.72, 0); g.add(torso);
+  const vest  = box(0.32, 0.30, 0.42, matDark); vest.position.set(0.01, 0.74, 0); g.add(vest);
+  // wide shoulder bar = the signature "soldier from above" silhouette
+  const shoulders = box(0.26, 0.14, 0.56, matDark); shoulders.position.set(0, 0.94, 0); g.add(shoulders);
+  // backpack behind (-X)
+  const pack = box(0.20, 0.40, 0.34, matPack); pack.position.set(-0.25, 0.78, 0); g.add(pack);
+  const bedroll = box(0.26, 0.10, 0.36, matDark); bedroll.position.set(-0.25, 1.0, 0); g.add(bedroll);
+  // helmet dome + lighter cover (prominent round top)
+  const helm = new THREE.Mesh(new THREE.SphereGeometry(0.17, 16, 12), matDark); helm.position.set(0.02, 1.02, 0); helm.scale.set(1, 0.82, 1); g.add(helm);
+  const cover = new THREE.Mesh(new THREE.SphereGeometry(0.155, 16, 10, 0, Math.PI * 2, 0, Math.PI * 0.55), matBody); cover.position.set(0.02, 1.04, 0); cover.scale.set(1, 0.95, 1); g.add(cover);
+  // rifle along the body, on the right (Z+), pointing forward +X
+  const rifle = box(0.70, 0.07, 0.07, matGun); rifle.position.set(0.44, 0.80, 0.16); g.add(rifle);
+  const barrel = box(0.30, 0.035, 0.035, matGun); barrel.position.set(0.92, 0.82, 0.16); g.add(barrel);
+  const mag = box(0.10, 0.16, 0.06, matGun); mag.position.set(0.50, 0.70, 0.16); mag.rotation.x = 0.35; g.add(mag);
+  // arms reaching to the rifle
+  const armF = box(0.20, 0.12, 0.12, matBody); armF.position.set(0.18, 0.86, 0.15); g.add(armF);
+  const armB = box(0.16, 0.12, 0.12, matBody); armB.position.set(0.30, 0.84, 0.16); g.add(armB);
+  const hand = box(0.09, 0.08, 0.10, matSkin); hand.position.set(0.18, 0.82, 0.16); g.add(hand);
   return g;
 }
 
@@ -240,9 +257,15 @@ function goldStampTexture() {
   return tex;
 }
 
-// trapezoid ingot: wider bottom, narrower beveled top, extruded along Z (bar length)
-function makeIngot(material, stampMat) {
-  const W = 1.02, WT = 0.74, H = 0.42, D = 1.42;
+// Real-proportion cast bar. kind 'kg' = 1 kg bar (116 x 53 x 18 mm),
+// kind 'gd' = 400 oz Good Delivery bar (250 x 70 x 40 mm). Trapezoid
+// cross-section (top face a touch smaller than the base, sloped sides),
+// extruded along Z (bar length). No non-uniform scaling anywhere.
+function makeIngot(material, stampMat, kind) {
+  let W, WT, H, D;
+  if (kind === 'gd') { D = 2.50; W = 0.74; WT = 0.70; H = 0.40; }
+  else               { D = 1.16; W = 0.53; WT = 0.47; H = 0.18; }
+  const bt = Math.min(H * 0.22, 0.055), bs = Math.min(W * 0.055, 0.02);
   const shape = new THREE.Shape();
   shape.moveTo(-W / 2, 0);
   shape.lineTo(W / 2, 0);
@@ -250,7 +273,7 @@ function makeIngot(material, stampMat) {
   shape.lineTo(-WT / 2, H);
   shape.closePath();
   const geo = new THREE.ExtrudeGeometry(shape, {
-    depth: D, bevelEnabled: true, bevelThickness: 0.1, bevelSize: 0.08, bevelSegments: 3, curveSegments: 4,
+    depth: D, bevelEnabled: true, bevelThickness: bt, bevelSize: bs, bevelSegments: 2, curveSegments: 3,
   });
   geo.computeBoundingBox();
   const bb = geo.boundingBox;
@@ -259,35 +282,37 @@ function makeIngot(material, stampMat) {
   const sizeZ = bb.max.z - bb.min.z;
   const g = new THREE.Group();
   g.add(new THREE.Mesh(geo, material));
-  // engraved stamp plate on the flat top face
-  const stamp = new THREE.Mesh(new THREE.PlaneGeometry(WT * 0.72, sizeZ * 0.42), stampMat);
+  // engraved stamp plate on the flat top face (kept near-square, not stretched)
+  const sw = WT * 0.72, sl = Math.min(D * 0.5, WT * 1.1);
+  const stamp = new THREE.Mesh(new THREE.PlaneGeometry(sw, sl), stampMat);
   stamp.rotation.x = -Math.PI / 2;
-  stamp.position.set(0, topY + 0.004, 0);
+  stamp.position.set(0, topY + 0.003, 0);
   g.add(stamp);
   return g;
 }
 
-function makeGoldSet(stack) {
+function makeGoldSet(kind, stack) {
+  kind = kind === 'gd' ? 'gd' : 'kg';
   const material = new THREE.MeshPhysicalMaterial({
-    color: 0xffc94a, metalness: 1.0, roughness: 0.18,
-    envMapIntensity: 1.6, clearcoat: 0.35, clearcoatRoughness: 0.24, reflectivity: 1.0,
+    color: 0xffd35a, metalness: 1.0, roughness: 0.16,
+    envMapIntensity: 1.7, clearcoat: 0.4, clearcoatRoughness: 0.2, reflectivity: 1.0,
   });
   const stampMat = new THREE.MeshBasicMaterial({
     map: goldStampTexture(), transparent: true, depthWrite: false, opacity: 0.95,
   });
   const g = new THREE.Group();
-  const probe = makeIngot(material, stampMat);
+  const probe = makeIngot(material, stampMat, kind);
   const ps = new THREE.Vector3(); new THREE.Box3().setFromObject(probe).getSize(ps);
   if (!stack) {
     probe.position.set(0, ps.y / 2, 0);
     g.add(probe);
   } else {
-    const layers = [4, 2, 1]; // pyramid of 7 ingots
+    const layers = [4, 2, 1]; // pyramid of 7 natural-size bars
     for (let li = 0; li < layers.length; li++) {
       const n = layers[li];
       for (let i = 0; i < n; i++) {
-        const ing = makeIngot(material, stampMat);
-        ing.position.set((i - (n - 1) / 2) * ps.x * 1.04, li * ps.y * 0.9 + ps.y / 2, 0);
+        const ing = makeIngot(material, stampMat, 'kg');
+        ing.position.set((i - (n - 1) / 2) * ps.x * 1.05, li * ps.y * 0.92 + ps.y / 2, 0);
         g.add(ing);
       }
     }
@@ -343,7 +368,7 @@ window.renderJob = async function(job) {
   const isGold = job.kind === 'gold' || job.proc === 'gold';
   if (isGold) {
     scene.environment = goldEnv();
-    const root = makeGoldSet(!!job.stack);
+    const root = makeGoldSet(job.bar === 'gd' ? 'gd' : 'kg', !!job.stack);
     scene.add(root);
     frameOblique(root, job.cam || {});
     renderer.render(scene, camera);

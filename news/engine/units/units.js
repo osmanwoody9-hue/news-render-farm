@@ -18,9 +18,17 @@
   const wrapPi = a => { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; };
 
   const BASE = '/news/library/units/';
-  const FILES = ['jet', 'heli', 'heli-rotor', 'drone', 'quad', 'tank', 'turret', 'truck', 'soldier', 'gold', 'gold-stack'];
+  const FILES = ['jet', 'heli', 'heli-rotor', 'drone', 'quad', 'tank', 'turret', 'truck', 'soldier', 'gold', 'gold-gd', 'gold-stack'];
   const IMG = Object.create(null);
   let loading = null;
+
+  // مقياس واقعي مشترك لكل وحدات الأرض (نفس بكسل/متر)، زي Generals:
+  // دبابة 10م، شاحنة 7م، جندي ~1م. البكسل/متر عند zoomScale=1.
+  const GROUND_PXM = 5.9;
+  // الهوا ليه مقياسه المستقل، بس نسبة الطيارة للهلي واقعية (19:17).
+  const AIR_PXM = 4.36;
+  const GROUND_M = { tank: 10, turret: 10, truck: 7, soldier: 1.0, soldiers: 1.0, squad: 1.0 };
+  const AIR_M = { jet: 19, fighter: 19, heli: 17, helicopter: 17 };
 
   function G() { return window.ENGINE || {}; }
 
@@ -254,7 +262,7 @@
   }
 
   function drawJet(c, x, y, ang, s, opts, o) {
-    const t = opts.t, phase = opts.phase || 0, size = 72 * s;
+    const t = opts.t, phase = opts.phase || 0, size = AIR_M.jet * AIR_PXM * s;
     const alt = 26, by = y - alt * .42 * s;
     // ذيل الدخان (كونترايل) — من نفس المسار، مش من حالة سابقة
     if (o.L && o.f > 0.015) {
@@ -288,7 +296,7 @@
   }
 
   function drawHeli(c, x, y, ang, s, opts, o) {
-    const t = opts.t, phase = opts.phase || 0, size = 58 * s;
+    const t = opts.t, phase = opts.phase || 0, size = AIR_M.heli * AIR_PXM * s;
     const h = opts.hover;
     const hovering = h && h.t != null && t >= h.t && t <= h.t + (h.dur == null ? 1.8 : h.dur);
     const bob = Math.sin(t * 2.4 + phase) * 2.2 * s + (hovering ? Math.sin(t * 3.4 + phase) * 3.2 * s : 0);
@@ -302,7 +310,7 @@
     disc.addColorStop(0, 'rgba(210,215,220,.04)'); disc.addColorStop(.72, 'rgba(210,215,220,.13)'); disc.addColorStop(1, 'rgba(210,215,220,0)');
     c.fillStyle = disc; c.beginPath(); c.arc(x, by, size * .73, 0, 7); c.fill();
     c.restore();
-    sprite(c, 'heli-rotor', x, by, rot, 86 * s, o.alpha * .62, o.fx);
+    sprite(c, 'heli-rotor', x, by, rot, size * 1.48, o.alpha * .62, o.fx);
     // مروحة الذيل الصغيرة
     c.save(); c.translate(x, by); c.rotate(ang); c.globalAlpha = o.alpha * .45; c.fillStyle = '#20261f';
     c.beginPath(); c.ellipse(-size * .46, 0, size * .015, size * .075, t * 30, 0, 7); c.fill(); c.restore();
@@ -339,7 +347,7 @@
   }
 
   function drawTank(c, x, y, ang, s, opts, o) {
-    const t = opts.t, size = 50 * s;
+    const t = opts.t, size = GROUND_M.tank * GROUND_PXM * s;
     dust(c, o.L, o.f, x, y, ang, s, o.alpha, t, 3);
     shadow(c, x, y, ang, size, 4, s, o.alpha);
     sprite(c, 'tank', x, y, ang, size, o.alpha, o.fx);
@@ -360,25 +368,62 @@
   }
 
   function drawTruck(c, x, y, ang, s, opts, o) {
-    const t = opts.t, size = 45 * s;
+    const t = opts.t, size = GROUND_M.truck * GROUND_PXM * s;
     dust(c, o.L, o.f, x, y, ang, s, o.alpha, t, 2);
     shadow(c, x, y, ang, size, 4, s, o.alpha);
     sprite(c, 'truck', x, y, ang, size, o.alpha, o.fx);
   }
 
+  // علامة الفصيل: حلقة خفيفة حوالين المجموعة + شيفرون صغير فوقها
+  function squadMarker(c, cx, cy, r, alpha, t, phase) {
+    c.save();
+    c.globalAlpha = alpha * 0.45;
+    c.strokeStyle = 'rgba(255,224,130,.7)';
+    c.lineWidth = 1.5; c.setLineDash([4, 6]);
+    c.lineDashOffset = -((t * 12 + (phase || 0) * 6) % 10);
+    c.beginPath(); c.arc(cx, cy, r, 0, Math.PI * 2); c.stroke();
+    c.setLineDash([]);
+    const cyv = cy - r - 7, bobY = Math.sin(t * 3.2 + (phase || 0)) * 1.5;
+    c.globalAlpha = alpha * 0.9;
+    c.strokeStyle = 'rgba(255,214,90,.95)';
+    c.lineWidth = 2; c.lineJoin = 'round'; c.lineCap = 'round';
+    c.shadowColor = 'rgba(255,200,70,.8)'; c.shadowBlur = 5;
+    c.beginPath();
+    c.moveTo(cx - 5, cyv - 4 + bobY);
+    c.lineTo(cx, cyv + 2 + bobY);
+    c.lineTo(cx + 5, cyv - 4 + bobY);
+    c.stroke();
+    c.restore();
+  }
+
   function drawSquad(c, x, y, ang, s, opts, o) {
     const t = opts.t, phase = opts.phase || 0;
-    const size = 16 * s, spacing = 6 * s;
-    const form = opts.formation || [[0, 0], [-1.25, 1.05], [-1.25, -1.05], [-2.5, .5], [-2.5, -.5], [-3.65, 0]];
+    const pxm = GROUND_PXM * s;               // بكسل لكل متر
+    const size = GROUND_M.soldier * pxm;      // حجم الجندي الواحد (صغير حسب النسب الحقيقية)
+    // تشكيل وتد (wedge) بالمتر: زعيم قدام والفصيل وراه
+    const form = opts.formation || [
+      [0, 0], [-1.6, 1.1], [-1.6, -1.1], [-3.1, 2.0], [-3.1, 0], [-3.1, -2.0], [-4.7, 1.1], [-4.7, -1.1],
+    ];
     const count = clamp(opts.count || form.length, 1, form.length) | 0;
+    const pts = [];
+    let sx = 0, sy = 0;
     for (let i = 0; i < count; i++) {
       const [fx, fy] = form[i];
-      const lx = fx * spacing, ly = fy * spacing;
+      const lx = fx * pxm, ly = fy * pxm;
       const wx = x + Math.cos(ang) * lx - Math.sin(ang) * ly;
       const wy = y + Math.sin(ang) * lx + Math.cos(ang) * ly;
-      const bob = Math.sin(t * 6.5 + phase + i * 1.7) * (1.1 - 0.12 * i) * s;
-      shadow(c, wx, wy + bob, ang, size, 2, s, o.alpha * .8);
-      sprite(c, 'soldier', wx, wy + bob, ang + (i % 2 ? .045 : -.045), size, o.alpha, o.fx);
+      pts.push([wx, wy, i]);
+      sx += wx; sy += wy;
+    }
+    if (!pts.length) return;
+    sx /= pts.length; sy /= pts.length;
+    let maxR = size * 0.5;
+    for (const [wx, wy] of pts) maxR = Math.max(maxR, Math.hypot(wx - sx, wy - sy) + size * 0.6);
+    squadMarker(c, sx, sy, maxR, o.alpha, t, phase);
+    for (const [wx, wy, i] of pts) {
+      const bob = Math.sin(t * 6.5 + phase + i * 1.7) * (size * 0.12);
+      shadow(c, wx, wy + size * 0.12, ang, size * 2.0, 0.5, s * 0.5, o.alpha * .55);
+      sprite(c, 'soldier', wx, wy + bob, ang + (i % 2 ? .05 : -.05), size, o.alpha, o.fx);
     }
   }
 
@@ -394,15 +439,15 @@
     alpha *= Math.min(1, seg(t, t0, t0 + .22));
     const key = String(unit || 'jet').toLowerCase();
     const isAir = /jet|fighter|heli|helicopter|drone|shahed|quad|quadcopter/.test(key);
-    const baseScale = (opts.scale == null) ? (isAir ? 1.15 : 1.0) : opts.scale;
-    const s = zoomScale() * baseScale;
+    const s = zoomScale() * (opts.scale == null ? 1 : opts.scale);
     // هوا: صبغة رمادية عسكرية فاتحة افتراضية + حد فاتح رفيع. أرض: الحد متاح بـ opts.outline
+    const isSoldier = /soldier|squad/.test(key);
     const fx = {
       tint: opts.tint || ((key === 'jet' || key === 'fighter') ? '#aab2a2' : null),
       outline: opts.outline !== false,
-      outlineColor: opts.outlineColor || 'rgba(228,236,244,.95)',
-      outlineBlur: opts.outlineBlur != null ? opts.outlineBlur : (isAir ? 2.4 : 1.6),
-      outlineAlpha: isAir ? 0.95 : 0.7,
+      outlineColor: opts.outlineColor || (isSoldier ? 'rgba(26,32,18,.92)' : 'rgba(228,236,244,.95)'),
+      outlineBlur: opts.outlineBlur != null ? opts.outlineBlur : (isAir ? 2.4 : (isSoldier ? 1.1 : 1.6)),
+      outlineAlpha: isAir ? 0.95 : (isSoldier ? 0.8 : 0.7),
     };
     if (!isAir && opts.checkLand !== false) warnIfWater(pts, key);
     const c = ctxOf(opts);
@@ -448,8 +493,9 @@
     return { x, y, ang, s, alpha, pos, f };
   }
 
-  // ------ الذهب: سبائك لميعة بحواف مشطوفة وختم، مع لمعة بتمر ------
-  // ------ ذهب: سبيكة ذهب واقعية (معدن لامع، bevel، ختم 999.9) ------
+  // ------ الذهب: كارت مقرّب (inset) فيه سبيكة 3D بالنسب الحقيقية + دبوس على الخريطة ------
+  // ملاحظة: السبيكة الحقيقية مستحيل تبان على مقياس الخريطة، فبنعرضها في كارت مقرّب.
+  // ingot/nugget بقوا احتياطي كانفس بس (لو سبايت الـ 3D لسه ما اتولدش).
   function ingot(c, cx, cy, w, rot, dark) {
     const h = w * .36, top = h * .64;
     const inset = w * .085;
@@ -555,6 +601,105 @@
     c.fillStyle = hl; c.beginPath(); c.ellipse(-r * .2, -r * .3, r * .42, r * .22, -.5, 0, Math.PI*2); c.fill();
     c.restore();
   }
+  function roundRect(c, x, y, w, h, r) {
+    c.beginPath();
+    c.moveTo(x + r, y);
+    c.arcTo(x + w, y, x + w, y + h, r);
+    c.arcTo(x + w, y + h, x, y + h, r);
+    c.arcTo(x, y + h, x, y, r);
+    c.arcTo(x, y, x + w, y, r);
+    c.closePath();
+  }
+  // دبوس الموقع على الخريطة (نقطة ذهب + حلقة نابضة)
+  function goldPin(c, x, y, alpha, t) {
+    c.save();
+    c.globalAlpha = alpha;
+    const g = c.createRadialGradient(x, y, 0, x, y, 16);
+    g.addColorStop(0, 'rgba(255,214,90,.5)'); g.addColorStop(1, 'rgba(255,190,40,0)');
+    c.fillStyle = g; c.beginPath(); c.arc(x, y, 16, 0, 7); c.fill();
+    const ph = (t * 0.8) % 1;
+    c.globalAlpha = alpha * (1 - ph) * 0.6;
+    c.strokeStyle = 'rgba(255,214,90,.95)'; c.lineWidth = 1.4;
+    c.beginPath(); c.arc(x, y, 5 + ph * 14, 0, 7); c.stroke();
+    c.globalAlpha = alpha;
+    c.fillStyle = '#ffd35a'; c.strokeStyle = 'rgba(70,46,4,.9)'; c.lineWidth = 1.2;
+    c.beginPath(); c.arc(x, y, 3.4, 0, 7); c.fill(); c.stroke();
+    c.restore();
+  }
+  // كارت مقرّب ~300x200 فيه السبيكة بالنسب الحقيقية + خلفية استوديو + لمعة + خط بيوصل للدبوس
+  function drawGoldCard(c, px, py, alpha, intro, t, t0, opts) {
+    const W = opts.cardW || 300, H = opts.cardH || 200;
+    const cvsW = G().W || (c.canvas && c.canvas.width) || 1920;
+    const cvsH = G().H || (c.canvas && c.canvas.height) || 1080;
+    let x = px + 46, y = py - H - 44;
+    if (x + W > cvsW - 16) x = px - W - 46;
+    x = clamp(x, 16, cvsW - W - 16);
+    y = clamp(y, 16, cvsH - H - 16);
+    const k = 0.86 + 0.14 * intro, ccx = x + W / 2, ccy = y + H / 2;
+
+    // خط رفيع من الدبوس لحد أقرب نقطة في الكارت
+    const lx = clamp(px, x + 10, x + W - 10), ly = clamp(py, y + 10, y + H - 10);
+    c.save();
+    c.globalAlpha = alpha * Math.min(1, intro);
+    c.strokeStyle = 'rgba(255,214,110,.55)'; c.lineWidth = 1.2; c.setLineDash([3, 4]);
+    c.beginPath(); c.moveTo(px, py); c.lineTo(lx, ly); c.stroke();
+    c.setLineDash([]);
+    c.restore();
+
+    c.save();
+    c.globalAlpha = alpha * Math.min(1, intro);
+    c.translate(ccx, ccy); c.scale(k, k); c.translate(-ccx, -ccy);
+
+    // ظل الكارت
+    c.save();
+    c.shadowColor = 'rgba(0,0,0,.55)'; c.shadowBlur = 26; c.shadowOffsetY = 10;
+    roundRect(c, x, y, W, H, 14); c.fillStyle = '#12151b'; c.fill();
+    c.restore();
+
+    roundRect(c, x, y, W, H, 14); c.save(); c.clip();
+    const bg = c.createLinearGradient(x, y, x, y + H);
+    bg.addColorStop(0, '#2c313b'); bg.addColorStop(.55, '#1d2129'); bg.addColorStop(1, '#12151b');
+    c.fillStyle = bg; c.fillRect(x, y, W, H);
+    const spot = c.createRadialGradient(ccx, y + H * .42, 0, ccx, y + H * .42, W * .6);
+    spot.addColorStop(0, 'rgba(255,226,150,.20)'); spot.addColorStop(1, 'rgba(255,226,150,0)');
+    c.fillStyle = spot; c.fillRect(x, y, W, H);
+
+    // السبيكة: صورة الـ 3D مرة واحدة بحجم موحّد (مفيش أي شد/تمطيط)
+    const name = opts.stack ? 'gold-stack' : (opts.goodDelivery ? 'gold-gd' : 'gold');
+    const barSize = Math.min(W, H) - 34;
+    let drew = false;
+    if (IMG[name]) { goldSprite(c, name, ccx, ccy + 2, barSize, opts.rot || 0); drew = true; }
+    else if (name !== 'gold' && IMG['gold']) { goldSprite(c, 'gold', ccx, ccy + 2, barSize, opts.rot || 0); drew = true; }
+    if (!drew) {
+      ingot(c, ccx, ccy + 6, barSize * 0.62, opts.rot || 0, false);
+      if (opts.stack) { ingot(c, ccx - barSize * .15, ccy + 6 + barSize * .13, barSize * 0.46, -3, true); ingot(c, ccx + barSize * .15, ccy + 6 + barSize * .13, barSize * 0.46, 3, true); }
+    }
+
+    // لمعة بتعدّي على الكارت (محسوبة من t)
+    if (opts.shine !== false) {
+      const cyc = opts.shineEvery || 2.7, ph = ((t - t0) / cyc) % 1;
+      if (ph >= 0 && ph < .42) {
+        const kk = ph / .42, xx = lerp(x - W * .3, x + W * 1.3, kk), op = Math.sin(Math.PI * kk) * .5;
+        c.save();
+        c.globalCompositeOperation = 'lighter';
+        c.translate(xx, 0); c.rotate(-.4);
+        const g = c.createLinearGradient(-22, 0, 22, 0);
+        g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(.5, `rgba(255,252,224,${op})`); g.addColorStop(1, 'rgba(255,255,255,0)');
+        c.fillStyle = g; c.fillRect(-22, y - 40, 44, H + 80);
+        c.restore();
+      }
+    }
+    c.restore(); // نهاية القص
+
+    // برواز ذهبي رفيع
+    roundRect(c, x + .5, y + .5, W - 1, H - 1, 14);
+    c.strokeStyle = 'rgba(255,211,90,.9)'; c.lineWidth = 2; c.stroke();
+    roundRect(c, x + 4.5, y + 4.5, W - 9, H - 9, 11);
+    c.strokeStyle = 'rgba(255,211,90,.22)'; c.lineWidth = 1; c.stroke();
+    c.restore();
+  }
+  // API: goldBars([lng,lat], t0, { t, stack, card }) — الافتراضي كارت مقرّب.
+  // opts.loose === true بيضيف سبائك على الأرض جنب الدبوس (مش افتراضي).
   function goldBars(at, t0, opts) {
     opts = opts || {};
     const t = opts.t;
@@ -565,67 +710,23 @@
     if (opts.tout != null && t > opts.tout) alpha = 1 - seg(t, opts.tout, opts.tout + fade);
     if (alpha <= 0.01) return null;
     const c = ctxOf(opts), p = G().P(at);
-    const s = zoomScale() * (opts.scale || 1);
-    const k = opts.pop === false ? 1 : easeOutBack(seg(t, t0, t0 + .7));
-    const seed = opts.seed == null ? 17 : opts.seed;
+    const px = p[0], py = p[1];
+    const appear = Math.min(1, seg(t, t0, t0 + .18));
+    const intro = easeOutBack(seg(t, t0, t0 + .7));
 
-    c.save();
-    c.globalAlpha = alpha * Math.min(1, seg(t, t0, t0 + .18));
-    c.translate(p[0], p[1]); c.rotate((opts.rot || 0) * Math.PI / 180); c.scale(k * s, k * s);
+    goldPin(c, px, py, alpha * appear, t);
 
-    // ظل تلامس ناعم تحت الكومة
-    c.save();
-    const sh = c.createRadialGradient(0, 30, 0, 0, 30, 136);
-    sh.addColorStop(0, 'rgba(0,0,0,.5)'); sh.addColorStop(.6, 'rgba(0,0,0,.24)'); sh.addColorStop(1, 'rgba(0,0,0,0)');
-    c.fillStyle = sh; c.beginPath(); c.ellipse(0, 32, 136, 44, 0, 0, Math.PI * 2); c.fill();
-    c.restore();
-
-    const glow = c.createRadialGradient(0, 4, 0, 0, 4, 150);
-    glow.addColorStop(0, 'rgba(255,214,110,.22)'); glow.addColorStop(.55, 'rgba(255,186,40,.09)'); glow.addColorStop(1, 'rgba(255,170,30,0)');
-    c.fillStyle = glow; c.beginPath(); c.arc(0, 4, 150, 0, 7); c.fill();
-
-    if (IMG['gold'] || IMG['gold-stack']) {
-      // سبائك 3D حقيقية من render-unit-sprites.js (مخلوطة على الأرض)
-      if (IMG['gold']) {
-        goldSprite(c, 'gold', -104, 40, 96, 12);
-        goldSprite(c, 'gold', 108, 44, 92, -16);
-        goldSprite(c, 'gold', -68, -46, 74, 8);
+    if (opts.loose === true) {
+      const s = zoomScale() * (opts.scale || 1);
+      c.save(); c.globalAlpha = alpha * appear; c.translate(px, py);
+      for (const [dx, dy, sz, rt] of [[-26, 14, 34, 10], [24, 18, 32, -14], [-4, -12, 30, 4]]) {
+        goldSprite(c, 'gold', dx * s, dy * s, sz * s, rt);
       }
-      if (IMG['gold-stack']) goldSprite(c, 'gold-stack', 0, -14, 208, -5);
-    } else {
-      // احتياطي لحد ما سبائك الـ 3D تتولد: رسم كارتوني على الكانفس
-      if (opts.granules !== false && G().rng) {
-        const r = G().rng(seed);
-        for (let i = 0; i < 9; i++) {
-          const a = r() * Math.PI * 2, d = 46 + r() * 58;
-          nugget(c, Math.cos(a) * d, 30 + Math.sin(a) * d * .38, 4.5 + r() * 4.5, r() * 6);
-        }
-      }
-      ingot(c, -46, 30, 74, -4, false);
-      ingot(c, 38, 32, 72, 5, true);
-      ingot(c, -6, 10, 78, -1, false);
-      ingot(c, -2, -16, 72, 2, true);
-      ingot(c, 0, -38, 60, -2, false);
+      c.restore();
     }
 
-    // لمعة بتمر على السبائك (المحسوب من t، مش مؤقت)
-    if (opts.shine !== false) {
-      const cyc = opts.shineEvery || 2.7;
-      const ph = ((t - t0) / cyc) % 1;
-      if (ph >= 0 && ph < .42) {
-        const kk = ph / .42, xx = lerp(-160, 160, kk), op = Math.sin(Math.PI * kk) * .58;
-        c.save();
-        c.beginPath(); c.rect(-124, -104, 248, 190); c.clip();
-        c.globalCompositeOperation = 'lighter';
-        c.translate(xx, 0); c.rotate(-.42);
-        const g = c.createLinearGradient(-28, 0, 28, 0);
-        g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(.5, `rgba(255,252,224,${op})`); g.addColorStop(1, 'rgba(255,255,255,0)');
-        c.fillStyle = g; c.fillRect(-28, -140, 56, 280);
-        c.restore();
-      }
-    }
-    c.restore();
-    return { x: p[0], y: p[1], s };
+    if (opts.card !== false) drawGoldCard(c, px, py, alpha, intro, t, t0, opts);
+    return { x: px, y: py, s: zoomScale() };
   }
 
   // ----- انفجار عند الهدف (بيعيد استخدام explosion بتاع المحرك) -----

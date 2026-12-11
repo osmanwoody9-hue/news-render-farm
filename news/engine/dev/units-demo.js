@@ -34,8 +34,8 @@
       const post = {};
       const U = window.UNITS;
 
-      // Gold: on land in Sudan
-      U.goldBars([36.6, 17.7], 0.9, { t, scale: 0.95, seed: 17 });
+      // Gold: land in Sudan, inset card + pin (kept clear of every unit)
+      U.goldBars([37.4, 18.0], 0.9, { t, stack: false, card: true, seed: 17 });
 
       // Jets: air paths (air can cross sea/land)
       U.path('jet', [[35.6, 18.4], [41.6, 14.2]], 0.4, 4.6, { t, fade: .5, phase: 1.1 });
@@ -60,8 +60,8 @@
       // Truck on a land road in Sudan
       U.path('truck', [[35.8, 18.2], [36.5, 17.5]], 0.5, 5.6, { t, phase: 1.9 });
 
-      // Infantry squad (6) on land in Yemen
-      U.path('soldiers', [[43.4, 14.7], [43.9, 14.3]], 0.5, 5.6, { t, count: 6, phase: .4 });
+      // Infantry squad (7) on land right next to the tank (Sudan), clear of the aim line
+      U.path('soldiers', [[34.6, 16.8], [35.0, 16.5]], 0.5, 5.6, { t, count: 7, phase: .4 });
 
       // Illustrative impacts over land
       U.impact([41.6, 14.2], t, 4.6, { scale: .7, seed: 7 });
