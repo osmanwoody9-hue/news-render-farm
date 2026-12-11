@@ -46,6 +46,8 @@ const PAGE = `<!doctype html><html><head><meta charset="utf-8">
 <script type="module">
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 
 const SIZE = ${SIZE};
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
@@ -56,6 +58,7 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.15;
 renderer.setClearColor(0x000000, 0);
 document.body.appendChild(renderer.domElement);
+const ktx2 = new KTX2Loader().setTranscoderPath('https://unpkg.com/three@0.160.0/examples/jsm/libs/basis/').detectSupport(renderer);
 
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(32, 1, 0.05, 200);
@@ -93,10 +96,12 @@ function frameObject(obj, camOpts) {
   obj.position.sub(center);
   obj.position.y += (size.y * 0.02);
 
-  const az = (camOpts.az || 35) * Math.PI / 180;
-  const el = (camOpts.el || 52) * Math.PI / 180;
+  const az = 0; // keep nose pointing screen-right (+X); slight tilt only toward the viewer
+  // sprites get rotated by heading on the map, so the camera must look (almost) straight down
+  const el = Math.max(camOpts.el || 52, 84) * Math.PI / 180;
   const dist = (camOpts.dist || 1.25) * 2.2;
   camera.position.set(Math.cos(el)*Math.sin(az)*dist, Math.sin(el)*dist, Math.cos(el)*Math.cos(az)*dist);
+  camera.up.set(0, 0, -1);
   camera.lookAt(0, 0, 0);
   camera.updateProjectionMatrix();
 }
@@ -195,6 +200,8 @@ function makeShahed() {
 function loadGLB(url) {
   return new Promise((resolve, reject) => {
     const loader = new GLTFLoader();
+    loader.setKTX2Loader(ktx2);
+    loader.setMeshoptDecoder(MeshoptDecoder);
     loader.load(url, gltf => resolve(gltf.scene), undefined, err => reject(err));
   });
 }
@@ -204,6 +211,8 @@ window.renderJob = async function(job) {
   let root;
   if (job.proc === 'soldier') {
     root = makeSoldier();
+  } else if (job.proc === 'drone' || job.proc === 'shahed' || !job.model) {
+    root = makeShahed();
   } else {
     root = await loadGLB(job.model);
     // orient: tevy models are Y-up, forward +Z. We want top-down-ish 45deg with nose pointing +X on screen.
@@ -217,8 +226,9 @@ window.renderJob = async function(job) {
   renderer.render(scene, camera);
 
   // trim to content bounds and return png data url
-  const canvas = renderer.domElement;
+  const canvas = document.createElement('canvas'); canvas.width = SIZE; canvas.height = SIZE;
   const ctx = canvas.getContext('2d');
+  ctx.drawImage(renderer.domElement, 0, 0);
   const img = ctx.getImageData(0,0,SIZE,SIZE).data;
   let minX=SIZE,minY=SIZE,maxX=-1,maxY=-1;
   for (let y=0;y<SIZE;y++) for (let x=0;x<SIZE;x++) { const a = img[(y*SIZE+x)*4+3]; if (a>8) { if(x<minX)minX=x; if(x>maxX)maxX=x; if(y<minY)minY=y; if(y>maxY)maxY=y; } }
@@ -243,7 +253,7 @@ window.ready = true;
   fs.mkdirSync(OUT, { recursive: true });
   const browser = await puppeteer.launch({
     headless: 'new', executablePath: CHROME,
-    args: ['--no-sandbox', '--disable-gpu-sandbox', '--enable-webgl', '--ignore-gpu-blocklist', '--use-angle=swiftshader', '--allow-file-access-from-files']
+    args: ['--no-sandbox', '--disable-gpu-sandbox', '--enable-webgl', '--ignore-gpu-blocklist', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--allow-file-access-from-files']
   });
   const page = await browser.newPage();
   page.on('console', m => console.log('[page]', m.text()));

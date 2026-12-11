@@ -24,7 +24,7 @@ jobs:
         run: |
           export CHROME=$(which google-chrome)
           node news/engine/dev/render-unit-sprites.js 2>&1 | tee out/sprites.log || true
-          mkdir -p out/units && cp news/library/units/*.png out/units/ 2>/dev/null || true
+          mkdir -p out/units && cp news/library/units/*.png out/units/ 2>/dev/null || true; ls -la news/library/units
       - uses: actions/upload-artifact@v4
         with:
           name: sprites
