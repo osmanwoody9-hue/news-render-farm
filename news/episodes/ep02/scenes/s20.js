@@ -27,7 +27,7 @@ function summaryCard(t, tin, tout, title, lines, acc, rgb) {
   if (t < tin || t > tout) return;
   const o = seg(t, tin, tin + 0.5) * (1 - seg(t, tout - 0.6, tout));
   if (o <= 0.02) return;
-  const c = uctx, x = 260, y = 225, w = 1400, h = 395;
+  const c = uctx, x = 260, y = 225, w = 1400, h = Math.max(395, 140 + lines.length * 62);
   c.save(); c.globalAlpha = o;
   c.shadowColor = 'rgba(0,0,0,.75)'; c.shadowBlur = 44; c.shadowOffsetY = 14;
   rrect(c, x, y, w, h, 20); c.fillStyle = 'rgba(8,13,22,.95)'; c.fill(); c.shadowColor = 'transparent';
