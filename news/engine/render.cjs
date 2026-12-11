@@ -54,7 +54,7 @@ const ffmpegBin = () => { const p = path.join(ROOT, '2D/tools/portable/ffmpeg/bi
 
 (async () => {
   const srv = await serve(); const port = srv.address().port;
-  const browser = await puppeteer.launch({
+  const browser = await puppeteer.launch({ timeout: 180000, protocolTimeout: 600000,
     headless: opt('headful') ? false : true, executablePath: chromePath(),
     args: [...(GLMODE === 'gpu' ? ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'] : GLMODE === 'gl' ? ['--use-angle=gl', '--ignore-gpu-blocklist'] : GLMODE === 'default' ? ['--ignore-gpu-blocklist'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']), '--enable-webgl', '--disable-web-security', '--window-size=1920,1080', '--hide-scrollbars'],
     defaultViewport: { width: 1920, height: 1080, deviceScaleFactor: 1 },
