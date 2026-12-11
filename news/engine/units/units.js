@@ -24,10 +24,12 @@
 
   // مقياس واقعي مشترك لكل وحدات الأرض (نفس بكسل/متر)، زي Generals:
   // دبابة 10م، شاحنة 7م، جندي ~1م. البكسل/متر عند zoomScale=1.
-  const GROUND_PXM = 5.9;
+  const GROUND_PXM = 8.2; // كبرت (طلب صاحب المشروع): الدبابة والمدرعات أكبر
   // الهوا ليه مقياسه المستقل، بس نسبة الطيارة للهلي واقعية (19:17).
   const AIR_PXM = 4.36;
-  const GROUND_M = { tank: 10, turret: 10, truck: 7, soldier: 1.0, soldiers: 1.0, squad: 1.0 };
+  // المجند مكبّر 2.4× زي لعبة جنرالز (المشاة في اللعبة نفسها مكبّرين عشان يبانوا)،
+  // بس فاضل أصغر بكتير من الدبابة: جسم المجند حوالي ربع طول الدبابة.
+  const GROUND_M = { tank: 10, turret: 10, truck: 7, soldier: 2.4, soldiers: 2.4, squad: 2.4 };
   const AIR_M = { jet: 19, fighter: 19, heli: 17, helicopter: 17 };
 
   function G() { return window.ENGINE || {}; }
