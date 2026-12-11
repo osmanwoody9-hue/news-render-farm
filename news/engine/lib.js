@@ -556,3 +556,17 @@ window.thumb = function () {
   for (let i = 0; i < d.length; i += 4) o.push((d[i] + d[i + 1] + d[i + 2]) / 3 | 0); return o;
 };
 window.ready = (async () => { await document.fonts.load('900 40px Cairo', 'عربي'); await document.fonts.load('700 30px Cairo', 'عربي'); await document.fonts.load('400 20px Cairo', 'abc'); await initMap(); return true; })();
+
+// ---------- واجهة موديول الوحدات العسكرية (news/engine/units/units.js) ----------
+// الموديول بياخد نفس الأدوات دي بدل ما يكررها. كلها دوال أو getters؛ مفيش أي حالة بتتراكم بين الكادرات.
+if (!window.ENGINE) {
+  window.ENGINE = {
+    W, H, P, screenOf, visible, pxPerMeter, gcPoints, gcDist, camPath,
+    clamp, lerp, seg, E, rng, noise1, mix, toAr,
+    loadImg, chip, rtext, withXf, glowStroke, explosion, fire,
+    get ctx() { return ctx; },
+    get uctx() { return uctx; },
+    get hctx() { return hctx; },
+    get map() { return map; },
+  };
+}

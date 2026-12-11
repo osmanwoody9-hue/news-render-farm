@@ -12,6 +12,9 @@ on:
         description: "test mode: render only s01 seconds 0-8 (ignores chunks)"
         type: boolean
         default: false
+      scene:
+        description: "render ONE scene file instead (path from repo root, e.g. news/engine/dev/units-demo.js); overrides test/chunks"
+        default: ""
 
 jobs:
   plan:
@@ -25,7 +28,9 @@ jobs:
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json, os
           ep = "${{ inputs.episode }}"
-          if "${{ inputs.test }}" == "true":
+          if "${{ inputs.scene }}":
+              ids = ["scene"]
+          elif "${{ inputs.test }}" == "true":
               ids = ["test8"]
           else:
               want = os.environ.get("WANT", "").strip()
@@ -68,7 +73,9 @@ jobs:
         run: |
           mkdir -p out
           start=$(date +%s)
-          if [ "${{ matrix.chunk }}" = "test8" ]; then
+          if [ "${{ matrix.chunk }}" = "scene" ]; then
+            node news/engine/render.cjs "${{ inputs.scene }}" out/chunk-scene.mp4 2>&1 | tee out/chunk-scene.log
+          elif [ "${{ matrix.chunk }}" = "test8" ]; then
             node news/engine/render.cjs news/episodes/${{ inputs.episode }}/scenes/s01.js out/chunk-test8.mp4 --to 8 2>&1 | tee out/chunk-test8.log
           else
             bash farm/chunk-${{ matrix.chunk }}.sh 2>&1 | tee out/chunk-${{ matrix.chunk }}.log
