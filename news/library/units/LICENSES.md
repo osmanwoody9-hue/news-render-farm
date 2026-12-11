@@ -42,3 +42,7 @@
 node news/engine/dev/render-unit-sprites.js
 # الناتج: news/library/units/*.png + contact-sheet.png
 ```
+
+
+## الحالة (11 ديسمبر، Claude)
+الصور PNG الحالية في الفولدر ده اترندرت من موديلات tevy.dev على GitHub Actions (المصدر بيقول «All assets are CC0 1.0»، وصفحة الدبابة فيها license CC0-1.0، اتفحصت من جيت هب). الجندي والمسيّرة الدلتا 3D إجرائي من السكريبت نفسه.

@@ -29,7 +29,7 @@ const JOBS = [
   { name: 'tank',      model: 'https://tevy.dev/models/main-battle-tank/v1/lod0.glb',             cam: { az: 35, el: 52, dist: 1.25, target: [0, 1.2, 0] }, hide: ['turret','gun','weapon_station','hatch_commander','hatch_loader','hatch_driver'] },
   { name: 'turret',    model: 'https://tevy.dev/models/main-battle-tank/v1/lod0.glb',             cam: { az: 35, el: 52, dist: 1.25, target: [0, 1.2, 0] }, only: ['turret','gun','weapon_station','hatch_commander','hatch_loader'] },
   { name: 'jet',       model: 'https://tevy.dev/models/stealth-fighter/v1/lod0.glb',              cam: { az: 30, el: 50, dist: 1.18, target: [0, 0.5, 0] }, hide: ['canopy'] },
-  { name: 'heli',      model: 'https://tevy.dev/models/utility-helicopter/v1/lod0.glb',           cam: { az: 35, el: 50, dist: 1.22, target: [0, 1.0, 0] }, hide: ['main_rotor','main_rotor_hub','main_rotor_blades','tail_rotor','tail_rotor_hub','tail_rotor_blades'] },
+  { name: 'heli',      tint: 0x5b6440, model: 'https://tevy.dev/models/utility-helicopter/v1/lod0.glb',           cam: { az: 35, el: 50, dist: 1.22, target: [0, 1.0, 0] }, hide: ['main_rotor','main_rotor_hub','main_rotor_blades','tail_rotor','tail_rotor_hub','tail_rotor_blades'] },
   { name: 'heli-rotor',model: 'https://tevy.dev/models/utility-helicopter/v1/lod0.glb',           cam: { az: 35, el: 68, dist: 1.15, target: [0, 2.2, 0] }, only: ['main_rotor_hub','main_rotor_blades'], rotors: 'main' },
   { name: 'quad',      model: 'https://tevy.dev/models/quad-rotor-recon-drone/v1/lod0.glb',      cam: { az: 35, el: 55, dist: 1.35, target: [0, 0.1, 0] }, hide: [] },
   { name: 'truck',     model: 'https://tevy.dev/models/armoured-scrap-truck/v1/lod0.glb',         cam: { az: 35, el: 52, dist: 1.25, target: [0, 0.9, 0] }, hide: [] },
@@ -220,6 +220,10 @@ window.renderJob = async function(job) {
   }
   filterParts(root, job.only, job.hide);
   setShadows(root);
+  if (job.tint) root.traverse(n => { if (n.isMesh && n.material && n.material.color) {
+    const c = n.material.color; const l = (c.r + c.g + c.b) / 3; // keep shading, swap the paint to military olive
+    n.material.color = new THREE.Color(job.tint).multiplyScalar(0.55 + l * 0.9);
+    if (n.material.map) n.material.map = null; n.material.needsUpdate = true; } });
   scene.add(root);
   frameObject(root, job.cam || {});
   // render
