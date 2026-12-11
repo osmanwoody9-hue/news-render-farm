@@ -82,10 +82,30 @@ jobs:
           fi
           end=$(date +%s)
           echo "WALL_SECONDS=$((end-start))" | tee -a out/chunk-${{ matrix.chunk }}.log
+      - name: review sheets (small JPGs for quick review)
+        run: |
+          f=out/chunk-${{ matrix.chunk }}.mp4
+          if [ -f "$f" ]; then
+            d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f")
+            ffmpeg -v error -y -i "$f" -vf "fps=9/$d,scale=640:-2,tile=3x3" -frames:v 1 out/chunk-${{ matrix.chunk }}-sheet.jpg
+            for p in 0.25 0.5 0.75; do ts=$(python3 -c "print(round($d*$p,2))"); ffmpeg -v error -y -ss $ts -i "$f" -frames:v 1 -q:v 3 out/chunk-${{ matrix.chunk }}-frame-$p.jpg; done
+            # repeated-frame check (stutter): count frames identical to the previous one
+            ffmpeg -v error -i "$f" -vf "mpdecimate=hi=1:lo=1:frac=1,showinfo" -f null - 2>&1 | grep -c "pts_time" > out/kept.txt || true
+            n=$(ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of csv=p=0 "$f")
+            echo "frames=$n kept_after_dedupe=$(cat out/kept.txt)" | tee out/chunk-${{ matrix.chunk }}-frames.txt
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: chunk-${{ matrix.chunk }}
           path: |
             out/chunk-${{ matrix.chunk }}.mp4
             out/chunk-${{ matrix.chunk }}.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: review-${{ matrix.chunk }}
+          path: |
+            out/chunk-${{ matrix.chunk }}-sheet.jpg
+            out/chunk-${{ matrix.chunk }}-frame-*.jpg
+            out/chunk-${{ matrix.chunk }}-frames.txt
+          retention-days: 14
           retention-days: 7
