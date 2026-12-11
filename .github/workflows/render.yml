@@ -100,6 +100,7 @@ jobs:
           path: |
             out/chunk-${{ matrix.chunk }}.mp4
             out/chunk-${{ matrix.chunk }}.log
+          retention-days: 7
       - uses: actions/upload-artifact@v4
         with:
           name: review-${{ matrix.chunk }}
@@ -108,4 +109,3 @@ jobs:
             out/chunk-${{ matrix.chunk }}-frame-*.jpg
             out/chunk-${{ matrix.chunk }}-frames.txt
           retention-days: 14
-          retention-days: 7
