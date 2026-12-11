@@ -18,7 +18,7 @@ function centerText(c, text, y, wt, px, color, o) {
 // زرار الاشتراك: بيظهر، بيتداس، وبيتحول لـ«مشترك ✓»
 function subscribeBtn(c, t) {
   if (t < 1.46) return;
-  const cx = 880, cy = 540, w = 400, h = 104;
+  const cx = 860, cy = 540, w = 400, h = 104;
   const appear = back(seg(t, 1.46, 1.95));
   const press = t > 2.15 && t < 2.4 ? 1 - 0.08 * Math.sin(seg(t, 2.15, 2.4) * Math.PI) : 1;
   const done = seg(t, 2.3, 2.5);
@@ -37,10 +37,10 @@ function subscribeBtn(c, t) {
 // الجرس: بيظهر على «وفعّل الجرس» وبيرن، وعليه نقطة إشعار
 function bell(c, t) {
   if (t < 2.45) return;
-  const cx = 1180, cy = 540;
+  const cx = 1180, cy = 540; // مسافة ٤٠ بكسل عن الزرار، والاتنين في النص
   const appear = back(seg(t, 2.45, 2.85));
   const ring = t > 2.7 && t < 4.2 ? Math.sin((t - 2.7) * 28) * 0.35 * (1 - seg(t, 2.7, 4.2)) : 0;
-  c.save(); c.translate(cx, cy); c.scale(appear * 1.7, appear * 1.7);
+  c.save(); c.translate(cx, cy); c.scale(appear * 1.5, appear * 1.5);
   // دايرة خلفية
   c.beginPath(); c.arc(0, 0, 52, 0, 7); c.fillStyle = 'rgba(255,211,77,.14)'; c.fill();
   c.lineWidth = 2; c.strokeStyle = 'rgba(255,211,77,.55)'; c.stroke();
