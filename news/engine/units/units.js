@@ -18,7 +18,7 @@
   const wrapPi = a => { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; };
 
   const BASE = '/news/library/units/';
-  const FILES = ['jet', 'heli', 'heli-rotor', 'drone', 'quad', 'tank', 'turret', 'truck', 'soldier'];
+  const FILES = ['jet', 'heli', 'heli-rotor', 'drone', 'quad', 'tank', 'turret', 'truck', 'soldier', 'gold', 'gold-stack'];
   const IMG = Object.create(null);
   let loading = null;
 
@@ -166,9 +166,11 @@
     }
   }
   // ------ رسم ------
+  // مقياس الوحدات مربوط بالزووم: عند z 5.5 (منظر إقليمي) = 1.0،
+  // وبيكبر ~1.6× عند z 7.5 (تقريب المدينة/المنطقة اللي بتحصل فيها المواجهات).
   function zoomScale() {
     const g = G(), z = (g.map && g.map.getZoom) ? g.map.getZoom() : 5;
-    return clamp(0.44 * Math.pow(1.10, z - 4), 0.38, 1.15);
+    return clamp(Math.pow(1.265, z - 5.5), 0.5, 2.2);
   }
   function shadow(c, x, y, ang, size, alt, s, alpha) {
     const rx = size * 0.30, ry = size * 0.13;
@@ -178,13 +180,50 @@
     g.addColorStop(0, 'rgba(0,0,0,.62)'); g.addColorStop(.55, 'rgba(0,0,0,.30)'); g.addColorStop(1, 'rgba(0,0,0,0)');
     c.fillStyle = g; c.beginPath(); c.arc(0, 0, rx * 1.25, 0, Math.PI * 2); c.fill(); c.restore();
   }
-  function sprite(c, name, x, y, ang, size, alpha) {
+  // نسخة مصبوغة من الصورة (لون عسكري رمادي فاتح): بتحافظ على بعض الظل الأصلي
+  const TINT_CACHE = Object.create(null);
+  function tintedImage(name, color) {
+    const key = name + '|' + color;
+    if (TINT_CACHE[key]) return TINT_CACHE[key];
+    const im = IMG[name]; if (!im || !im.width) return null;
+    const cv = document.createElement('canvas');
+    cv.width = im.width; cv.height = im.height;
+    const x = cv.getContext('2d');
+    x.drawImage(im, 0, 0);
+    x.globalCompositeOperation = 'source-atop';
+    x.fillStyle = color; x.globalAlpha = 0.55;
+    x.fillRect(0, 0, cv.width, cv.height);
+    TINT_CACHE[key] = cv;
+    return cv;
+  }
+  // fx: { tint, outline, outlineColor, outlineBlur, outlineAlpha }
+  function sprite(c, name, x, y, ang, size, alpha, fx) {
+    fx = fx || {};
     const im = IMG[name];
     c.save(); c.globalAlpha = alpha;
     c.translate(x, y); c.rotate(ang);
-    if (im) c.drawImage(im, -size / 2, -size / 2, size, size);
-    else { c.fillStyle = 'rgba(96,128,96,.85)'; c.beginPath(); c.arc(0, 0, size * .2, 0, 7); c.fill(); }
+    if (im) {
+      const src = fx.tint ? (tintedImage(name, fx.tint) || im) : im;
+      if (fx.outline) {
+        // هالة/حد خارجي فاتح (1–2 px) علشان الوحدة تبان على أي خلفية
+        c.save();
+        c.globalAlpha = alpha * (fx.outlineAlpha == null ? 0.9 : fx.outlineAlpha);
+        c.shadowColor = fx.outlineColor || 'rgba(228,236,244,.95)';
+        c.shadowBlur = fx.outlineBlur == null ? 2.2 : fx.outlineBlur;
+        c.drawImage(src, -size / 2, -size / 2, size, size);
+        c.drawImage(src, -size / 2, -size / 2, size, size);
+        c.restore();
+      }
+      c.drawImage(src, -size / 2, -size / 2, size, size);
+    } else { c.fillStyle = 'rgba(96,128,96,.85)'; c.beginPath(); c.arc(0, 0, size * .2, 0, 7); c.fill(); }
     c.restore();
+  }
+  function goldSprite(c, name, x, y, size, rot) {
+    const im = IMG[name]; if (!im) return false;
+    c.save(); c.translate(x, y); c.rotate(rot * Math.PI / 180);
+    c.shadowColor = 'rgba(255,214,110,.45)'; c.shadowBlur = size * .05;
+    c.drawImage(im, -size / 2, -size / 2, size, size);
+    c.restore(); return true;
   }
   function orbitCircle(c, center, rKm, opts, alpha) {
     const lat = center[1], kx = rKm / (111.32 * Math.max(.15, Math.cos(lat * Math.PI / 180))), ky = rKm / 111.32;
@@ -245,17 +284,17 @@
       c.fillStyle = g; c.beginPath(); c.arc(-size * .45, yy, fl, 0, 7); c.fill();
     }
     c.restore();
-    sprite(c, 'jet', x, by, ang + bank, size, o.alpha);
+    sprite(c, 'jet', x, by, ang + bank, size, o.alpha, o.fx);
   }
 
   function drawHeli(c, x, y, ang, s, opts, o) {
-    const t = opts.t, phase = opts.phase || 0, size = 76 * s;
+    const t = opts.t, phase = opts.phase || 0, size = 58 * s;
     const h = opts.hover;
     const hovering = h && h.t != null && t >= h.t && t <= h.t + (h.dur == null ? 1.8 : h.dur);
     const bob = Math.sin(t * 2.4 + phase) * 2.2 * s + (hovering ? Math.sin(t * 3.4 + phase) * 3.2 * s : 0);
     const by = y - bob;
     shadow(c, x, y, ang, size, 19, s, o.alpha);
-    sprite(c, 'heli', x, by, ang, size, o.alpha);
+    sprite(c, 'heli', x, by, ang, size, o.alpha, o.fx);
     // المروحة الرئيسية: صورة منفصلة بتلف باستمرار
     const rot = ang + (t * Math.PI * 2 * (opts.rotorRev || 5.2)) + phase;
     c.save(); c.globalAlpha = o.alpha * .52;
@@ -263,7 +302,7 @@
     disc.addColorStop(0, 'rgba(210,215,220,.04)'); disc.addColorStop(.72, 'rgba(210,215,220,.13)'); disc.addColorStop(1, 'rgba(210,215,220,0)');
     c.fillStyle = disc; c.beginPath(); c.arc(x, by, size * .73, 0, 7); c.fill();
     c.restore();
-    sprite(c, 'heli-rotor', x, by, rot, 112 * s, o.alpha * .62);
+    sprite(c, 'heli-rotor', x, by, rot, 86 * s, o.alpha * .62, o.fx);
     // مروحة الذيل الصغيرة
     c.save(); c.translate(x, by); c.rotate(ang); c.globalAlpha = o.alpha * .45; c.fillStyle = '#20261f';
     c.beginPath(); c.ellipse(-size * .46, 0, size * .015, size * .075, t * 30, 0, 7); c.fill(); c.restore();
@@ -277,16 +316,16 @@
   }
 
   function drawDrone(c, x, y, ang, s, opts, o) {
-    const t = opts.t, phase = opts.phase || 0, size = 56 * s, by = y - 10 * .4 * s;
+    const t = opts.t, phase = opts.phase || 0, size = 50 * s, by = y - 10 * .4 * s;
     shadow(c, x, y, ang, size, 18, s, o.alpha);
     prop(c, x + Math.cos(ang) * (-size * .34), by + Math.sin(ang) * (-size * .34), ang, size, t, phase, o.alpha * .55);
-    sprite(c, 'drone', x, by, ang, size, o.alpha);
+    sprite(c, 'drone', x, by, ang, size, o.alpha, o.fx);
   }
 
   function drawQuad(c, x, y, ang, s, opts, o) {
-    const t = opts.t, phase = opts.phase || 0, size = 54 * s, by = y - 8 * .35 * s;
+    const t = opts.t, phase = opts.phase || 0, size = 46 * s, by = y - 8 * .35 * s;
     shadow(c, x, y, ang, size, 14, s, o.alpha);
-    sprite(c, 'quad', x, by, ang, size, o.alpha);
+    sprite(c, 'quad', x, by, ang, size, o.alpha, o.fx);
     for (const [dx, dy] of [[.242, .242], [.242, -.242], [-.242, .242], [-.242, -.242]]) {
       const lx = dx * size, ly = dy * size;
       const wx = x + Math.cos(ang) * lx - Math.sin(ang) * ly;
@@ -300,14 +339,14 @@
   }
 
   function drawTank(c, x, y, ang, s, opts, o) {
-    const t = opts.t, size = 64 * s;
+    const t = opts.t, size = 50 * s;
     dust(c, o.L, o.f, x, y, ang, s, o.alpha, t, 3);
     shadow(c, x, y, ang, size, 4, s, o.alpha);
-    sprite(c, 'tank', x, y, ang, size, o.alpha);
+    sprite(c, 'tank', x, y, ang, size, o.alpha, o.fx);
     let ta = ang;
     if (opts.aimAt) { const a = G().P(opts.aimAt); ta = Math.atan2(a[1] - y, a[0] - x); }
     else if (typeof opts.turret === 'number') ta = ang + opts.turret * Math.PI / 180;
-    sprite(c, 'turret', x, y, ta, size, o.alpha);
+    sprite(c, 'turret', x, y, ta, size, o.alpha, o.fx);
     if (opts.fireAt != null) {
       const dt = t - opts.fireAt;
       if (dt >= 0 && dt < .10) {
@@ -321,15 +360,15 @@
   }
 
   function drawTruck(c, x, y, ang, s, opts, o) {
-    const t = opts.t, size = 62 * s;
+    const t = opts.t, size = 45 * s;
     dust(c, o.L, o.f, x, y, ang, s, o.alpha, t, 2);
     shadow(c, x, y, ang, size, 4, s, o.alpha);
-    sprite(c, 'truck', x, y, ang, size, o.alpha);
+    sprite(c, 'truck', x, y, ang, size, o.alpha, o.fx);
   }
 
   function drawSquad(c, x, y, ang, s, opts, o) {
     const t = opts.t, phase = opts.phase || 0;
-    const size = 38 * s, spacing = 14 * s;
+    const size = 16 * s, spacing = 6 * s;
     const form = opts.formation || [[0, 0], [-1.25, 1.05], [-1.25, -1.05], [-2.5, .5], [-2.5, -.5], [-3.65, 0]];
     const count = clamp(opts.count || form.length, 1, form.length) | 0;
     for (let i = 0; i < count; i++) {
@@ -339,7 +378,7 @@
       const wy = y + Math.sin(ang) * lx + Math.cos(ang) * ly;
       const bob = Math.sin(t * 6.5 + phase + i * 1.7) * (1.1 - 0.12 * i) * s;
       shadow(c, wx, wy + bob, ang, size, 2, s, o.alpha * .8);
-      sprite(c, 'soldier', wx, wy + bob, ang + (i % 2 ? .045 : -.045), size, o.alpha);
+      sprite(c, 'soldier', wx, wy + bob, ang + (i % 2 ? .045 : -.045), size, o.alpha, o.fx);
     }
   }
 
@@ -357,6 +396,14 @@
     const isAir = /jet|fighter|heli|helicopter|drone|shahed|quad|quadcopter/.test(key);
     const baseScale = (opts.scale == null) ? (isAir ? 1.15 : 1.0) : opts.scale;
     const s = zoomScale() * baseScale;
+    // هوا: صبغة رمادية عسكرية فاتحة افتراضية + حد فاتح رفيع. أرض: الحد متاح بـ opts.outline
+    const fx = {
+      tint: opts.tint || ((key === 'jet' || key === 'fighter') ? '#aab2a2' : null),
+      outline: opts.outline !== false,
+      outlineColor: opts.outlineColor || 'rgba(228,236,244,.95)',
+      outlineBlur: opts.outlineBlur != null ? opts.outlineBlur : (isAir ? 2.4 : 1.6),
+      outlineAlpha: isAir ? 0.95 : 0.7,
+    };
     if (!isAir && opts.checkLand !== false) warnIfWater(pts, key);
     const c = ctxOf(opts);
     const L = buildPath(pts);
@@ -388,7 +435,7 @@
     }
 
     const q = G().P(pos), x = q[0], y = q[1];
-    const o = { f, L, alpha, pos };
+    const o = { f, L, alpha, pos, fx };
     c.save(); c.globalAlpha = alpha;
     if (key === 'jet' || key === 'fighter') drawJet(c, x, y, ang, s, opts, o);
     else if (key === 'heli' || key === 'helicopter') drawHeli(c, x, y, ang, s, opts, o);
@@ -518,7 +565,7 @@
     if (opts.tout != null && t > opts.tout) alpha = 1 - seg(t, opts.tout, opts.tout + fade);
     if (alpha <= 0.01) return null;
     const c = ctxOf(opts), p = G().P(at);
-    const s = zoomScale() * (opts.scale || 1) * .95;
+    const s = zoomScale() * (opts.scale || 1);
     const k = opts.pop === false ? 1 : easeOutBack(seg(t, t0, t0 + .7));
     const seed = opts.seed == null ? 17 : opts.seed;
 
@@ -526,36 +573,54 @@
     c.globalAlpha = alpha * Math.min(1, seg(t, t0, t0 + .18));
     c.translate(p[0], p[1]); c.rotate((opts.rot || 0) * Math.PI / 180); c.scale(k * s, k * s);
 
-    const glow = c.createRadialGradient(0, 10, 0, 0, 10, 130);
-    glow.addColorStop(0, 'rgba(255,214,110,.22)'); glow.addColorStop(.55, 'rgba(255,186,40,.09)'); glow.addColorStop(1, 'rgba(255,170,30,0)');
-    c.fillStyle = glow; c.beginPath(); c.arc(0, 10, 130, 0, 7); c.fill();
+    // ظل تلامس ناعم تحت الكومة
+    c.save();
+    const sh = c.createRadialGradient(0, 30, 0, 0, 30, 136);
+    sh.addColorStop(0, 'rgba(0,0,0,.5)'); sh.addColorStop(.6, 'rgba(0,0,0,.24)'); sh.addColorStop(1, 'rgba(0,0,0,0)');
+    c.fillStyle = sh; c.beginPath(); c.ellipse(0, 32, 136, 44, 0, 0, Math.PI * 2); c.fill();
+    c.restore();
 
-    if (opts.granules !== false && G().rng) {
-      const r = G().rng(seed);
-      for (let i = 0; i < 9; i++) {
-        const a = r() * Math.PI * 2, d = 46 + r() * 58;
-        nugget(c, Math.cos(a) * d, 30 + Math.sin(a) * d * .38, 4.5 + r() * 4.5, r() * 6);
+    const glow = c.createRadialGradient(0, 4, 0, 0, 4, 150);
+    glow.addColorStop(0, 'rgba(255,214,110,.22)'); glow.addColorStop(.55, 'rgba(255,186,40,.09)'); glow.addColorStop(1, 'rgba(255,170,30,0)');
+    c.fillStyle = glow; c.beginPath(); c.arc(0, 4, 150, 0, 7); c.fill();
+
+    if (IMG['gold'] || IMG['gold-stack']) {
+      // سبائك 3D حقيقية من render-unit-sprites.js (مخلوطة على الأرض)
+      if (IMG['gold']) {
+        goldSprite(c, 'gold', -104, 40, 96, 12);
+        goldSprite(c, 'gold', 108, 44, 92, -16);
+        goldSprite(c, 'gold', -68, -46, 74, 8);
       }
+      if (IMG['gold-stack']) goldSprite(c, 'gold-stack', 0, -14, 208, -5);
+    } else {
+      // احتياطي لحد ما سبائك الـ 3D تتولد: رسم كارتوني على الكانفس
+      if (opts.granules !== false && G().rng) {
+        const r = G().rng(seed);
+        for (let i = 0; i < 9; i++) {
+          const a = r() * Math.PI * 2, d = 46 + r() * 58;
+          nugget(c, Math.cos(a) * d, 30 + Math.sin(a) * d * .38, 4.5 + r() * 4.5, r() * 6);
+        }
+      }
+      ingot(c, -46, 30, 74, -4, false);
+      ingot(c, 38, 32, 72, 5, true);
+      ingot(c, -6, 10, 78, -1, false);
+      ingot(c, -2, -16, 72, 2, true);
+      ingot(c, 0, -38, 60, -2, false);
     }
-    ingot(c, -46, 30, 74, -4, false);
-    ingot(c, 38, 32, 72, 5, true);
-    ingot(c, -6, 10, 78, -1, false);
-    ingot(c, -2, -16, 72, 2, true);
-    ingot(c, 0, -38, 60, -2, false);
 
     // لمعة بتمر على السبائك (المحسوب من t، مش مؤقت)
     if (opts.shine !== false) {
       const cyc = opts.shineEvery || 2.7;
       const ph = ((t - t0) / cyc) % 1;
       if (ph >= 0 && ph < .42) {
-        const kk = ph / .42, xx = lerp(-150, 150, kk), op = Math.sin(Math.PI * kk) * .55;
+        const kk = ph / .42, xx = lerp(-160, 160, kk), op = Math.sin(Math.PI * kk) * .58;
         c.save();
-        c.beginPath(); c.rect(-108, -94, 216, 170); c.clip();
+        c.beginPath(); c.rect(-124, -104, 248, 190); c.clip();
         c.globalCompositeOperation = 'lighter';
         c.translate(xx, 0); c.rotate(-.42);
-        const g = c.createLinearGradient(-26, 0, 26, 0);
+        const g = c.createLinearGradient(-28, 0, 28, 0);
         g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(.5, `rgba(255,252,224,${op})`); g.addColorStop(1, 'rgba(255,255,255,0)');
-        c.fillStyle = g; c.fillRect(-26, -120, 52, 240);
+        c.fillStyle = g; c.fillRect(-28, -140, 56, 280);
         c.restore();
       }
     }

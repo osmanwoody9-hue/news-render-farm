@@ -37,6 +37,9 @@ const JOBS = [
   { name: 'soldier',   model: null, proc: 'soldier', cam: { az: 35, el: 52, dist: 2.2, target: [0, 0.9, 0] } },
   // shahed-like delta drone: procedural 3D (tevy has no shahed; quad model used for 'quad')
   { name: 'drone',     model: null, proc: 'shahed',  cam: { az: 35, el: 54, dist: 1.8, target: [0, 0.1, 0] } },
+  // gold: 3D PBR ingot(s), oblique camera (gold is NOT rotated with heading on the map)
+  { name: 'gold',       kind: 'gold',               cam: { az: 34, el: 40, fit: 1.2 } },
+  { name: 'gold-stack', kind: 'gold', stack: true,  cam: { az: 34, el: 40, fit: 1.15 } },
 ];
 
 const PAGE = `<!doctype html><html><head><meta charset="utf-8">
@@ -48,6 +51,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const SIZE = ${SIZE};
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
@@ -65,6 +69,7 @@ const camera = new THREE.PerspectiveCamera(32, 1, 0.05, 200);
 
 function setupLights() {
   scene.clear();
+  scene.environment = null;
   const amb = new THREE.AmbientLight(0xfff3d6, 0.55);
   scene.add(amb);
   const sun = new THREE.DirectionalLight(0xfff0d0, 2.2);
@@ -206,8 +211,144 @@ function loadGLB(url) {
   });
 }
 
+// -------------------- gold ingot(s): 3D PBR, oblique view --------------------
+let _goldEnv = null;
+function goldEnv() {
+  if (_goldEnv) return _goldEnv;
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const room = new RoomEnvironment();
+  _goldEnv = pmrem.fromScene(room, 0.04).texture;
+  try { room.dispose && room.dispose(); } catch (e) {}
+  try { pmrem.dispose(); } catch (e) {}
+  return _goldEnv;
+}
+
+function goldStampTexture() {
+  const cv = document.createElement('canvas'); cv.width = 512; cv.height = 512;
+  const x = cv.getContext('2d');
+  x.clearRect(0, 0, 512, 512);
+  x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.font = '700 200px Arial';
+  // light lower edge first, then dark digits on top: reads as engraved / embossed
+  x.fillStyle = 'rgba(255,246,205,0.32)';
+  x.fillText('999.9', 256, 262);
+  x.fillStyle = 'rgba(72,44,6,0.90)';
+  x.fillText('999.9', 256, 252);
+  const tex = new THREE.CanvasTexture(cv);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return tex;
+}
+
+// trapezoid ingot: wider bottom, narrower beveled top, extruded along Z (bar length)
+function makeIngot(material, stampMat) {
+  const W = 1.02, WT = 0.74, H = 0.42, D = 1.42;
+  const shape = new THREE.Shape();
+  shape.moveTo(-W / 2, 0);
+  shape.lineTo(W / 2, 0);
+  shape.lineTo(WT / 2, H);
+  shape.lineTo(-WT / 2, H);
+  shape.closePath();
+  const geo = new THREE.ExtrudeGeometry(shape, {
+    depth: D, bevelEnabled: true, bevelThickness: 0.1, bevelSize: 0.08, bevelSegments: 3, curveSegments: 4,
+  });
+  geo.computeBoundingBox();
+  const bb = geo.boundingBox;
+  geo.translate(0, -(bb.min.y + bb.max.y) / 2, -(bb.min.z + bb.max.z) / 2);
+  const topY = (bb.max.y - bb.min.y) / 2;
+  const sizeZ = bb.max.z - bb.min.z;
+  const g = new THREE.Group();
+  g.add(new THREE.Mesh(geo, material));
+  // engraved stamp plate on the flat top face
+  const stamp = new THREE.Mesh(new THREE.PlaneGeometry(WT * 0.72, sizeZ * 0.42), stampMat);
+  stamp.rotation.x = -Math.PI / 2;
+  stamp.position.set(0, topY + 0.004, 0);
+  g.add(stamp);
+  return g;
+}
+
+function makeGoldSet(stack) {
+  const material = new THREE.MeshPhysicalMaterial({
+    color: 0xffc94a, metalness: 1.0, roughness: 0.18,
+    envMapIntensity: 1.6, clearcoat: 0.35, clearcoatRoughness: 0.24, reflectivity: 1.0,
+  });
+  const stampMat = new THREE.MeshBasicMaterial({
+    map: goldStampTexture(), transparent: true, depthWrite: false, opacity: 0.95,
+  });
+  const g = new THREE.Group();
+  const probe = makeIngot(material, stampMat);
+  const ps = new THREE.Vector3(); new THREE.Box3().setFromObject(probe).getSize(ps);
+  if (!stack) {
+    probe.position.set(0, ps.y / 2, 0);
+    g.add(probe);
+  } else {
+    const layers = [4, 2, 1]; // pyramid of 7 ingots
+    for (let li = 0; li < layers.length; li++) {
+      const n = layers[li];
+      for (let i = 0; i < n; i++) {
+        const ing = makeIngot(material, stampMat);
+        ing.position.set((i - (n - 1) / 2) * ps.x * 1.04, li * ps.y * 0.9 + ps.y / 2, 0);
+        g.add(ing);
+      }
+    }
+  }
+  const gb = new THREE.Box3().setFromObject(g);
+  const gc = new THREE.Vector3(); gb.getCenter(gc);
+  g.position.sub(gc);
+  return g;
+}
+
+// oblique 3/4 view (gold is not rotated with heading on the map)
+function frameOblique(obj, camOpts) {
+  const box = new THREE.Box3().setFromObject(obj);
+  const size = new THREE.Vector3(); box.getSize(size);
+  const center = new THREE.Vector3(); box.getCenter(center);
+  const maxDim = Math.max(size.x, size.y, size.z) || 1;
+  const az = (camOpts.az == null ? 34 : camOpts.az) * Math.PI / 180;
+  const el = (camOpts.el == null ? 40 : camOpts.el) * Math.PI / 180;
+  const fov = camera.fov * Math.PI / 180;
+  const dist = (maxDim * 0.5 / Math.tan(fov / 2)) * (camOpts.fit || 1.2);
+  camera.position.set(
+    center.x + Math.cos(el) * Math.sin(az) * dist,
+    center.y + Math.sin(el) * dist,
+    center.z + Math.cos(el) * Math.cos(az) * dist,
+  );
+  camera.up.set(0, 1, 0);
+  camera.lookAt(center);
+  camera.updateProjectionMatrix();
+}
+
+// trim rendered frame to content bounds and return a padded square png data url
+function readback() {
+  const canvas = document.createElement('canvas'); canvas.width = SIZE; canvas.height = SIZE;
+  const ctx = canvas.getContext('2d');
+  ctx.drawImage(renderer.domElement, 0, 0);
+  const img = ctx.getImageData(0, 0, SIZE, SIZE).data;
+  let minX = SIZE, minY = SIZE, maxX = -1, maxY = -1;
+  for (let y = 0; y < SIZE; y++) for (let x = 0; x < SIZE; x++) { const a = img[(y * SIZE + x) * 4 + 3]; if (a > 8) { if (x < minX) minX = x; if (x > maxX) maxX = x; if (y < minY) minY = y; if (y > maxY) maxY = y; } }
+  if (maxX < 0) return { png: canvas.toDataURL('image/png'), box: null };
+  const pad = 18;
+  minX = Math.max(0, minX - pad); minY = Math.max(0, minY - pad); maxX = Math.min(SIZE - 1, maxX + pad); maxY = Math.min(SIZE - 1, maxY + pad);
+  const w = maxX - minX + 1, h = maxY - minY + 1, side = Math.max(w, h);
+  const out = document.createElement('canvas'); out.width = SIZE; out.height = SIZE;
+  const o = out.getContext('2d');
+  const dx = ((SIZE - side) / 2 + (side - w) / 2) | 0;
+  const dy = ((SIZE - side) / 2 + (side - h) / 2) | 0;
+  o.drawImage(canvas, minX, minY, w, h, dx, dy, w, h);
+  return { png: out.toDataURL('image/png'), box: [minX, minY, maxX, maxY], size: [w, h] };
+}
+
 window.renderJob = async function(job) {
   setupLights();
+  const isGold = job.kind === 'gold' || job.proc === 'gold';
+  if (isGold) {
+    scene.environment = goldEnv();
+    const root = makeGoldSet(!!job.stack);
+    scene.add(root);
+    frameOblique(root, job.cam || {});
+    renderer.render(scene, camera);
+    return readback();
+  }
   let root;
   if (job.proc === 'soldier') {
     root = makeSoldier();
@@ -215,7 +356,7 @@ window.renderJob = async function(job) {
     root = makeShahed();
   } else {
     root = await loadGLB(job.model);
-    // orient: tevy models are Y-up, forward +Z. We want top-down-ish 45deg with nose pointing +X on screen.
+    // orient: tevy models are Y-up, forward +Z. We want top-down-ish with nose pointing +X on screen.
     root.rotation.y = Math.PI / 2; // face +X
   }
   filterParts(root, job.only, job.hide);
@@ -226,27 +367,8 @@ window.renderJob = async function(job) {
     if (n.material.map) n.material.map = null; n.material.needsUpdate = true; } });
   scene.add(root);
   frameObject(root, job.cam || {});
-  // render
   renderer.render(scene, camera);
-
-  // trim to content bounds and return png data url
-  const canvas = document.createElement('canvas'); canvas.width = SIZE; canvas.height = SIZE;
-  const ctx = canvas.getContext('2d');
-  ctx.drawImage(renderer.domElement, 0, 0);
-  const img = ctx.getImageData(0,0,SIZE,SIZE).data;
-  let minX=SIZE,minY=SIZE,maxX=-1,maxY=-1;
-  for (let y=0;y<SIZE;y++) for (let x=0;x<SIZE;x++) { const a = img[(y*SIZE+x)*4+3]; if (a>8) { if(x<minX)minX=x; if(x>maxX)maxX=x; if(y<minY)minY=y; if(y>maxY)maxY=y; } }
-  if (maxX < 0) return { png: canvas.toDataURL('image/png'), box: null };
-  // pad to square
-  const pad = 18;
-  minX=Math.max(0,minX-pad); minY=Math.max(0,minY-pad); maxX=Math.min(SIZE-1,maxX+pad); maxY=Math.min(SIZE-1,maxY+pad);
-  const w=maxX-minX+1, h=maxY-minY+1, side=Math.max(w,h);
-  const out = document.createElement('canvas'); out.width=SIZE; out.height=SIZE;
-  const o=out.getContext('2d');
-  const dx=((SIZE-side)/2 + (side-w)/2)|0;
-  const dy=((SIZE-side)/2 + (side-h)/2)|0;
-  o.drawImage(canvas, minX,minY,w,h, dx,dy,w,h);
-  return { png: out.toDataURL('image/png'), box: [minX,minY,maxX,maxY], size: [w,h] };
+  return readback();
 };
 
 window.ready = true;
