@@ -1,286 +1,199 @@
-// الحلقة ٢ — المشهد ١١: غزة — الشتا والخيام + المناشدة
+// الحلقة ٢ — المشهد ١١: غزة — الشتا والخيام + المناشدة (البند ١٠ + المناشدة)
 // t=0 هو الثانية 629.47 في التسجيل ("وفي غزة، الملف اللي وقفنا عنده..."). التوقيتات من words/s11.json.
+// الصور الحقيقية: item-10-gaza-flooded-tent-01.jpg + item-10-gaza-flooded-camp-02.jpg
+// المصدر على الشاشة: عمر عشتاوي/HL/Getty Images. مفيش وحدات عسكرية في المشهد، فمفيش تحميل units.js.
 (() => {
-const GAZA = [34.45, 31.50]; // قطاع غزة
-const DOHA = [51.23, 25.28]; // الدوحة
-const CAIRO = [31.24, 30.04]; // القاهرة
+const GAZA = [34.45, 31.50];
+const TENT = '/news/library/photos/item-10-gaza-flooded-tent-01.jpg';
+const CAMP = '/news/library/photos/item-10-gaza-flooded-camp-02.jpg';
+const CREDIT = 'صورة: عمر عشتاوي/HL/Getty Images';
 
 const cam = camPath([
-  { t: 0,   c: [32, 30],   z: 4.2,  p: 0,  b: 0 },
-  { t: 3.5, c: [34.45, 31.5], z: 7.8, p: 18, b: -6, ease: E.inOut },
-  { t: 12.0, c: [34.45, 31.5], z: 8.2, p: 22, b: -8, ease: E.lin },
-  { t: 40.0, c: [34.45, 31.5], z: 6.5, p: 12, b: 0, ease: E.inOut },
-  { t: 50.0, c: [34.45, 31.5], z: 7.0, p: 15, b: 2, ease: E.lin },
-  { t: 80.0, c: [34.45, 31.5], z: 8.5, p: 25, b: -10, ease: E.inOut },
-  { t: 110.0, c: [34.45, 31.5], z: 6.0, p: 10, b: 0, ease: E.lin },
-  { t: 150.0, c: [34.45, 31.5], z: 5.5, p: 8, b: 5, ease: E.lin },
-  { t: 180.0, c: [34.45, 31.5], z: 5.0, p: 5, b: 10, ease: E.lin },
-  { t: 210.0, c: [34.45, 31.5], z: 4.5, p: 0, b: 15, ease: E.lin },
+  { t: 0,      c: [34.0, 31.3],  z: 6.8, p: 12, b: 0 },
+  { t: 6,      c: GAZA,           z: 8.0, p: 18, b: -4, ease: E.inOut },
+  { t: 109.37, c: GAZA,           z: 8.3, p: 20, b: -6, ease: E.lin },
+  { t: 223.2,  c: GAZA,           z: 8.3, p: 20, b: -6, ease: E.lin },
 ]);
+
+const photos = {};
+// كارت صورة حقيقية: الصورة + جملة مكتوبة عليها (نفس نمط s03)
+function photoCard(t, tin, tout, img, x, y, w, h, caption) {
+  if (!img || t < tin || t > tout + 0.4) return;
+  const o = seg(t, tin, tin + 0.5) * (1 - seg(t, tout, tout + 0.4));
+  if (o <= 0.02) return;
+  const c = uctx;
+  c.save(); c.globalAlpha = o;
+  c.shadowColor = 'rgba(0,0,0,.6)'; c.shadowBlur = 30; c.shadowOffsetY = 10;
+  rrect(c, x, y, w, h, 16); c.fillStyle = 'rgba(8,12,20,.92)'; c.fill(); c.shadowColor = 'transparent';
+  c.lineWidth = 1.5; c.strokeStyle = 'rgba(255,255,255,.2)'; c.stroke();
+  const iw = w - 24, ih = h - 110;
+  const sc = Math.max(iw / img.width, ih / img.height);
+  const dw = img.width * sc, dh = img.height * sc;
+  c.save(); rrect(c, x + 12, y + 12, iw, ih, 10); c.clip();
+  c.drawImage(img, x + 12 + (iw - dw) / 2, y + 12 + (ih - dh) / 2, dw, dh); c.restore();
+  font(c, 700, 28); c.direction = 'rtl'; c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.fillStyle = '#fff'; c.fillText(caption, x + w / 2, y + h - 52);
+  c.restore();
+}
+function chipAt(t, tin, tout, text, x, y, opts) {
+  if (t < tin || t > tout) return;
+  const o = seg(t, tin, tin + 0.5) * (1 - seg(t, tout - 0.4, tout));
+  if (o > 0.02) chip(uctx, text, x, y, Object.assign({ ax: 0, ay: 0.5, o, px: 30, color: '#ffd34d', bg: 'rgba(30,18,6,.85)', border: 'rgba(255,211,77,.4)' }, opts || {}));
+}
+// شاشة سودة للمناشدة: الكلام بيتكتب سطر سطر، كل سطر على كلمته
+function blackCard(t, tin, tout, lines, cx) {
+  if (t < tin || t > tout) return;
+  const o = seg(t, tin, tin + 0.6) * (1 - seg(t, tout - 0.4, tout));
+  if (o <= 0.02) return;
+  const c = uctx;
+  c.save(); c.globalAlpha = o;
+  c.fillStyle = '#000'; c.fillRect(0, 0, W, H);
+  const x = cx || W / 2, y0 = 540 - (lines.length - 1) * 62;
+  c.direction = 'rtl'; c.textAlign = 'center'; c.textBaseline = 'middle';
+  lines.forEach((ln, i) => {
+    const lo = seg(t, ln.at, ln.at + 0.6);
+    if (lo <= 0.02) return;
+    c.save(); c.globalAlpha = o * lo;
+    font(c, ln.wt || 800, ln.px || 46);
+    c.fillStyle = ln.color || '#fff';
+    c.fillText(ln.text, x, y0 + i * 124);
+    c.restore();
+  });
+  c.restore();
+}
 
 window.SCENE = {
   duration: 223.2,
-  async init() { await UNITS.load(); },
+  async init() {
+    photos.tent = await loadImg(TENT);
+    photos.camp = await loadImg(CAMP);
+  },
   camera: cam,
   draw(t) {
     const post = {};
 
-    // ---------- التمييز: غزة ----------
-    if (t < 220) highlight(['Palestine'], 0.18 * seg(t, 0, 1) * (1 - seg(t, 218, 220)), 0.8 * seg(t, 0, 1) * (1 - seg(t, 218, 220)));
-    else highlight([], 0, 0);
+    // ---------- التمييز + ليبل غزة (لحد الشاشة السودا) ----------
+    highlight([], 0, 0); // من غير تظليل: مضلع فلسطين بيبان شريط أخضر غريب على الزوم ده
+    label('gaza', GAZA, 'غزة', t, 0.6, 109.0, { dy: -46 });
+    // «وفي» from words/s11.json — s=0.00
+    if (t > 0 && t < 16) pulse(GAZA, t, { r: 34, color: '#8fd6ff', alpha: seg(t, 0.5, 1.5) * (1 - seg(t, 15, 16)), period: 2.4 });
 
-    // ---------- نبضة خفيفة على غزة ----------
-    if (t < 5) pulse(GAZA, t, { r: 40, color: '#ff6b6b', alpha: seg(t, 0.5, 1.5) * (1 - seg(t, 4, 5)), period: 2.2 });
-    if (t > 2 && t < 220) pulse(GAZA, t, { r: 18, alpha: 0.12 + 0.08 * Math.sin(t * 0.8), period: 4, rings: 1 });
+    // ---------- تالت عواصف من ٧ نوفمبر ----------
+    // «من» from words/s11.json — s=5.78
+    chipAt(t, 5.78, 16.4, 'غزة — من ٧ نوفمبر: تالت عواصف', 200, 250,
+      { color: '#8fd6ff', bg: 'rgba(6,18,30,.85)', border: 'rgba(100,180,255,.4)' });
 
-    // ---------- الجزء الإخباري: أرقام متحركة ----------
-    // "١٠٣ ألف خيمة" — word index ~1220 (s=23.71)
-    if (t > 23.7 && t < 210) {
-      const o = seg(t, 23.7, 24.5) * (1 - seg(t, 205, 210));
-      chip(uctx, '١٠٣ ألف خيمة', 200, 260, { ax: 0, ay: 0, o, px: 32, color: '#ffd34d', bg: 'rgba(30,18,6,.82)', border: 'rgba(255,211,77,.4)' });
-    }
-    // "٢٢٠ ألف متضرر" — word index ~1270 (s=28.87)
-    if (t > 28.9 && t < 210) {
-      const o = seg(t, 28.9, 29.5) * (1 - seg(t, 205, 210));
-      chip(uctx, '٢٢٠ ألف متضرر', 200, 310, { ax: 0, ay: 0, o, px: 32, color: '#ffd34d', bg: 'rgba(30,18,6,.82)', border: 'rgba(255,211,77,.4)' });
-    }
-    // "+١٠٠٠ موقع كارثة" — word index ~1198 (s=21.09)
-    if (t > 21.1 && t < 210) {
-      const o = seg(t, 21.1, 21.7) * (1 - seg(t, 205, 210));
-      chip(uctx, '+١٠٠٠ موقع «كارثة»', 200, 360, { ax: 0, ay: 0, o, px: 30, color: '#ff9999', bg: 'rgba(30,6,6,.82)', border: 'rgba(255,100,100,.4)' });
-    }
-    // "١.٩٨ مليون محتاج مأوى" — word index ~1333 (s=34.52)
-    if (t > 34.5 && t < 210) {
-      const o = seg(t, 34.5, 35.0) * (1 - seg(t, 205, 210));
-      chip(uctx, '١.٩٨ مليون محتاج مأوى', 200, 410, { ax: 0, ay: 0, o, px: 32, color: '#ffd34d', bg: 'rgba(30,18,6,.82)', border: 'rgba(255,211,77,.4)' });
-    }
-    // "٩٥٠ ألف في ٩٨٩ موقع خطر" — word index ~1409 (s=40.74)
-    if (t > 40.7 && t < 210) {
-      const o = seg(t, 40.7, 41.5) * (1 - seg(t, 205, 210));
-      chip(uctx, '٩٥٠ ألف في ٩٨٩ موقع خطر', 200, 460, { ax: 0, ay: 0, o, px: 32, color: '#ff9999', bg: 'rgba(30,6,6,.82)', border: 'rgba(255,100,100,.4)' });
-    }
-    // "٧ نوفمبر: ٣ عواصف" — word index ~1045 (s=7.17)
-    if (t > 7.2 && t < 210) {
-      const o = seg(t, 7.2, 8.0) * (1 - seg(t, 205, 210));
-      chip(uctx, '٧ نوفمبر: ٣ عواصف', 1500, 260, { ax: 1, ay: 0, o, px: 30, color: '#8fd6ff', bg: 'rgba(6,18,30,.82)', border: 'rgba(100,180,255,.4)' });
-    }
-    // "موجة جديدة ٦ ديسمبر" — word index ~1489 (s=48.45)
-    if (t > 48.5 && t < 210) {
-      const o = seg(t, 48.5, 49.5) * (1 - seg(t, 205, 210));
-      chip(uctx, 'موجة جديدة ٦ ديسمبر', 1500, 310, { ax: 1, ay: 0, o, px: 30, color: '#8fd6ff', bg: 'rgba(6,18,30,.82)', border: 'rgba(100,180,255,.4)' });
-    }
-    // "مستمرة حتى الثلاثاء" — word index ~1529 (s=52.37)
-    if (t > 52.4 && t < 210) {
-      const o = seg(t, 52.4, 53.0) * (1 - seg(t, 205, 210));
-      chip(uctx, 'مستمرة حتى الثلاثاء', 1500, 360, { ax: 1, ay: 0, o, px: 28, color: '#8fd6ff', bg: 'rgba(6,18,30,.82)', border: 'rgba(100,180,255,.4)' });
-    }
-    // "طفل ٥ سنين مات غرقاً" — word index ~1554 (s=54.45)
-    if (t > 54.5 && t < 210) {
-      const o = seg(t, 54.5, 55.0) * (1 - seg(t, 205, 210));
-      chip(uctx, 'طفل ٥ سنين مات غرقاً — الأسبوع الماضي', 1500, 430, { ax: 1, ay: 0, o, px: 28, color: '#ff6b6b', bg: 'rgba(30,6,6,.82)', border: 'rgba(255,100,100,.4)' });
-    }
-    // "مخيم الميناء — طفل ٤ أيام" — word index ~1685 (s=65.24)
-    if (t > 65.2 && t < 210) {
-      const o = seg(t, 65.2, 66.0) * (1 - seg(t, 205, 210));
-      chip(uctx, 'مخيم الميناء: مولود ٤ أيام — خيمة مغمورة', 1500, 480, { ax: 1, ay: 0, o, px: 28, color: '#ff6b6b', bg: 'rgba(30,6,6,.82)', border: 'rgba(255,100,100,.4)' });
-    }
-    // "كوجات: ١١٤ ألف دخلت / ٦٧ ألف لسه" — word index ~1954 (s=89.06)
-    if (t > 89.1 && t < 210) {
-      const o = seg(t, 89.1, 90.0) * (1 - seg(t, 205, 210));
-      chip(uctx, 'كوجات: ١١٤ ألف دخلت / ٦٧ ألف لم تدخل', 200, 520, { ax: 0, ay: 0, o, px: 30, color: '#ffd34d', bg: 'rgba(30,18,6,.82)', border: 'rgba(255,211,77,.4)' });
-    }
-    // "يونيسيف: أسوأ شتا — الوضع على الحافة" — word index ~2100 area
-    if (t > 95.0 && t < 210) {
-      const o = seg(t, 95.0, 96.0) * (1 - seg(t, 205, 210));
-      chip(uctx, 'يونيسيف: «أسوأ شتا — الوضع على الحافة»', 200, 570, { ax: 0, ay: 0, o, px: 28, color: '#ffd34d', bg: 'rgba(30,18,6,.82)', border: 'rgba(255,211,77,.4)' });
-    }
-    // "مش رقم في تقرير" — word index ~2030 (screen black)
-    if (t > 97.0 && t < 210) {
-      const o = seg(t, 97.0, 98.0) * (1 - seg(t, 205, 210));
-      chip(uctx, '«مش رقم في تقرير»', 960, 620, { ax: 0.5, ay: 0.5, o, px: 34, color: '#fff', bg: 'rgba(0,0,0,.9)', border: 'rgba(255,255,255,.3)' });
-    }
+    // ---------- أرقام متتابعة (شمال) + كارت الخيمة الغرقانة (يمين) ----------
+    // «سلطات» from words/s11.json — s=16.69 (صف الأرقام: «أعلنت أكتر من ألف موقع نزوح»)
+    chipAt(t, 16.69, 46.7, 'سلطات غزة: +١٠٠٠ موقع «كارثة»', 200, 260, { px: 29, color: '#ff9999', bg: 'rgba(30,6,6,.85)', border: 'rgba(255,100,100,.4)' });
+    // «أن» from words/s11.json — s=22.57 (صف الكارت الكبير: «أكتر من ١٠٣ آلاف خيمة اتغرقت أو اتضررت»)
+    photoCard(t, 22.57, 46.7, photos.tent, 1060, 250, 660, 470, '١٠٣ آلاف خيمة اتغرقت أو اتضررت');
+    // «أن» from words/s11.json — s=22.57
+    credit(t, CREDIT, 22.57, 46.7);
+    // «والضرر» from words/s11.json — s=26.63
+    chipAt(t, 26.63, 46.7, '٢٢٠ ألف متضرر', 200, 340);
+    // «ومكتب» from words/s11.json — s=30.38
+    chipAt(t, 30.38, 46.7, 'الأمم المتحدة: ١.٩٨ مليون محتاج مأوى', 200, 420, { px: 29 });
+    // «وأن» from words/s11.json — s=39.52
+    chipAt(t, 39.52, 46.7, '٩٥٠ ألف في ٩٨٩ موقع خطر', 200, 500, { color: '#ff9999', bg: 'rgba(30,6,6,.85)', border: 'rgba(255,100,100,.4)' });
 
-    // ---------- ختم "ما اتأكدش" على الأرقام غير المؤكدة ----------
-    if (t > 23.7 && t < 210) stamp('unv1', 195, 260, 'ما اتأكدش', t, 23.7, 210, 5);
-    if (t > 28.9 && t < 210) stamp('unv2', 195, 310, 'ما اتأكدش', t, 28.9, 210, -4);
-    if (t > 40.7 && t < 210) stamp('unv3', 195, 460, 'ما اتأكدش', t, 40.7, 210, 3);
+    // ---------- موجة جديدة + الطفل + مخيم الميناء ----------
+    // «والموجة» from words/s11.json — s=46.95
+    chipAt(t, 46.95, 52.6, 'الأحد ٦ ديسمبر: موجة جديدة لحد التلات', 200, 260,
+      { color: '#8fd6ff', bg: 'rgba(6,18,30,.85)', border: 'rgba(100,180,255,.4)' });
+    // «واللي» from words/s11.json — s=52.81 (نصي بس، من غير صورة طفل)
+    chipAt(t, 52.81, 59.4, 'طفل عنده ٥ سنين مات غرقاً — الأسبوع الماضي', 200, 260,
+      { px: 29, color: '#ff9999', bg: 'rgba(30,6,6,.85)', border: 'rgba(255,100,100,.4)' });
+    // «ست» from words/s11.json — s=59.66
+    photoCard(t, 59.66, 71.3, photos.camp, 1060, 250, 660, 470, 'مخيم الميناء — خيمة اتغرقت، وطفل عنده ٤ أيام');
+    // «ست» from words/s11.json — s=59.66
+    credit(t, CREDIT, 59.66, 71.3);
+    chipAt(t, 59.66, 71.3, 'ولدت ٣ ديسمبر، ورجعت لخيمتها بعد ساعات', 200, 300, { px: 28, color: '#fff', bg: 'rgba(8,14,24,.85)', border: 'rgba(255,255,255,.25)' });
 
-    // ---------- ليبل غزة ----------
-    label('gaza', GAZA, 'غزة', t, 0.6, 220, { dy: -40 });
+    // ---------- المطالبة بفتح ممرات ----------
+    // «وحكومة» from words/s11.json — s=71.52
+    chipAt(t, 71.52, 86.0, 'المطالبة: فتح ممرات للمعدات والمضخات والوقود', 200, 280, { px: 29 });
+    // «وقالت» from words/s11.json — s=81.54
+    chipAt(t, 81.54, 86.0, 'ومحتاجة بيوت متنقلة ومواد بناء بسرعة', 200, 360, { px: 29, color: '#fff', bg: 'rgba(8,14,24,.85)', border: 'rgba(255,255,255,.25)' });
 
-    // ---------- شاشات المناشدة (٨ كروت داكنة) ----------
-    // المناشدة تبدأ عند word index ~2040 تقريباً ("مش بنطلب رحمة...")
-    // التوقيت التقريبي: بداية المناشدة ≈ 98.5 ثانية في المشهد
-    const APPEAL_START = 98.5;
-    const APPEAL_DUR = 124.7; // لحد نهاية المشهد تقريباً
+    // ---------- كوجات + يونيسيف ----------
+    // «وفي» from words/s11.json — s=86.07
+    chipAt(t, 86.07, 96.4, 'الجانب الإسرائيلي — كوجات', 200, 260,
+      { color: '#8fd6ff', bg: 'rgba(6,18,30,.85)', border: 'rgba(100,180,255,.4)' });
+    // «وإنه» (Whisper: «وانفق» بدل «وافق») from words/s11.json — s=96.60 (صف كارت كوجات)
+    chipAt(t, 96.60, 100.1, 'كوجات: ١١٤ ألف خيمة دخلت — ٦٧ ألف لسه', 200, 340, { px: 32 });
+    // «واللي» from words/s11.json — s=100.32
+    chipAt(t, 100.32, 104.1, 'اللي دخل مش كفاية', 200, 340, { px: 32, color: '#ff9999', bg: 'rgba(30,6,6,.85)', border: 'rgba(255,100,100,.4)' });
+    // «يونيساف» (السكريبت: «يونيسيف») from words/s11.json — s=104.36
+    chipAt(t, 104.36, 109.1, 'يونيسيف: أسوأ شتا — والوضع على الحافة', 200, 340, { px: 30 });
 
-    // كارت ١: "مش بنطلب رحمة، بنطلب فعل..." (s≈98.5)
-    if (t > APPEAL_START && t < APPEAL_START + APPEAL_DUR) {
-      const o = seg(t, APPEAL_START, APPEAL_START + 1.2) * (1 - seg(t, APPEAL_START + 14, APPEAL_START + 15));
-      if (o > 0.05) {
-        const c = uctx;
-        const w = 1600, h = 800, x = (W - w) / 2, y = (H - h) / 2;
-        c.save(); c.globalAlpha = o * 0.95;
-        c.shadowColor = 'rgba(0,0,0,.8)'; c.shadowBlur = 60; c.shadowOffsetY = 20;
-        const g = c.createLinearGradient(x, y, x, y + h);
-        g.addColorStop(0, '#0a0a0c'); g.addColorStop(1, '#050506');
-        c.fillStyle = g; c.fillRect(x, y, w, h);
-        c.shadowColor = 'transparent';
-        c.lineWidth = 2; c.strokeStyle = 'rgba(255,211,77,.15)'; c.strokeRect(x + 1, y + 1, w - 2, h - 2);
-        font(c, 900, 56); c.direction = 'rtl'; c.textAlign = 'center'; c.textBaseline = 'middle';
-        c.fillStyle = '#fff'; c.fillText('مش بنطلب رحمة، بنطلب فعل', W / 2, y + h * 0.35);
-        font(c, 700, 42); c.fillStyle = '#ffd34d'; c.fillText('الرحمة بتتقال وبتخلص، والفعل بيفضل على الأرض', W / 2, y + h * 0.6);
-        c.restore();
-      }
-    }
+    // ---------- شاشة سودة: مش رقم في تقرير ----------
+    // «وخليني» from words/s11.json — s=109.37
+    blackCard(t, 109.37, 119.0, [
+      { text: 'مش رقم في تقرير', at: 111.25, px: 64, wt: 900 }, // «إحنا» s=111.25
+      { text: 'إحنا بنتكلم عن خيمة فيها طفل عنده أربع أيام، والدنيا بتتفرج', at: 113.73, px: 38, color: '#ffd34d' }, // «إحنا» s=113.73
+    ]);
 
-    // كارت ٢: "الشتا دخل الخيم..." (s≈113.5)
-    if (t > APPEAL_START + 15 && t < APPEAL_START + APPEAL_DUR) {
-      const o = seg(t, APPEAL_START + 15, APPEAL_START + 16.2) * (1 - seg(t, APPEAL_START + 29, APPEAL_START + 30));
-      if (o > 0.05) {
-        const c = uctx;
-        const w = 1600, h = 800, x = (W - w) / 2, y = (H - h) / 2;
-        c.save(); c.globalAlpha = o * 0.95;
-        c.shadowColor = 'rgba(0,0,0,.8)'; c.shadowBlur = 60; c.shadowOffsetY = 20;
-        const g = c.createLinearGradient(x, y, x, y + h);
-        g.addColorStop(0, '#0a0a0c'); g.addColorStop(1, '#050506');
-        c.fillStyle = g; c.fillRect(x, y, w, h);
-        c.shadowColor = 'transparent';
-        c.lineWidth = 2; c.strokeStyle = 'rgba(255,211,77,.15)'; c.strokeRect(x + 1, y + 1, w - 2, h - 2);
-        font(c, 900, 56); c.direction = 'rtl'; c.textAlign = 'center'; c.textBaseline = 'middle';
-        c.fillStyle = '#fff'; c.fillText('الشتا دخل الخيم', W / 2, y + h * 0.28);
-        font(c, 700, 42); c.fillStyle = '#ffd34d'; c.fillText('طفل نايم تحت مشمع، مش تحت سقف', W / 2, y + h * 0.5);
-        font(c, 700, 38); c.fillStyle = '#8fd6ff'; c.fillText('مشمع واحد بينه وبين الدنيا', W / 2, y + h * 0.72);
-        c.restore();
-      }
-    }
+    // ---------- المناشدة: ٨ مقاطع، شاشات سودة، سطر سطر ----------
+    // مقطع ١ — «مش» from words/s11.json — s=119.21 (صف كارت المناشدة)
+    blackCard(t, 119.21, 126.7, [
+      { text: 'مش بنطلب رحمة، بنطلب فعل', at: 119.21, px: 60, wt: 900 },
+      { text: 'الرحمة بتتقال وبتخلص، والفعل بيفضل على الأرض', at: 122.39, px: 42, color: '#ffd34d' },
+    ]);
+    // مقطع ٢ — «الشتا» from words/s11.json — s=126.92 (+ صورة خيمة المشمع المبلول من «على الشاشة»)
+    blackCard(t, 126.92, 133.2, [
+      { text: 'الشتا دخل الخيم', at: 126.92, px: 58, wt: 900 },
+      { text: 'طفل نايم تحت مشمع، مش تحت سقف', at: 128.33, px: 40, color: '#ffd34d' }, // «طفل» s=128.33
+      { text: 'مشمع واحد بينه وبين الدنيا', at: 131.13, px: 40, color: '#8fd6ff' }, // «مشمع» s=131.13
+    ], 620);
+    photoCard(t, 126.92, 133.2, photos.tent, 1180, 300, 560, 420, 'خيمة من مشمع مبلول');
+    credit(t, CREDIT, 126.92, 133.2);
+    // مقطع ٣ — «ويا» from words/s11.json — s=133.37
+    blackCard(t, 133.37, 156.0, [
+      { text: 'ويا حكومات العالم', at: 133.37, px: 52, wt: 900 },
+      { text: 'إحنا معاكم — وصوتنا وصوتكم واحد', at: 135.64, px: 48, color: '#ffd34d' }, // «إحنا» s=135.64
+      { text: 'الباب بيتقفل بقرار، وبيتفتح بقرار', at: 143.08, px: 44, color: '#fff' }, // «الباب» s=143.08
+      { text: 'افتحوا المعابر، وخّلوا الشاحنة تعدّي، والمضخة تشتغل، والوقود يوصل', at: 146.79, px: 38, color: '#8fd6ff' }, // «افتحوا» s=146.79
+    ]);
+    // مقطع ٤ — «ويا» from words/s11.json — s=156.12
+    blackCard(t, 156.12, 169.6, [
+      { text: 'ويا المنظمات الحقوقية', at: 156.12, px: 52, wt: 900 },
+      { text: 'الورق في الدرج بيقدم، والبني آدم في الخيمة بيخلص', at: 160.38, px: 40, color: '#ffd34d' },
+      { text: 'التقرير اللي بيقف عند الدرج = شهادة، مش عمل', at: 164.44, px: 48, color: '#fff' }, // «التقرير» s=164.44
+    ]);
+    // مقطع ٥ — «ويا» from words/s11.json — s=169.76
+    blackCard(t, 169.76, 183.3, [
+      { text: 'ويا مؤسسة الأزهر، ويا شيخ الأزهر', at: 169.76, px: 52, wt: 900 },
+      { text: 'الناس بقت بتسمعكم أكتر من أي حد', at: 177.12, px: 44, color: '#ffd34d' }, // «الناس» s=177.12
+      { text: 'كلمة من الأزهر بتوصل', at: 179.42, px: 54, color: '#fff' }, // «كلمة» s=179.42
+    ]);
+    // مقطع ٦ — «ويا» from words/s11.json — s=183.52
+    blackCard(t, 183.52, 200.7, [
+      { text: 'ويا شعوب العالم', at: 183.52, px: 52, wt: 900 },
+      { text: 'الغضب على السوشيال بيفضل على السوشيال', at: 185.53, px: 42, color: '#ffd34d' }, // «الغضب» s=185.53
+      { text: 'تبرّع من قناة موثوقة — وادعي', at: 187.99, px: 54, color: '#fff' }, // «اللي» s=187.99
+      { text: 'ده اللي بيوصل، مش البوست', at: 198.51, px: 44, color: '#8fd6ff' }, // «ده» s=198.51
+    ]);
+    // مقطع ٧ — «والمعبر» from words/s11.json — s=200.86
+    blackCard(t, 200.86, 214.2, [
+      { text: 'والمعبر مش قافل لوحده', at: 200.86, px: 54, wt: 900 },
+      { text: 'مفيش باب بيتقفل لوحده', at: 203.12, px: 46, color: '#ffd34d' }, // «مفيش» s=203.12
+      { text: 'الباب اللي اتقفل بقرار، بيتفتح بقرار', at: 210.81, px: 52, color: '#fff' }, // «القرار» s=210.81
+    ]);
+    // مقطع ٨ — «وما» from words/s11.json — s=214.42؛ الجملة الأخيرة تفضل لوحدها
+    blackCard(t, 214.42, 219.7, [
+      { text: 'ما تسيبوش الشتا ياخد اللي فضل', at: 214.42, px: 62, wt: 900 },
+      { text: 'اللي بيتفرج النهارده، بكرة هيدفع التمن', at: 216.56, px: 40, color: '#ffd34d' }, // «اللي» s=216.56
+    ]);
+    // «والتاريخ» from words/s11.json — s=219.86
+    blackCard(t, 219.86, 223.2, [
+      { text: 'والتاريخ مش بيرحم اللي وقف يتفرج', at: 219.86, px: 58, wt: 900 },
+    ]);
 
-    // كارت ٣: "ويا حكومات العالم: إحنا معاكم..." (s≈128.5)
-    if (t > APPEAL_START + 30 && t < APPEAL_START + APPEAL_DUR) {
-      const o = seg(t, APPEAL_START + 30, APPEAL_START + 31.2) * (1 - seg(t, APPEAL_START + 44, APPEAL_START + 45));
-      if (o > 0.05) {
-        const c = uctx;
-        const w = 1600, h = 800, x = (W - w) / 2, y = (H - h) / 2;
-        c.save(); c.globalAlpha = o * 0.95;
-        c.shadowColor = 'rgba(0,0,0,.8)'; c.shadowBlur = 60; c.shadowOffsetY = 20;
-        const g = c.createLinearGradient(x, y, x, y + h);
-        g.addColorStop(0, '#0a0a0c'); g.addColorStop(1, '#050506');
-        c.fillStyle = g; c.fillRect(x, y, w, h);
-        c.shadowColor = 'transparent';
-        c.lineWidth = 2; c.strokeStyle = 'rgba(255,211,77,.15)'; c.strokeRect(x + 1, y + 1, w - 2, h - 2);
-        font(c, 900, 56); c.direction = 'rtl'; c.textAlign = 'center'; c.textBaseline = 'middle';
-        c.fillStyle = '#fff'; c.fillText('ويا حكومات العالم: إحنا معاكم', W / 2, y + h * 0.25);
-        font(c, 700, 40); c.fillStyle = '#ffd34d'; c.fillText('وصوتنا وصوتكم واحد، ومش جايين نحرج حد منكم', W / 2, y + h * 0.45);
-        font(c, 700, 44); c.fillStyle = '#8fd6ff'; c.fillText('افتحوا المعابر، وخّلوا الشاحنة تعدي، والمضخة تشتغل، والوقود يوصل', W / 2, y + h * 0.7);
-        c.restore();
-      }
-    }
-
-    // كارت ٤: "التقرير اللي بيقف عند الدرج = شهادة، مش عمل" (s≈143.5)
-    if (t > APPEAL_START + 45 && t < APPEAL_START + APPEAL_DUR) {
-      const o = seg(t, APPEAL_START + 45, APPEAL_START + 46.2) * (1 - seg(t, APPEAL_START + 59, APPEAL_START + 60));
-      if (o > 0.05) {
-        const c = uctx;
-        const w = 1600, h = 800, x = (W - w) / 2, y = (H - h) / 2;
-        c.save(); c.globalAlpha = o * 0.95;
-        c.shadowColor = 'rgba(0,0,0,.8)'; c.shadowBlur = 60; c.shadowOffsetY = 20;
-        const g = c.createLinearGradient(x, y, x, y + h);
-        g.addColorStop(0, '#0a0a0c'); g.addColorStop(1, '#050506');
-        c.fillStyle = g; c.fillRect(x, y, w, h);
-        c.shadowColor = 'transparent';
-        c.lineWidth = 2; c.strokeStyle = 'rgba(255,211,77,.15)'; c.strokeRect(x + 1, y + 1, w - 2, h - 2);
-        font(c, 900, 56); c.direction = 'rtl'; c.textAlign = 'center'; c.textBaseline = 'middle';
-        c.fillStyle = '#fff'; c.fillText('التقرير اللي بيقف عند الدرج', W / 2, y + h * 0.35);
-        font(c, 800, 48); c.fillStyle = '#ffd34d'; c.fillText('= شهادة، مش عمل', W / 2, y + h * 0.6);
-        c.restore();
-      }
-    }
-
-    // كارت ٥: "كلمة من الأزهر بتوصل" (s≈158.5)
-    if (t > APPEAL_START + 60 && t < APPEAL_START + APPEAL_DUR) {
-      const o = seg(t, APPEAL_START + 60, APPEAL_START + 61.2) * (1 - seg(t, APPEAL_START + 74, APPEAL_START + 75));
-      if (o > 0.05) {
-        const c = uctx;
-        const w = 1600, h = 800, x = (W - w) / 2, y = (H - h) / 2;
-        c.save(); c.globalAlpha = o * 0.95;
-        c.shadowColor = 'rgba(0,0,0,.8)'; c.shadowBlur = 60; c.shadowOffsetY = 20;
-        const g = c.createLinearGradient(x, y, x, y + h);
-        g.addColorStop(0, '#0a0a0c'); g.addColorStop(1, '#050506');
-        c.fillStyle = g; c.fillRect(x, y, w, h);
-        c.shadowColor = 'transparent';
-        c.lineWidth = 2; c.strokeStyle = 'rgba(255,211,77,.15)'; c.strokeRect(x + 1, y + 1, w - 2, h - 2);
-        font(c, 900, 56); c.direction = 'rtl'; c.textAlign = 'center'; c.textBaseline = 'middle';
-        c.fillStyle = '#fff'; c.fillText('كلمة من الأزهر بتوصل', W / 2, y + h * 0.35);
-        font(c, 700, 40); c.fillStyle = '#ffd34d'; c.fillText('الناس بقت بتسمعكم أكتر من أي حد', W / 2, y + h * 0.55);
-        font(c, 700, 40); c.fillStyle = '#8fd6ff'; c.fillText('كلمة منكم بتوصل، والبيانات بترجع', W / 2, y + h * 0.75);
-        c.restore();
-      }
-    }
-
-    // كارت ٦: "تبرع من قناة موثوقة وادعي" (s≈173.5)
-    if (t > APPEAL_START + 75 && t < APPEAL_START + APPEAL_DUR) {
-      const o = seg(t, APPEAL_START + 75, APPEAL_START + 76.2) * (1 - seg(t, APPEAL_START + 89, APPEAL_START + 90));
-      if (o > 0.05) {
-        const c = uctx;
-        const w = 1600, h = 800, x = (W - w) / 2, y = (H - h) / 2;
-        c.save(); c.globalAlpha = o * 0.95;
-        c.shadowColor = 'rgba(0,0,0,.8)'; c.shadowBlur = 60; c.shadowOffsetY = 20;
-        const g = c.createLinearGradient(x, y, x, y + h);
-        g.addColorStop(0, '#0a0a0c'); g.addColorStop(1, '#050506');
-        c.fillStyle = g; c.fillRect(x, y, w, h);
-        c.shadowColor = 'transparent';
-        c.lineWidth = 2; c.strokeStyle = 'rgba(255,211,77,.15)'; c.strokeRect(x + 1, y + 1, w - 2, h - 2);
-        font(c, 900, 56); c.direction = 'rtl'; c.textAlign = 'center'; c.textBaseline = 'middle';
-        c.fillStyle = '#fff'; c.fillText('الغضب على السوشيال بيفضل على السوشيال', W / 2, y + h * 0.28);
-        font(c, 800, 48); c.fillStyle = '#ffd34d'; c.fillText('اللي بيفرق إنك تبرع من قناة موثوقة، قانونية، رسمية', W / 2, y + h * 0.5);
-        font(c, 900, 52); c.fillStyle = '#8fd6ff'; c.fillText('وتتأكد إن الفلوس وصلت. تبرع، وادعي، وتأكد إن فلوسك وصلت', W / 2, y + h * 0.72);
-        c.restore();
-      }
-    }
-
-    // كارت ٧: "الباب اللي اتقفل بقرار، بيتفتح بقرار" (s≈188.5)
-    if (t > APPEAL_START + 90 && t < APPEAL_START + APPEAL_DUR) {
-      const o = seg(t, APPEAL_START + 90, APPEAL_START + 91.2) * (1 - seg(t, APPEAL_START + 104, APPEAL_START + 105));
-      if (o > 0.05) {
-        const c = uctx;
-        const w = 1600, h = 800, x = (W - w) / 2, y = (H - h) / 2;
-        c.save(); c.globalAlpha = o * 0.95;
-        c.shadowColor = 'rgba(0,0,0,.8)'; c.shadowBlur = 60; c.shadowOffsetY = 20;
-        const g = c.createLinearGradient(x, y, x, y + h);
-        g.addColorStop(0, '#0a0a0c'); g.addColorStop(1, '#050506');
-        c.fillStyle = g; c.fillRect(x, y, w, h);
-        c.shadowColor = 'transparent';
-        c.lineWidth = 2; c.strokeStyle = 'rgba(255,211,77,.15)'; c.strokeRect(x + 1, y + 1, w - 2, h - 2);
-        font(c, 900, 56); c.direction = 'rtl'; c.textAlign = 'center'; c.textBaseline = 'middle';
-        c.fillStyle = '#fff'; c.fillText('والمعبر مش قافل لوحده', W / 2, y + h * 0.25);
-        font(c, 800, 48); c.fillStyle = '#ffd34d'; c.fillText('مفيش باب بيتقفل لوحده، ورا كل باب مقفول حد قرر يقفله', W / 2, y + h * 0.45);
-        font(c, 900, 52); c.fillStyle = '#8fd6ff'; c.fillText('اللي قرر يقفله يقدر يفتحه. القرار اللي قفل الباب، هو اللي يفتحه', W / 2, y + h * 0.7);
-        c.restore();
-      }
-    }
-
-    // كارت ٨: شاشة سودة + "ما تسيبوش الشتا ياخد اللي فضل..." (s≈203.5)
-    if (t > APPEAL_START + 105 && t < 223.2) {
-      const o = seg(t, APPEAL_START + 105, APPEAL_START + 106) * (1 - seg(t, 221, 223));
-      if (o > 0.05) {
-        const c = uctx;
-        c.save(); c.globalAlpha = o;
-        c.fillStyle = '#000'; c.fillRect(0, 0, W, H);
-        font(c, 900, 64); c.direction = 'rtl'; c.textAlign = 'center'; c.textBaseline = 'middle';
-        c.fillStyle = '#fff'; c.fillText('ما تسيبوش الشتا ياخد اللي فضل', W / 2, H * 0.45);
-        font(c, 700, 38); c.fillStyle = '#ffd34d'; c.fillText('اللي بيتفرج النهارده، بكره هيدفع التمن', W / 2, H * 0.58);
-        font(c, 700, 38); c.fillStyle = '#8fd6ff'; c.fillText('والتاريخ مش بيرحم اللي وقف يتفرج', W / 2, H * 0.7);
-        c.restore();
-      }
-    }
-
-    // ---------- شريط الخبر/التحليل ----------
-    lower('l1', 'خبر', 'غزة | العاصفة الثالثة: أزمة مأوى', t, 1.0, 22.0);
-    lower('l2', 'تحليل', '١٠٣ ألف خيمة متضررة، ٢٢٠ ألف شخص، ٩٥٠ ألف في مناطق خطر الغرق', t, 23.0, 55.0);
-    lower('l3', 'خبر', 'طفل ٥ سنين مات غرقاً، مولود ٤ أيام في خيمة مغمورة', t, 56.0, 85.0);
-    lower('l4', 'تحليل', 'كوجات: ١١٤ ألف خيمة دخلت، ٦٧ ألف لم تدخل — اللي دخل مش كفاية', t, 86.0, 110.0);
-    lower('l5', 'خبر', 'يونيسيف: أسوأ شتا — الوضع على الحافة', t, 111.0, 130.0);
-    // المناشدة: بدون lower third
+    // ---------- شرائط الخبر (تختفي من الشاشة السودا والمناشدة) ----------
+    lower('l1', 'خبر', 'غزة | العاصفة الثالثة: أزمة مأوى', t, 1.0, 46.7);
+    // «واللي» from words/s11.json — s=100.32
+    lower('l2', 'تحليل', 'اللي دخل مش كفاية', t, 100.32, 109.0);
 
     section(t, 'غزة | الشتا والخيام + المناشدة', '');
     bug(t, 'الأسبوع على الخريطة | ١٠ ديسمبر ٢٠٢٦');

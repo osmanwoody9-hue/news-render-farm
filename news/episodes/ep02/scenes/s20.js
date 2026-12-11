@@ -1,10 +1,57 @@
 // الحلقة ٢ — المشهد ٢٠: قراءة الأسبوع + الختام
-// t=0 هو الثانية 1641.60 في التسجيل ("الأسبوع ده مش أسبوع أخبار..."). التوقيتات من words/s20.json.
+// t=0 هو الثانية 1641.60 في التسجيل («الأسبوع ده مش أسبوع أخبار، هو أسبوع تنفيذ...»). التوقيتات من words/s20.json.
+// كروت الخلاصة والأسئلة من نص «قراءة الأسبوع» في السكريبت بس، وكل سطر على أول كلمة في جملته.
+// كارت الكنيست (knesset-note.md حرفياً) في الختام فوق منطقة آخر ١٦٠ بكسل، على سؤال آيزنكوت.
 (() => {
 const cam = camPath([
-  { t: 0,   c: [35, 30], z: 4.0, p: 0,  b: 0 },
-  { t: 98,  c: [35, 30], z: 4.0, p: 0, b: 0 },
+  { t: 0,     c: [35, 30], z: 4.0, p: 0, b: 0 },
+  { t: 98.84, c: [35, 30], z: 4.0, p: 0, b: 0 },
 ]);
+
+function fitPx(c, wt, px, text, maxW) { while (px > 18 && tw(c, wt, px, text) > maxW) px -= 1; return px; }
+
+// كارت خلاصة: عنوان + سطور بتظهر واحد ورا التاني على كلماتها [النص، الوقت]
+function summaryCard(t, tin, tout, title, lines, acc, rgb) {
+  if (t < tin || t > tout) return;
+  const o = seg(t, tin, tin + 0.5) * (1 - seg(t, tout - 0.6, tout));
+  if (o <= 0.02) return;
+  const c = uctx, x = 260, y = 225, w = 1400, h = 395;
+  c.save(); c.globalAlpha = o;
+  c.shadowColor = 'rgba(0,0,0,.75)'; c.shadowBlur = 44; c.shadowOffsetY = 14;
+  rrect(c, x, y, w, h, 20); c.fillStyle = 'rgba(8,13,22,.95)'; c.fill(); c.shadowColor = 'transparent';
+  c.lineWidth = 2.5; c.strokeStyle = `rgba(${rgb},.65)`; c.stroke();
+  rtext(c, title, x + w - 40, y + 72, 900, fitPx(c, 900, 46, title, w - 80), acc);
+  c.strokeStyle = `rgba(${rgb},.35)`; c.lineWidth = 1.5;
+  c.beginPath(); c.moveTo(x + 40, y + 100); c.lineTo(x + w - 40, y + 100); c.stroke();
+  lines.forEach(([ln, t0], i) => {
+    if (t < t0) return;
+    const on = seg(t, t0, t0 + 0.45);
+    c.save(); c.globalAlpha = o * on;
+    c.beginPath(); c.arc(x + w - 58, y + 152 + i * 62, 7, 0, 7); c.fillStyle = acc; c.fill();
+    rtext(c, ln, x + w - 82, y + 164 + i * 62, 700, fitPx(c, 700, 34, ln, w - 150), '#e6ebf3');
+    c.restore();
+  });
+  c.restore();
+}
+
+// كارت الكنيست الأخير — النص حرفياً من knesset-note.md، فوق منطقة آخر ١٦٠ بكسل
+function knessetCard(t) {
+  // «أول» from words/s20.json — s=78.89
+  if (t < 78.89 || t > 90.90) return;
+  const o = seg(t, 78.89, 79.45) * (1 - seg(t, 90.3, 90.90));
+  if (o <= 0.02) return;
+  const c = uctx, x = 260, y = 745, w = 1400, h = 140; // بيخلص عند 885 — فوق الشريط السفلي
+  c.save(); c.globalAlpha = o;
+  c.shadowColor = 'rgba(0,0,0,.7)'; c.shadowBlur = 36; c.shadowOffsetY = 12;
+  rrect(c, x, y, w, h, 18); c.fillStyle = 'rgba(13,40,64,.96)'; c.fill(); c.shadowColor = 'transparent';
+  c.lineWidth = 3; c.strokeStyle = '#1f6feb'; c.stroke();
+  font(c, 900, 36); c.direction = 'rtl'; c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.fillStyle = '#fff'; c.fillText('تحديث بعد التسجيل:', x + w / 2, y + 42);
+  const ln = 'الكنيست وافق على حكومة آيزنكوت يوم ١٠ ديسمبر — ٥٨ مع، ٥٠ ضد، ١١ امتناع';
+  font(c, 900, fitPx(c, 900, 40, ln, w - 80));
+  c.fillStyle = '#ffd34d'; c.fillText(ln, x + w / 2, y + 98);
+  c.restore();
+}
 
 window.SCENE = {
   duration: 98.84,
@@ -13,130 +60,90 @@ window.SCENE = {
     const post = {};
     highlight([], 0, 0);
 
-    // ---------- خلفية داكنة للختام ----------
+    // خلفية داكنة للختام
     const c = uctx;
     c.save();
     const g = c.createLinearGradient(0, 0, W, H);
-    g.addColorStop(0, '#0a0a12'); g.addColorStop(0.5, '#050508'); g.addColorStop(1, '#030305');
+    g.addColorStop(0, '#0a101c'); g.addColorStop(0.5, '#060a12'); g.addColorStop(1, '#03060a');
     c.fillStyle = g; c.fillRect(0, 0, W, H);
     c.restore();
 
-    // ============ كروت التلات خلاصة (تظهر وتختفي بسرعة) ============
-    // خلاصة ١: اليمن أولاً — تسلسل
-    if (t > 1.0 && t < 25) {
-      const o = seg(t, 1.0, 2.0) * (1 - seg(t, 23, 24.5));
-      const c2 = uctx;
-      const x = 150, y = 180, w = 1620, h = 200;
-      c2.save(); c2.globalAlpha = o;
-      c2.shadowColor = 'rgba(0,0,0,.7)'; c2.shadowBlur = 40; c2.shadowOffsetY = 15;
-      const g2 = c2.createLinearGradient(x, y, x, y + h);
-      g2.addColorStop(0, '#2a1010'); g2.addColorStop(1, '#100505');
-      rrect(c2, x, y, w, h, 18); c2.fillStyle = g2; c2.fill(); c2.shadowColor = 'transparent';
-      c2.lineWidth = 2; c2.strokeStyle = 'rgba(255,100,100,.5)'; c2.stroke();
-      rtext(c2, 'اليمن أولاً', x + w - 30, y + 50, 900, 48, '#ff4040');
-      rtext(c2, 'تهديد ٥ ديسمبر ← ضرب الفيصلية ٦ ديسمبر / برج المملكة ليلة ٨-٩ ← رد ١٣٣ غارة على صنعاء/تعز/صعدة', x + w - 40, y + 110, 700, 30, '#ffd34d');
-      rtext(c2, 'تسلسل: تهديد → تنفيذ → رد — المعادلة اتكسرت', x + w - 40, y + 150, 700, 26, '#8fd6ff');
-      c2.restore();
-    }
+    // ============ خلاصة ١: أسبوع تنفيذ — اليمن ============
+    // «تهديد» from words/s20.json — s=3.83
+    summaryCard(t, 3.83, 27.57, 'أسبوع تنفيذ', [
+      ['تهديد اتقال بالاسم يوم ٥ ديسمبر', 3.83],              // «تهديد» s=3.83
+      ['برج الفيصلية يوم ٦ ديسمبر', 8.59],                    // «برج» s=8.59
+      ['برج المملكة ليلة ٨ إلى ٩', 11.25],                     // «وبرج» s=11.25
+      ['والرد جه بسرعة على صنعاء وتعز وصعدة', 13.89],          // «والرد» s=13.89
+      ['الردع اللي كان شغال بالكلام بقى شغال بالنار', 17.71],  // «اللي» s=17.71
+    ], '#ff8080', '255,100,100');
 
-    // خلاصة ٢: إسرائيل ثانياً — تسلسل
-    if (t > 26 && t < 50) {
-      const o = seg(t, 26, 27) * (1 - seg(t, 48, 49.5));
-      const c2 = uctx;
-      const x = 150, y = 420, w = 1620, h = 200;
-      c2.save(); c2.globalAlpha = o;
-      c2.shadowColor = 'rgba(0,0,0,.7)'; c2.shadowBlur = 40; c2.shadowOffsetY = 15;
-      const g2 = c2.createLinearGradient(x, y, x, y + h);
-      g2.addColorStop(0, '#1a2a3a'); g2.addColorStop(1, '#0a101a');
-      rrect(c2, x, y, w, h, 18); c2.fillStyle = g2; c2.fill(); c2.shadowColor = 'transparent';
-      c2.lineWidth = 2; c2.strokeStyle = 'rgba(31,111,235,.5)'; c2.stroke();
-      rtext(c2, 'إسرائيل ثانياً', x + w - 30, y + 50, 900, 48, '#1f6feb');
-      rtext(c2, 'الكنيست وافق على حكومة آيزنكوت (٥٨-٥٠-١١) + سوريا (الشرع مربوط بحكومة إسرائيلية جديدة)', x + w - 40, y + 110, 700, 30, '#ffd34d');
-      rtext(c2, 'إسرائيل بقت بتحدد شكل الملف الأمني في المنطقة', x + w - 40, y + 150, 700, 26, '#8fd6ff');
-      c2.restore();
-    }
+    // ============ خلاصة ٢: أسرع ملفين ============
+    // «أسرع» from words/s20.json — s=27.57
+    summaryCard(t, 27.57, 51.69, 'أسرع ملف اتحرك كان اليمن', [
+      ['وبعده مباشرة الملف الإسرائيلي', 29.91],                // «وبعده» s=29.91
+      ['اليمن بيضغط على إيران من الجنوب', 43.67],              // «اليمن» s=43.67
+      ['وإسرائيل بتحدد شكل الملف الأمني في الشمال', 45.91],    // «وإسرائيل» s=45.91 (Whisper: «الأمريكي» بدل «الأمني»)
+      ['والاتنين بيقعدوا على نفس طاولة الأسبوع الجاي', 48.25], // «والتنين» s=48.25
+    ], '#4d9fff', '77,159,255');
 
-    // خلاصة ٣: الملف الأفريقي أهدى بس أخطر
-    if (t > 51 && t < 75) {
-      const o = seg(t, 51, 52) * (1 - seg(t, 73, 74.5));
-      const c2 = uctx;
-      const x = 150, y = 660, w = 1620, h = 200;
-      c2.save(); c2.globalAlpha = o;
-      c2.shadowColor = 'rgba(0,0,0,.7)'; c2.shadowBlur = 40; c2.shadowOffsetY = 15;
-      const g2 = c2.createLinearGradient(x, y, x, y + h);
-      g2.addColorStop(0, '#1a3a2a'); g2.addColorStop(1, '#0a1a0a');
-      rrect(c2, x, y, w, h, 18); c2.fillStyle = g2; c2.fill(); c2.shadowColor = 'transparent';
-      c2.lineWidth = 2; c2.strokeStyle = 'rgba(61,220,132,.5)'; c2.stroke();
-      rtext(c2, 'الملف الأفريقي: أهدى بس أخطر', x + w - 30, y + 50, 900, 48, '#3ddc84');
-      rtext(c2, 'النيل الأزرق/تيغراي/ليبيا — ٣ حركات في نفس الشهر على حدود مصر', x + w - 40, y + 110, 700, 30, '#ffd34d');
-      rtext(c2, 'مصر في النص: بفتح الذهب وبتكلم مع طرابلس وبنغازي', x + w - 40, y + 150, 700, 26, '#8fd6ff');
-      c2.restore();
-    }
+    // ============ خلاصة ٣: الملف الأفريقي ============
+    // «الملف» from words/s20.json — s=51.69
+    summaryCard(t, 51.69, 75.87, 'الملف الأفريقي اتحرك بهدوء وبشكل أخطر', [
+      ['النيل الأزرق، وتيغراي، وليبيا', 55.27],                // «النيل» s=55.27
+      ['تلات حركات في نفس الشهر على حدود مصر', 57.89],         // «تلت» s=57.89
+      ['ومصر في النص بتفتح ملف الذهب', 62.67],                 // «ومصر» s=62.67
+      ['وبتتكلم مع طرابلس وبنغازي', 65.21],                    // «وبتتكلم» s=65.21
+    ], '#3ddc84', '61,220,132');
 
-    // ============ ٣ أسئلة للمتابعة (تظهر وتختفي بدل ما تزحم الشاشة) ============
-    // سؤال ١: "أول قرار أمني لحكومة آيزنكوت؟"
-    if (t > 76 && t < 88) {
-      const o = seg(t, 76, 77) * (1 - seg(t, 86, 87.5));
-      chip(uctx, 'أول قرار أمني لحكومة آيزنكوت؟', 960, 300, { ax: 0.5, ay: 0.5, o, px: 36, color: '#ffd34d', bg: 'rgba(30,18,6,.9)', border: 'rgba(255,211,77,.5)' });
+    // ============ اللي يستحق المتابعة: تلات حاجات ============
+    // «اللي» from words/s20.json — s=75.87
+    if (t > 75.87 && t < 91.34) {
+      const o = seg(t, 75.87, 76.4) * (1 - seg(t, 90.8, 91.34));
+      chip(uctx, 'اللي يستحق المتابعة الأسبوع الجاي تلات حاجات', 960, 215, { ax: 0.5, ay: 0.5, o, px: 34, color: '#ffd34d', bg: 'rgba(30,18,6,.9)', border: 'rgba(255,211,77,.5)' });
     }
-    // سؤال ٢: "هل جولة المفاوضات الأوكرانية تفضل معلقة لحد نهاية السنة؟"
-    if (t > 80 && t < 92) {
-      const o = seg(t, 80, 81) * (1 - seg(t, 90, 91.5));
-      chip(uctx, 'هل جولة المفاوضات الأوكرانية تفضل معلقة لحد نهاية السنة؟', 960, 400, { ax: 0.5, ay: 0.5, o, px: 34, color: '#1f6feb', bg: 'rgba(6,18,36,.9)', border: 'rgba(31,111,235,.5)' });
-    }
-    // سؤال ٣: "هل هرمز يتفتح مقابل التخصيب، ولا التصعيد هيكبر؟"
-    if (t > 84 && t < 96) {
-      const o = seg(t, 84, 85) * (1 - seg(t, 94, 95.5));
-      chip(uctx, 'هل هرمز يتفتح مقابل التخصيب، ولا التصعيد هيكبر؟', 960, 500, { ax: 0.5, ay: 0.5, o, px: 34, color: '#ff4040', bg: 'rgba(30,6,6,.9)', border: 'rgba(255,100,100,.5)' });
-    }
+    // «أول» from words/s20.json — s=78.89
+    if (t > 78.89 && t < 91.34) chip(uctx, 'أول قرار أمني لحكومة آيزنكوت؟', 960, 320, { ax: 0.5, ay: 0.5, o: seg(t, 78.89, 79.4) * (1 - seg(t, 90.8, 91.34)), px: 36, color: '#ffd34d', bg: 'rgba(30,18,6,.92)', border: 'rgba(255,211,77,.55)' });
+    // «وهل» from words/s20.json — s=81.69
+    if (t > 81.69 && t < 91.34) chip(uctx, 'وهل جولة المفاوضات الأوكرانية تفضل معلقة لحد نهاية السنة؟', 960, 435, { ax: 0.5, ay: 0.5, o: seg(t, 81.69, 82.2) * (1 - seg(t, 90.8, 91.34)), px: 34, color: '#8fd6ff', bg: 'rgba(6,18,36,.92)', border: 'rgba(100,180,255,.55)' });
+    // «وهل» from words/s20.json — s=86.10
+    if (t > 86.10 && t < 91.34) chip(uctx, 'وهل هرمز يتفتح مقابل التخصيب ولا التصعيد يكبر؟', 960, 550, { ax: 0.5, ay: 0.5, o: seg(t, 86.10, 86.6) * (1 - seg(t, 90.8, 91.34)), px: 34, color: '#ff8080', bg: 'rgba(30,6,6,.92)', border: 'rgba(255,100,100,.55)' });
 
-    // ============ سؤال الختام الكبير ============
-    // "الأسبوع الجاي هيكمل تنفيذ، ولا هيرجع للتهديد؟"
-    if (t > 93.7 && t < 98.8) {
-      const o = seg(t, 93.7, 94.5) * (1 - seg(t, 98, 98.8));
-      if (o > 0.05) {
+    knessetCard(t);
+
+    // ============ سؤال الختام ============
+    // «وتحت» from words/s20.json — s=91.34
+    if (t > 91.34) {
+      const o = seg(t, 91.34, 92.1) * (1 - seg(t, 98.1, 98.84));
+      if (o > 0.02) {
         const c2 = uctx;
         c2.save(); c2.globalAlpha = o;
-        c2.shadowColor = 'rgba(0,0,0,.8)'; c2.shadowBlur = 60; c2.shadowOffsetY = 20;
-        const g2 = c2.createLinearGradient(0, 0, W, H);
-        g2.addColorStop(0, '#1a0a0a'); g2.addColorStop(1, '#0a0303');
-        c2.fillStyle = g2; c2.fillRect(0, 0, W, H);
-        c2.shadowColor = 'transparent';
-        c2.lineWidth = 3; c2.strokeStyle = 'rgba(255,211,90,.3)'; c2.strokeRect(100, 100, W - 200, H - 200);
-        font(c2, 900, 68); c2.direction = 'rtl'; c2.textAlign = 'center'; c2.textBaseline = 'middle';
-        c2.fillStyle = '#fff'; c2.fillText('الأسبوع الجاي هيكمل تنفيذ،', W / 2, H * 0.4);
-        c2.fillStyle = '#ffd34d'; c2.fillText('ولا هيرجع للتهديد؟', W / 2, H * 0.55);
+        rrect(c2, 260, 270, 1400, 420, 22); c2.fillStyle = 'rgba(10,8,14,.95)'; c2.fill();
+        c2.lineWidth = 3; c2.strokeStyle = 'rgba(255,211,90,.55)'; c2.stroke();
+        font(c2, 800, 34); c2.direction = 'rtl'; c2.textAlign = 'center'; c2.textBaseline = 'middle';
+        c2.fillStyle = '#8fd6ff'; c2.fillText('وتحت التلاتة دول سؤال واحد:', W / 2, 365);
+        // «الأسبوع» from words/s20.json — s=93.66
+        const on = seg(t, 93.66, 94.3);
+        c2.save(); c2.globalAlpha = o * on;
+        font(c2, 900, 66); c2.fillStyle = '#fff';
+        c2.fillText('الأسبوع الجاي هيكمل تنفيذ،', W / 2, 480);
+        c2.fillStyle = '#ffd34d';
+        c2.fillText('ولا هيرجع للتهديد؟', W / 2, 580);
+        c2.restore();
         c2.restore();
       }
     }
 
-    // ============ كارت الكنيست الأخير (نفس نص knesset-note.md) ============
-    // يظهر في الافتتاحية (s01) + البند ١٣ (s14) + الختام (s20)
-    if (t > 5 && t < 98) {
-      const o = seg(t, 5, 6) * (1 - seg(t, 96, 97.5));
-      if (o > 0.05) {
-        const c2 = uctx;
-        const x = 150, y = 880, w = 1620, h = 120;
-        c2.save(); c2.globalAlpha = o;
-        c2.shadowColor = 'rgba(0,0,0,.7)'; c2.shadowBlur = 40; c2.shadowOffsetY = 15;
-        const g2 = c2.createLinearGradient(x, y, x, y + h);
-        g2.addColorStop(0, '#1a3a5c'); g2.addColorStop(1, '#0d2840');
-        rrect(c2, x, y, w, h, 18); c2.fillStyle = g2; c2.fill(); c2.shadowColor = 'transparent';
-        c2.lineWidth = 3; c2.strokeStyle = '#1f6feb'; c2.stroke();
-        font(c2, 900, 42); c2.direction = 'rtl'; c2.textAlign = 'center'; c2.textBaseline = 'middle';
-        c2.fillStyle = '#fff'; c2.fillText('تحديث بعد التسجيل:', x + w / 2, y + h * 0.3);
-        c2.fillStyle = '#ffd34d'; c2.fillText('الكنيست وافق على حكومة آيزنكوت يوم ١٠ ديسمبر — ٥٨ مع، ٥٠ ضد، ١١ امتناع', x + w / 2, y + h * 0.7);
-        c2.restore();
-      }
-    }
-
-    // ============ bug ثابت ============
-    bug(t, 'قراءة الأسبوع | ١٠ ديسمبر ٢٠٢٦');
-
-    // ============ شريط الخبر ============
-    lower('l1', 'خبر', 'قراءة الأسبوع | خلاصة الأسبوع', t, 0.5, 98.0);
+    // الشريط السفلي (أقل من ٤٥ حرف)
+    // «الأسبوع» from words/s20.json — s=0.19
+    lower('l1', 'خبر', 'قراءة الأسبوع | أسبوع تنفيذ', t, 0.5, 17.71);
+    // «اللي» from words/s20.json — s=17.71
+    lower('l2', 'تحليل', 'الردع بقى شغال بالنار', t, 17.71, 75.87);
+    // «اللي» from words/s20.json — s=75.87
+    lower('l3', 'خبر', 'اللي يستحق المتابعة', t, 75.87, 98.84);
 
     section(t, 'قراءة الأسبوع + الختام', '');
+    bug(t, 'قراءة الأسبوع | ١٠ ديسمبر ٢٠٢٦');
     attribution();
     return post;
   },

@@ -1,123 +1,184 @@
-// الحلقة ٢ — المشهد ١٤: إسرائيل — تصويت الكنيست (النتيجة مؤكدة)
+// الحلقة ٢ — المشهد ١٤: إسرائيل — تصويت الكنيست (البند ١٣)
 // t=0 هو الثانية 1055.57 في التسجيل ("والتوقيت ده مش صدفة..."). التوقيتات من words/s14.json.
+// كارت تنويه الكنيست بالنص المعتمد من knesset-note.md (يظهر كمان في s01 وs20).
 (() => {
-const JERUSALEM = [35.22, 31.77];
-const portraits = {};
+const JERUSALEM = [35.22, 31.78];
+const IMGS = {};
 
 const cam = camPath([
-  { t: 0,   c: [34, 31],   z: 4.2,  p: 0,  b: 0 },
-  { t: 2.0, c: [35.22, 31.77], z: 7.0, p: 15, b: -5, ease: E.inOut },
-  { t: 6.0, c: [35.22, 31.77], z: 8.0, p: 20, b: -8, ease: E.out },
-  { t: 15.0, c: [35.22, 31.77], z: 7.5, p: 12, b: 0, ease: E.lin },
-  { t: 30.0, c: [35.22, 31.77], z: 6.5, p: 8, b: 5, ease: E.lin },
-  { t: 45.0, c: [35.0, 31.5], z: 5.5, p: 5, b: 10, ease: E.lin },
+  { t: 0,     c: [34.6, 31.4],  z: 5.2, p: 8,  b: 0 },
+  { t: 6,     c: JERUSALEM,      z: 7.2, p: 16, b: -4, ease: E.inOut },
+  { t: 30,    c: JERUSALEM,      z: 7.0, p: 12, b: 0,  ease: E.lin },
+  { t: 48.81, c: [35.0, 31.6],  z: 6.2, p: 8,  b: 4,  ease: E.lin },
 ]);
+
+// كارت وقت بساعة بتتحرك لحد ٥:٣٠ (صف الجدول: «٥:٣٠ المغرب» وساعة بتتحرك)
+function clockCard(t, tin, tout) {
+  if (t < tin || t > tout + 0.4) return;
+  const o = seg(t, tin, tin + 0.5) * (1 - seg(t, tout, tout + 0.4));
+  if (o <= 0.02) return;
+  const c = uctx, x = 150, y = 290, w = 580, h = 220;
+  c.save(); c.globalAlpha = o;
+  c.shadowColor = 'rgba(0,0,0,.6)'; c.shadowBlur = 30; c.shadowOffsetY = 10;
+  const g = c.createLinearGradient(x, y, x, y + h);
+  g.addColorStop(0, 'rgba(14,22,36,.94)'); g.addColorStop(1, 'rgba(6,10,18,.92)');
+  rrect(c, x, y, w, h, 16); c.fillStyle = g; c.fill(); c.shadowColor = 'transparent';
+  c.lineWidth = 1.5; c.strokeStyle = 'rgba(31,111,235,.5)'; c.stroke();
+  // الساعة: العقرب الكبير بيتحرك من ٢ الظهر لحد ٥:٣٠
+  const cx = x + 100, cy = y + h / 2, R = 78;
+  c.beginPath(); c.arc(cx, cy, R, 0, 7); c.fillStyle = '#f4f6fa'; c.fill();
+  c.lineWidth = 5; c.strokeStyle = '#1f6feb'; c.stroke();
+  for (let i = 0; i < 12; i++) {
+    const a = i * Math.PI / 6;
+    c.beginPath(); c.lineWidth = i % 3 === 0 ? 5 : 2; c.strokeStyle = '#0b1220';
+    c.moveTo(cx + Math.sin(a) * (R - 14), cy - Math.cos(a) * (R - 14));
+    c.lineTo(cx + Math.sin(a) * (R - 5), cy - Math.cos(a) * (R - 5)); c.stroke();
+  }
+  const k = E.inOut(seg(t, tin, tin + 6));            // ٢:٠٠ ← ٥:٣٠
+  const mins = 120 + k * 210;                          // بالدقايق من ١٢
+  const aH = (mins / 60) * Math.PI / 6, aM = (mins % 60) * Math.PI / 30;
+  c.lineCap = 'round';
+  c.beginPath(); c.lineWidth = 8; c.strokeStyle = '#0b1220';
+  c.moveTo(cx, cy); c.lineTo(cx + Math.sin(aH) * R * 0.52, cy - Math.cos(aH) * R * 0.52); c.stroke();
+  c.beginPath(); c.lineWidth = 5; c.strokeStyle = '#c8102e';
+  c.moveTo(cx, cy); c.lineTo(cx + Math.sin(aM) * R * 0.78, cy - Math.cos(aM) * R * 0.78); c.stroke();
+  c.beginPath(); c.arc(cx, cy, 7, 0, 7); c.fillStyle = '#c8102e'; c.fill();
+  font(c, 900, 48); c.direction = 'rtl'; c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.fillStyle = '#ffd34d'; c.fillText('٥:٣٠ المغرب', x + 395, y + 78);
+  font(c, 700, 30); c.fillStyle = '#fff';
+  c.fillText('الكنيست — ١٠ ديسمبر', x + 395, y + 145);
+  c.restore();
+}
+
+// إنفوجرافيك: الحكومة الـ٣٨ / رئيس الوزراء الـ١٥ / ٤ سنين متصلة
+function infoStrip(t, tin, tout, t3) {
+  if (t < tin || t > tout + 0.4) return;
+  const o = seg(t, tin, tin + 0.5) * (1 - seg(t, tout, tout + 0.4));
+  if (o <= 0.02) return;
+  const boxes = [
+    ['الحكومة الـ٣٨', '#1f6feb', 1],
+    ['رئيس الوزراء الـ١٥', '#ffd34d', 1],
+    ['٤ سنين متصلة', '#ff9999', seg(t, t3, t3 + 0.5)],
+  ];
+  const c = uctx, bw = 400, bh = 110, gap = 28, y = 770;
+  const total = bw * 3 + gap * 2, x0 = (W - total) / 2;
+  boxes.forEach(([txt, col, oo], i) => {
+    if (oo <= 0.02) return;
+    const x = x0 + (2 - i) * (bw + gap); // الأول على اليمين (RTL)
+    c.save(); c.globalAlpha = o * oo;
+    c.shadowColor = 'rgba(0,0,0,.6)'; c.shadowBlur = 24; c.shadowOffsetY = 8;
+    rrect(c, x, y, bw, bh, 14); c.fillStyle = 'rgba(8,12,20,.92)'; c.fill(); c.shadowColor = 'transparent';
+    c.lineWidth = 2; c.strokeStyle = col; c.stroke();
+    font(c, 900, 38); c.direction = 'rtl'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillStyle = col; c.fillText(txt, x + bw / 2, y + bh / 2);
+    c.restore();
+  });
+}
+
+// كارت تنويه الكنيست — النص المعتمد حرفياً من knesset-note.md
+function knessetCard(t, tin, tout) {
+  if (t < tin || t > tout + 0.4) return;
+  const o = seg(t, tin, tin + 0.5) * (1 - seg(t, tout, tout + 0.4));
+  if (o <= 0.02) return;
+  const c = uctx, x = 150, y = 450, w = 1620, h = 160;
+  c.save(); c.globalAlpha = o;
+  c.shadowColor = 'rgba(0,0,0,.7)'; c.shadowBlur = 40; c.shadowOffsetY = 15;
+  const g = c.createLinearGradient(x, y, x, y + h);
+  g.addColorStop(0, '#1a3a5c'); g.addColorStop(1, '#0d2840');
+  rrect(c, x, y, w, h, 18); c.fillStyle = g; c.fill(); c.shadowColor = 'transparent';
+  c.lineWidth = 3; c.strokeStyle = '#1f6feb'; c.stroke();
+  font(c, 900, 42); c.direction = 'rtl'; c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.fillStyle = '#fff'; c.fillText('تحديث بعد التسجيل:', W / 2, y + h * 0.3);
+  c.fillStyle = '#ffd34d';
+  c.fillText('الكنيست وافق على حكومة آيزنكوت يوم ١٠ ديسمبر — ٥٨ مع، ٥٠ ضد، ١١ امتناع', W / 2, y + h * 0.68);
+  c.restore();
+}
 
 window.SCENE = {
   duration: 48.81,
-  async init() { portraits.eisenkot = await loadPortrait('غادي-آيزنكوت'); },
+  async init() {
+    IMGS.eisenkot = await loadPortrait('غادي-آيزنكوت');
+    IMGS.netanyahu = await loadPortrait('نتنياهو');
+  },
   camera: cam,
   draw(t) {
     const post = {};
 
     // ---------- التمييز: إسرائيل ----------
-    if (t < 48) highlight(['Israel'], 0.22 * seg(t, 0, 1) * (1 - seg(t, 46, 48)), 0.95 * seg(t, 0, 1) * (1 - seg(t, 46, 48)), '#1f6feb');
-    else highlight([], 0, 0);
+    const hl = seg(t, 0, 1) * (1 - seg(t, 47.5, 48.81));
+    highlight(['Israel'], 0.2 * hl, 0.9 * hl, '#1f6feb');
 
-    // ---------- نبضة على القدس/الكنيست ----------
-    if (t > 0.5 && t < 48) pulse(JERUSALEM, t, { r: 22, color: '#1f6feb', alpha: 0.15 + 0.1 * Math.sin(t * 1.2), period: 3.5 });
+    label('jerusalem', JERUSALEM, 'القدس', t, 0.5, 25.7, { dy: -46, color: '#8fd6ff' });
+    // «يوم» from words/s14.json — s=2.73
+    if (t > 2.73 && t < 25.87) pulse(JERUSALEM, t, { r: 22, color: '#1f6feb', period: 3.5 });
 
-    // ---------- بورترية غادي آيزنكوت ----------
-    // "غادي آيزنكوت... رئيس الوزراء الـ١٥" word index ~280-329 (s=10.93-16.39)
-    if (t > 10.9 && t < 48) {
-      const [dx, dy] = screenOf(JERUSALEM);
-      portrait('eisenkot', {
-        x: 1550, y: 480, t,
-        tin: 10.9, tout: 48,
-        name: 'غادي آيزنكوت', role: 'رئيس الوزراء الـ١٥',
-        img: portraits.eisenkot, acc: '#1f6feb',
-        anchor: [dx, dy]
-      });
+    // ---------- كارت التاريخ ----------
+    // «يوم» from words/s14.json — s=2.73
+    if (t > 2.73 && t < 5.53) {
+      const o = seg(t, 2.73, 3.2) * (1 - seg(t, 5.1, 5.53));
+      chip(uctx, 'الخميس ١٠ ديسمبر', 200, 230, { ax: 0, ay: 0.5, o, px: 30, color: '#fff', bg: 'rgba(8,14,24,.78)', border: 'rgba(255,255,255,.22)' });
     }
 
-    // ---------- ليبل القدس ----------
-    label('jerusalem', JERUSALEM, 'القدس / الكنيست', t, 3.0, 48, { dy: -40, color: '#1f6feb' });
+    // ---------- صف الجدول: كارت وقت «٥:٣٠ المغرب» وساعة بتتحرك ----------
+    // «بيتجمع» from words/s14.json — s=5.53
+    clockCard(t, 5.53, 20.7);
 
-    // ---------- كارت وقت: "١٠ ديسمبر — ٥:٣٠ المغرب — الحكومة الـ٣٨" ----------
-    // word index ~200-219 (s=2.73-3.81) "يوم الخميس ١٠ ديسمبر"
-    // word index ~230-238 (s=5.53-6.73) "الساعة ٥:٣٠ بالليل"
-    // word index ~255-268 (s=8.65-9.99) "الحكومة الثمانية والثلاثين"
-    if (t > 2.7 && t < 48) {
-      const o = seg(t, 2.7, 3.5) * (1 - seg(t, 46, 47.5));
-      chip(uctx, '١٠ ديسمبر — ٥:٣٠ المغرب — الحكومة الـ٣٨', 200, 260, { ax: 0, ay: 0, o, px: 32, color: '#1f6feb', bg: 'rgba(6,18,36,.88)', border: 'rgba(31,111,235,.4)' });
+    // ---------- صف الجدول: بورتريهات آيزنكوت ونتنياهو ----------
+    // «آيزنكوت» (Whisper: «آيزنكات») from words/s14.json — s=13.49
+    portrait('eisenkot', { x: 1420, y: 360, t, tin: 13.49, tout: 25.7,
+      name: 'غادي آيزنكوت', role: 'رئيس الوزراء الـ١٥',
+      img: IMGS.eisenkot, acc: '#1f6feb', anchor: P(JERUSALEM) });
+    // «وبنيامين» (Whisper: «وبين») from words/s14.json — s=16.39
+    portrait('netanyahu', { x: 1420, y: 560, t, tin: 16.39, tout: 25.7,
+      name: 'بنيامين نتنياهو', role: 'يخلص بعد حوالي ٤ سنين',
+      img: IMGS.netanyahu, acc: '#ff9999', anchor: P(JERUSALEM) });
+
+    // ---------- صف الجدول: إنفوجرافيك الحكومة الـ٣٨ / رئيس الوزراء الـ١٥ / ٤ سنين ----------
+    // «وبنيامين» (Whisper: «وبين») from words/s14.json — s=16.39
+    // «أربع» from words/s14.json — s=19.15 (الصندوق التالت على كلمته)
+    infoStrip(t, 16.39, 25.7, 19.15);
+
+    // ---------- الجلسة اتأجلت ----------
+    // «الجلسة» from words/s14.json — s=20.90
+    if (t > 20.90 && t < 25.7) {
+      const o = seg(t, 20.90, 21.4) * (1 - seg(t, 25.2, 25.7));
+      chip(uctx, 'الجلسة اتأجلت: من ٢ الظهر لـ٥:٣٠', 200, 580, { ax: 0, ay: 0.5, o, px: 28, color: '#8fd6ff', bg: 'rgba(6,18,36,.85)', border: 'rgba(100,180,255,.4)' });
     }
 
-    // ---------- كارت تحليل: "آيزنكوت رئيس الوزراء الـ١٥" + "الملفات الأمنية بتمر على مكتبه" ----------
-    // word index ~305-324 (s=14.47-16.39) "آيزنكوت يبقى رئيس الوزراء الـ١٥"
-    // word index ~494-513 (s=31.45-34.35) "آيزنكوت داخل من موقع عسكري... الملفات اللي في المستند ده كلها هتمر على مكتبه"
-    if (t > 14.5 && t < 48) {
-      const o = seg(t, 14.5, 15.3) * (1 - seg(t, 46, 47.5));
-      chip(uctx, 'آيزنكوت: رئيس الوزراء الـ١٥', 200, 310, { ax: 0, ay: 0, o, px: 32, color: '#ffd34d', bg: 'rgba(30,18,6,.85)', border: 'rgba(255,211,77,.4)' });
+    // ---------- كارت تنويه الكنيست (النتيجة المؤكدة) ----------
+    // «التصويت» from words/s14.json — s=25.87
+    knessetCard(t, 25.87, 34.2);
+
+    // ---------- التحليل: الملفات الأمنية ----------
+    // «الملفات» from words/s14.json — s=31.03
+    if (t > 31.03 && t < 36.7) {
+      const o = seg(t, 31.03, 31.5) * (1 - seg(t, 36.2, 36.7));
+      chip(uctx, 'الملفات الأمنية: اليمن وإيران وسوريا', 200, 300, { ax: 0, ay: 0.5, o, px: 28, color: '#8fd6ff', bg: 'rgba(6,18,36,.85)', border: 'rgba(100,180,255,.4)' });
     }
-    if (t > 31.5 && t < 48) {
-      const o = seg(t, 31.5, 32.3) * (1 - seg(t, 46, 47.5));
-      chip(uctx, 'الملفات الأمنية (اليمن، إيران، سوريا) بتمر على مكتبه', 200, 360, { ax: 0, ay: 0, o, px: 28, color: '#8fd6ff', bg: 'rgba(6,18,36,.85)', border: 'rgba(100,180,255,.4)' });
+    // «آيزنكوت» (Whisper: «آيزنكات») from words/s14.json — s=34.42
+    if (t > 34.42 && t < 40.7) {
+      const o = seg(t, 34.42, 34.9) * (1 - seg(t, 40.2, 40.7));
+      chip(uctx, 'آيزنكوت داخل من موقع عسكري', 200, 380, { ax: 0, ay: 0.5, o, px: 28, color: '#fff', bg: 'rgba(8,14,24,.82)', border: 'rgba(255,255,255,.25)' });
+    }
+    // «هتمر» from words/s14.json — s=39.26
+    if (t > 39.26 && t < 45.7) {
+      const o = seg(t, 39.26, 39.7) * (1 - seg(t, 45.2, 45.7));
+      chip(uctx, 'الملفات كلها هتمر على مكتبه', 200, 460, { ax: 0, ay: 0.5, o, px: 28, color: '#ffd34d', bg: 'rgba(30,18,6,.85)', border: 'rgba(255,211,77,.4)' });
+    }
+    // «أول» from words/s14.json — s=43.13
+    if (t > 43.13 && t < 48.81) {
+      const o = seg(t, 43.13, 43.6) * (1 - seg(t, 48.2, 48.81));
+      chip(uctx, 'أول قرار أمني بعد القسم', 200, 540, { ax: 0, ay: 0.5, o, px: 28, color: '#8fd6ff', bg: 'rgba(6,18,36,.85)', border: 'rgba(100,180,255,.4)' });
     }
 
-    // ---------- كارت تنويه الكنيست (النتيجة المؤكدة) — نفس نص knesset-note.md ----------
-    // يظهر في الافتتاحية (s01) + البند ١٣ (s14) + الختام (s20)
-    // word index ~430-434 (s=25.87-27.09) "التصويت ده..."
-    // نص الكارت: "تحديث بعد التسجيل: الكنيست وافق على حكومة آيزنكوت يوم ١٠ ديسمبر — ٥٨ مع، ٥٠ ضد، ١١ امتناع"
-    if (t > 26.0 && t < 48) {
-      const o = seg(t, 26.0, 27.0) * (1 - seg(t, 46, 47.5));
-      if (o > 0.05) {
-        const c = uctx;
-        const x = 150, y = 450, w = 1620, h = 160;
-        c.save(); c.globalAlpha = o;
-        c.shadowColor = 'rgba(0,0,0,.7)'; c.shadowBlur = 40; c.shadowOffsetY = 15;
-        const g = c.createLinearGradient(x, y, x, y + h);
-        g.addColorStop(0, '#1a3a5c'); g.addColorStop(1, '#0d2840');
-        rrect(c, x, y, w, h, 18); c.fillStyle = g; c.fill(); c.shadowColor = 'transparent';
-        c.lineWidth = 3; c.strokeStyle = '#1f6feb'; c.stroke();
-        font(c, 900, 42); c.direction = 'rtl'; c.textAlign = 'center'; c.textBaseline = 'middle';
-        c.fillStyle = '#fff'; c.fillText('تحديث بعد التسجيل:', W / 2, y + h * 0.3);
-        c.fillStyle = '#ffd34d'; c.fillText('الكنيست وافق على حكومة آيزنكوت يوم ١٠ ديسمبر — ٥٨ مع، ٥٠ ضد، ١١ امتناع', W / 2, y + h * 0.65);
-        c.restore();
-      }
-    }
+    // ---------- شرائط الخبر/التحليل (واحد في كل مرة، أقل من ٤٥ حرف) ----------
+    lower('l1', 'خبر', 'إسرائيل | الكنيست يصوّت على الحكومة الـ٣٨', t, 1.0, 25.7);
+    // «التصويت» from words/s14.json — s=25.87
+    lower('l2', 'خبر', 'النتيجة: ٥٨ مع، ٥٠ ضد، ١١ امتناع', t, 25.87, 36.7);
+    // «والملفات» from words/s14.json — s=36.90
+    lower('l3', 'تحليل', 'الملفات الأمنية بتمر على مكتبه', t, 36.90, 48.81);
 
-    // ---------- "الجلسة كانت متأجلة من ٢ الظهر للساعة ٥:٣٠" ----------
-    // word index ~375-413 (s=20.9-24.9)
-    if (t > 21.0 && t < 30) {
-      const o = seg(t, 21.0, 21.8) * (1 - seg(t, 29, 30));
-      chip(uctx, 'الجلسة كانت متأجلة من ٢ الظهر للساعة ٥:٣٠', 960, 720, { ax: 0.5, ay: 0.5, o, px: 26, color: '#8fd6ff', bg: 'rgba(6,18,36,.85)', border: 'rgba(100,180,255,.4)' });
-    }
-
-    // ---------- تحليل: "التصويت ده مش تغيير حكومة وبس، ده تغيير في الطرف اللي بيمسك الملفات الأمنية" ----------
-    // word index ~439-508 (s=27.93-34.35)
-    if (t > 28.0 && t < 48) {
-      const o = seg(t, 28.0, 29.0) * (1 - seg(t, 46, 47.5));
-      chip(uctx, 'التصويت ده مش تغيير حكومة وبس — ده تغيير في الطرف اللي بيمسك الملفات الأمنية: اليمن، إيران، سوريا', 300, 420, { ax: 0, ay: 0, o, px: 28, color: '#8fd6ff', bg: 'rgba(6,18,36,.85)', border: 'rgba(100,180,255,.4)' });
-    }
-
-    // ---------- "آيزنكوت داخل من موقع عسكري... أول قرار أمني بعد القسم هو اللي هيقول شكل الأسبوع الجاي" ----------
-    // word index ~508-523 (s=34.42-37.96) "آيزنكوت داخل من موقع عسكري..."
-    // word index ~585-609 (s=40.85-43.13) "أول قرار أمني بعد القسم..."
-    if (t > 34.5 && t < 48) {
-      const o = seg(t, 34.5, 35.3) * (1 - seg(t, 46, 47.5));
-      chip(uctx, 'آيزنكوت داخل من موقع عسكري', 200, 460, { ax: 0, ay: 0, o, px: 30, color: '#1f6feb', bg: 'rgba(6,18,36,.85)', border: 'rgba(31,111,235,.4)' });
-    }
-    if (t > 41.0 && t < 48) {
-      const o = seg(t, 41.0, 41.8) * (1 - seg(t, 46, 47.5));
-      chip(uctx, 'أول قرار أمني بعد القسم — هو اللي هيقول شكل الأسبوع الجاي', 200, 510, { ax: 0, ay: 0, o, px: 28, color: '#ffd34d', bg: 'rgba(30,18,6,.85)', border: 'rgba(255,211,77,.4)' });
-    }
-
-    // ---------- شريط الخبر/التحليل ----------
-    lower('l1', 'خبر', 'الكنيست | تصويت على الحكومة الـ٣٨ برئاسة غادي آيزنكوت', t, 2.0, 25.0);
-    lower('l2', 'تحليل', 'النتيجة مؤكدة: ٥٨ مع، ٥٠ ضد، ١١ امتناع — آيزنكوت رئيس الوزراء الـ١٥', t, 26.0, 48.0);
-    lower('l3', 'تحليل', 'الملفات الأمنية (اليمن، إيران، سوريا) بتمر على مكتبه — أول قرار بعد القسم حاسم', t, 35.0, 48.0);
-
-    section(t, 'إسرائيل | تصويت الكنيست (النتيجة مؤكدة)', '');
+    section(t, 'إسرائيل | تصويت الكنيست', '');
     bug(t, 'الأسبوع على الخريطة | ١٠ ديسمبر ٢٠٢٦');
     attribution();
     return post;
