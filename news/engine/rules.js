@@ -133,7 +133,12 @@
       if (o <= 0.001) continue;
       const x = COLS[c.side], y = ROWS[c.row || 0];
       if (c.kind === 'stamp') stamp(c.id || c.text, x, y, c.text, t, c.from, c.to, c.side === 'L' ? -5 : 5);
-      else if (c.kind === 'portrait') portrait(c.id || c.name, { x, y, t, tin: c.from, tout: c.to, name: c.name, role: c.role || '', tag: c.tag || '', img: c.img || null, acc: c.color || '#e8c35a' });
+      else if (c.kind === 'portrait') {
+        // img ممكن تبقى صورة أو دالة بترجّع صورة (بتتحمّل في init). لو مش صورة سليمة نرسم الكارت من غير صورة بدل ما الرندر يقع (درس ١٧ ديسمبر)
+        let im = typeof c.img === 'function' ? c.img() : c.img;
+        if (!(im && (im instanceof HTMLImageElement || im instanceof HTMLCanvasElement || (typeof ImageBitmap !== 'undefined' && im instanceof ImageBitmap)) && (im.width || im.naturalWidth))) im = null;
+        portrait(c.id || c.name, { x, y, t, tin: c.from, tout: c.to, name: c.name, role: c.role || '', tag: c.tag || '', img: im, acc: c.color || '#e8c35a' });
+      }
       else chip(uctx, c.text, x, y, { ax: .5, ay: .5, o, s: c.s || 0.9, color: c.color || '#fff', border: c.border || 'rgba(255,255,255,.4)' });
     }
   }
