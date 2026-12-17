@@ -1,0 +1,65 @@
+{
+ "cues": [
+  {
+   "at": 0.2,
+   "file": "whooshes/whoosh-slow-medium.wav",
+   "vol": 0.45
+  },
+  {
+   "at": 5.8,
+   "auto": "move:arty",
+   "file": "military/artillery-fire.wav",
+   "vol": 0.35
+  },
+  {
+   "at": 6.8,
+   "file": "whooshes/whoosh-fast-medium.wav",
+   "vol": 0.4
+  },
+  {
+   "at": 6.8,
+   "auto": "move:shell",
+   "file": "military/missile-launch.wav",
+   "vol": 0.35
+  },
+  {
+   "at": 7.48,
+   "auto": "hit:shell",
+   "file": "impacts/impact-heavy-hard.wav",
+   "vol": 0.6
+  },
+  {
+   "at": 7.48,
+   "auto": "boom:shell",
+   "file": "booms-and-bass/boom-hit-strong.wav",
+   "vol": 0.45
+  },
+  {
+   "at": 22.5,
+   "file": "digital/digital-scan-subtle.wav",
+   "vol": 0.25
+  },
+  {
+   "at": 32.36,
+   "file": "interface/click-tap-medium.wav",
+   "vol": 0.22
+  },
+  {
+   "at": 42.8,
+   "auto": "move:patrol",
+   "file": "military/tank-tracks.wav",
+   "vol": 0.35
+  },
+  {
+   "at": 47.19,
+   "file": "cinematic-hits/cinematic-drum-big.wav",
+   "vol": 0.3
+  }
+ ],
+ "duration": 52.89,
+ "voice": {
+  "file": "../input/voice-ep03-tight.wav",
+  "from": 304.16,
+  "vol": 1
+ }
+}

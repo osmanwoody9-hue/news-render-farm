@@ -1,0 +1,61 @@
+{
+ "cues": [
+  {
+   "at": 0.2,
+   "file": "whooshes/whoosh-slow-medium.wav",
+   "vol": 0.4
+  },
+  {
+   "at": 8.68,
+   "auto": "move:nyala",
+   "file": "military/drone-buzz.wav",
+   "vol": 0.35
+  },
+  {
+   "at": 10.68,
+   "auto": "hit:nyala",
+   "file": "impacts/impact-heavy-hard.wav",
+   "vol": 0.6
+  },
+  {
+   "at": 10.68,
+   "auto": "boom:nyala",
+   "file": "booms-and-bass/boom-hit-strong.wav",
+   "vol": 0.45
+  },
+  {
+   "at": 38.5,
+   "auto": "move:arkweet",
+   "file": "military/drone-buzz.wav",
+   "vol": 0.35
+  },
+  {
+   "at": 40.7,
+   "auto": "hit:arkweet",
+   "file": "impacts/impact-heavy-hard.wav",
+   "vol": 0.6
+  },
+  {
+   "at": 40.7,
+   "auto": "boom:arkweet",
+   "file": "booms-and-bass/boom-hit-strong.wav",
+   "vol": 0.45
+  },
+  {
+   "at": 45.58,
+   "file": "digital/digital-blip-clear.wav",
+   "vol": 0.22
+  },
+  {
+   "at": 59.72,
+   "file": "pops/pop-medium-in.wav",
+   "vol": 0.25
+  }
+ ],
+ "duration": 68.26,
+ "voice": {
+  "file": "../input/voice-ep03-tight.wav",
+  "from": 655.8,
+  "vol": 1
+ }
+}

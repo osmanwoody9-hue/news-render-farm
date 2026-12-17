@@ -1,0 +1,122 @@
+{
+ "cues": [
+  {
+   "at": 0.2,
+   "file": "whooshes/whoosh-slow-hard.wav",
+   "vol": 0.5
+  },
+  {
+   "at": 2.2,
+   "file": "impacts/impact-medium-soft.wav",
+   "vol": 0.35
+  },
+  {
+   "at": 8.8,
+   "file": "impacts/impact-light-soft.wav",
+   "vol": 0.35
+  },
+  {
+   "at": 15.05,
+   "auto": "move:hermonShell",
+   "file": "military/artillery-fire.wav",
+   "vol": 0.35
+  },
+  {
+   "at": 16.55,
+   "auto": "hit:hermonShell",
+   "file": "impacts/impact-heavy-hard.wav",
+   "vol": 0.6
+  },
+  {
+   "at": 16.55,
+   "auto": "boom:hermonShell",
+   "file": "booms-and-bass/boom-hit-strong.wav",
+   "vol": 0.45
+  },
+  {
+   "at": 17.6,
+   "file": "whooshes/whoosh-fast-medium.wav",
+   "vol": 0.35
+  },
+  {
+   "at": 19.2,
+   "file": "impacts/impact-medium-hard.wav",
+   "vol": 0.35
+  },
+  {
+   "at": 22.32,
+   "auto": "move:riyadh1",
+   "file": "military/cruise-missile.wav",
+   "vol": 0.35
+  },
+  {
+   "at": 23.06,
+   "auto": "move:riyadh2",
+   "file": "military/drone-buzz.wav",
+   "vol": 0.35
+  },
+  {
+   "at": 23.7,
+   "auto": "move:riyadh3",
+   "file": "military/missile-launch.wav",
+   "vol": 0.35
+  },
+  {
+   "at": 23.92,
+   "auto": "hit:riyadh1",
+   "file": "impacts/impact-heavy-hard.wav",
+   "vol": 0.6
+  },
+  {
+   "at": 23.92,
+   "auto": "boom:riyadh1",
+   "file": "booms-and-bass/boom-hit-strong.wav",
+   "vol": 0.45
+  },
+  {
+   "at": 24.96,
+   "auto": "move:hormuzHit",
+   "file": "military/ship-horn.wav",
+   "vol": 0.35
+  },
+  {
+   "at": 25.3,
+   "auto": "hit:riyadh3",
+   "file": "military/intercept-blast.wav",
+   "vol": 0.4
+  },
+  {
+   "at": 27,
+   "file": "impacts/impact-deep-hard.wav",
+   "vol": 0.4
+  },
+  {
+   "at": 27.46,
+   "auto": "hit:hormuzHit",
+   "file": "impacts/impact-heavy-hard.wav",
+   "vol": 0.6
+  },
+  {
+   "at": 27.46,
+   "auto": "boom:hormuzHit",
+   "file": "booms-and-bass/boom-hit-strong.wav",
+   "vol": 0.45
+  },
+  {
+   "at": 44,
+   "file": "booms-and-bass/boom-hit-strong.wav",
+   "vol": 0.35
+  },
+  {
+   "at": 55.2,
+   "file": "digital/digital-scan-subtle.wav",
+   "vol": 0.25
+  }
+ ],
+ "duration": 65.12,
+ "voice": {
+  "file": "../input/voice-ep03-tight.wav",
+  "from": 0,
+  "vol": 1
+ }
+}

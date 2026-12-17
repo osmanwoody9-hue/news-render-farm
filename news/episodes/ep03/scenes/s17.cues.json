@@ -1,0 +1,29 @@
+{
+ "cues": [
+  {
+   "at": 28.78,
+   "auto": "move:h1",
+   "file": "military/cruise-missile.wav",
+   "vol": 0.35
+  },
+  {
+   "at": 29.38,
+   "auto": "move:h2",
+   "file": "military/missile-launch.wav",
+   "vol": 0.35
+  },
+  {
+   "at": 31.28,
+   "auto": "hit:h1",
+   "file": "military/intercept-blast.wav",
+   "vol": 0.4
+  },
+  {
+   "at": 39.56,
+   "auto": "move:tk",
+   "file": "military/ship-horn.wav",
+   "vol": 0.35
+  }
+ ],
+ "duration": 55
+}

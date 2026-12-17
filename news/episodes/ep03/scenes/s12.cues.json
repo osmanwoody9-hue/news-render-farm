@@ -1,0 +1,50 @@
+{
+ "cues": [
+  {
+   "at": 0.2,
+   "file": "whooshes/whoosh-slow-medium.wav",
+   "vol": 0.4
+  },
+  {
+   "at": 4.8,
+   "file": "whooshes/whoosh-fast-hard.wav",
+   "vol": 0.35
+  },
+  {
+   "at": 10.22,
+   "file": "pops/pop-medium-in.wav",
+   "vol": 0.25
+  },
+  {
+   "at": 26.28,
+   "file": "digital/digital-blip-clear.wav",
+   "vol": 0.22
+  },
+  {
+   "at": 36.04,
+   "file": "impacts/impact-medium-soft.wav",
+   "vol": 0.25
+  },
+  {
+   "at": 52.9,
+   "file": "cinematic-hits/cinematic-drum-big.wav",
+   "vol": 0.22
+  },
+  {
+   "at": 67.28,
+   "file": "pops/pop-soft-in.wav",
+   "vol": 0.2
+  },
+  {
+   "at": 90.52,
+   "file": "whooshes/whoosh-slow-medium.wav",
+   "vol": 0.3
+  }
+ ],
+ "duration": 96.1,
+ "voice": {
+  "file": "../input/voice-ep03-tight.wav",
+  "from": 559.7,
+  "vol": 1
+ }
+}

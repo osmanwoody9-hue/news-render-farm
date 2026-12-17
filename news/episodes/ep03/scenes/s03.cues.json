@@ -1,0 +1,61 @@
+{
+ "cues": [
+  {
+   "at": 0.2,
+   "file": "whooshes/whoosh-slow-soft.wav",
+   "vol": 0.4
+  },
+  {
+   "at": 5.5,
+   "auto": "move:gazaDrone",
+   "file": "military/drone-buzz.wav",
+   "vol": 0.35
+  },
+  {
+   "at": 6.2,
+   "file": "impacts/impact-light-firm.wav",
+   "vol": 0.35
+  },
+  {
+   "at": 8.2,
+   "file": "impacts/impact-light-firm.wav",
+   "vol": 0.35
+  },
+  {
+   "at": 9.8,
+   "file": "impacts/impact-light-firm.wav",
+   "vol": 0.35
+  },
+  {
+   "at": 12.4,
+   "file": "impacts/impact-light-firm.wav",
+   "vol": 0.35
+  },
+  {
+   "at": 18.8,
+   "file": "interface/click-tap-medium.wav",
+   "vol": 0.25
+  },
+  {
+   "at": 24.8,
+   "file": "digital/digital-scan-subtle.wav",
+   "vol": 0.25
+  },
+  {
+   "at": 33.3,
+   "file": "pops/pop-medium-in.wav",
+   "vol": 0.3
+  },
+  {
+   "at": 47.3,
+   "file": "impacts/impact-medium-firm.wav",
+   "vol": 0.35
+  }
+ ],
+ "duration": 50.18,
+ "voice": {
+  "file": "../input/voice-ep03-tight.wav",
+  "from": 142.46,
+  "vol": 1
+ }
+}

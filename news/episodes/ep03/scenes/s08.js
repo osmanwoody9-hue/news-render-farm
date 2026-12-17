@@ -21,8 +21,8 @@ window.SCENE = {
     { id: 'ad',  unit: 'air-defense',    side: 'saudi',  from: [46.5, 24.4], to: [46.6, 24.7], at: 14.0, fly: 5.4, boom: false },
     { id: 'bm',  unit: 'missile',        side: 'houthi', from: [45.0, 19.0], to: [46.6, 24.6], at: 20.4, fly: 3.7, boom: false },
     { id: 'cm3', unit: 'cruise-missile', side: 'houthi', from: [44.6, 18.4], to: [46.6, 24.6], at: 25.2, fly: 4.0, boom: false },
-    { id: 'dr2', unit: 'drone',          side: 'houthi', from: [41.2, 18.8], to: JEDDAH, at: 34.82, fly: 2.28, size: 0.4 },
-    { id: 'cm4', unit: 'cruise-missile', side: 'houthi', from: [48.2, 24.0], to: SADARA, at: 38.8, fly: 2.62, boom: false },
+    { id: 'dr2', unit: 'drone',          side: 'houthi', from: [41.2, 18.8], to: JEDDAH, at: 34.82, fly: 2.28, scale: 2.0 },
+    { id: 'cm4', unit: 'cruise-missile', side: 'houthi', from: [48.2, 24.0], to: SADARA, at: 38.8, fly: 2.62, boom: false, scale: 2.2 },
   ],
   cards: [
     { text: 'التحالف اعترض صاروخين + مسيرة', side: 'R', from: 8.4,   to: 15.0,  row: 0, s: 0.84, color: '#dff3ff', border: 'rgba(120,180,255,.6)' },

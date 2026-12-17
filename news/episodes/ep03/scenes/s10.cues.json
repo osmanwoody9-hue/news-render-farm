@@ -1,0 +1,83 @@
+{
+ "cues": [
+  {
+   "at": 0.2,
+   "file": "whooshes/whoosh-slow-medium.wav",
+   "vol": 0.4
+  },
+  {
+   "at": 6.16,
+   "file": "whooshes/whoosh-fast-hard.wav",
+   "vol": 0.4
+  },
+  {
+   "at": 6.16,
+   "auto": "move:j1",
+   "file": "military/jet-flyby.wav",
+   "vol": 0.35
+  },
+  {
+   "at": 6.9,
+   "auto": "move:m1",
+   "file": "military/missile-launch.wav",
+   "vol": 0.35
+  },
+  {
+   "at": 7.68,
+   "auto": "hit:m1",
+   "file": "impacts/impact-heavy-hard.wav",
+   "vol": 0.6
+  },
+  {
+   "at": 7.68,
+   "auto": "boom:m1",
+   "file": "booms-and-bass/boom-hit-strong.wav",
+   "vol": 0.45
+  },
+  {
+   "at": 8.88,
+   "file": "whooshes/whoosh-fast-hard.wav",
+   "vol": 0.38
+  },
+  {
+   "at": 8.88,
+   "auto": "move:j2",
+   "file": "military/jet-flyby.wav",
+   "vol": 0.35
+  },
+  {
+   "at": 9.4,
+   "auto": "move:m2",
+   "file": "military/missile-launch.wav",
+   "vol": 0.35
+  },
+  {
+   "at": 11.42,
+   "auto": "hit:m2",
+   "file": "impacts/impact-heavy-hard.wav",
+   "vol": 0.6
+  },
+  {
+   "at": 11.42,
+   "auto": "boom:m2",
+   "file": "booms-and-bass/boom-hit-strong.wav",
+   "vol": 0.45
+  },
+  {
+   "at": 15.26,
+   "file": "digital/digital-blip-clear.wav",
+   "vol": 0.22
+  },
+  {
+   "at": 21.52,
+   "file": "gen/electric-hum.wav",
+   "vol": 0.25
+  }
+ ],
+ "duration": 24.62,
+ "voice": {
+  "file": "../input/voice-ep03-tight.wav",
+  "from": 501.54,
+  "vol": 1
+ }
+}

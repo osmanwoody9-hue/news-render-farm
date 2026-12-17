@@ -1,0 +1,59 @@
+{
+ "cues": [
+  {
+   "at": 7.06,
+   "auto": "move:hrm1",
+   "file": "military/speedboat.wav",
+   "vol": 0.35
+  },
+  {
+   "at": 11.8,
+   "auto": "move:hth1",
+   "file": "military/missile-launch.wav",
+   "vol": 0.35
+  },
+  {
+   "at": 12.34,
+   "auto": "move:hth2",
+   "file": "military/cruise-missile.wav",
+   "vol": 0.35
+  },
+  {
+   "at": 14.4,
+   "auto": "hit:hth1",
+   "file": "military/intercept-blast.wav",
+   "vol": 0.4
+  },
+  {
+   "at": 24.5,
+   "auto": "move:isr1",
+   "file": "military/jet-flyby.wav",
+   "vol": 0.35
+  },
+  {
+   "at": 25.12,
+   "auto": "move:isr2",
+   "file": "military/jet-flyby.wav",
+   "vol": 0.35
+  },
+  {
+   "at": 26.5,
+   "auto": "hit:isr1",
+   "file": "impacts/impact-heavy-hard.wav",
+   "vol": 0.6
+  },
+  {
+   "at": 26.5,
+   "auto": "boom:isr1",
+   "file": "booms-and-bass/boom-hit-strong.wav",
+   "vol": 0.45
+  },
+  {
+   "at": 41.84,
+   "auto": "move:hrm2",
+   "file": "military/speedboat.wav",
+   "vol": 0.35
+  }
+ ],
+ "duration": 50.86
+}

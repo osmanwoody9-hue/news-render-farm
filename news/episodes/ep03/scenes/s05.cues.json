@@ -1,0 +1,45 @@
+{
+ "cues": [
+  {
+   "at": 0.2,
+   "file": "whooshes/whoosh-slow-medium.wav",
+   "vol": 0.4
+  },
+  {
+   "at": 6.3,
+   "file": "interface/click-tap-medium.wav",
+   "vol": 0.25
+  },
+  {
+   "at": 12.9,
+   "file": "gen/electric-hum.wav",
+   "vol": 0.28
+  },
+  {
+   "at": 24.68,
+   "file": "digital/digital-blip-clear.wav",
+   "vol": 0.22
+  },
+  {
+   "at": 28.56,
+   "file": "digital/digital-scan-subtle.wav",
+   "vol": 0.22
+  },
+  {
+   "at": 36.56,
+   "file": "interface/click-tap-medium.wav",
+   "vol": 0.22
+  },
+  {
+   "at": 46.6,
+   "file": "cinematic-hits/cinematic-drum-big.wav",
+   "vol": 0.3
+  }
+ ],
+ "duration": 50.02,
+ "voice": {
+  "file": "../input/voice-ep03-tight.wav",
+  "from": 254.14,
+  "vol": 1
+ }
+}

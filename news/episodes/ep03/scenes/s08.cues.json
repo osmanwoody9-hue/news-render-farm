@@ -1,0 +1,106 @@
+{
+ "cues": [
+  {
+   "at": 0.2,
+   "file": "whooshes/whoosh-slow-medium.wav",
+   "vol": 0.4
+  },
+  {
+   "at": 7.54,
+   "file": "whooshes/whoosh-fast-medium.wav",
+   "vol": 0.4
+  },
+  {
+   "at": 7.54,
+   "auto": "move:cm1",
+   "file": "military/cruise-missile.wav",
+   "vol": 0.35
+  },
+  {
+   "at": 7.8,
+   "auto": "move:cm2",
+   "file": "military/cruise-missile.wav",
+   "vol": 0.35
+  },
+  {
+   "at": 8.6,
+   "auto": "move:ad",
+   "file": "military/intercept-launch.wav",
+   "vol": 0.35
+  },
+  {
+   "at": 9.54,
+   "auto": "hit:cm1",
+   "file": "military/intercept-blast.wav",
+   "vol": 0.4
+  },
+  {
+   "at": 9.88,
+   "auto": "move:dr1",
+   "file": "military/drone-buzz.wav",
+   "vol": 0.35
+  },
+  {
+   "at": 16.7,
+   "file": "whooshes/whoosh-fast-soft.wav",
+   "vol": 0.3
+  },
+  {
+   "at": 16.7,
+   "auto": "move:bm",
+   "file": "military/missile-launch.wav",
+   "vol": 0.35
+  },
+  {
+   "at": 21.2,
+   "file": "whooshes/whoosh-fast-medium.wav",
+   "vol": 0.3
+  },
+  {
+   "at": 21.2,
+   "auto": "move:cm3",
+   "file": "military/cruise-missile.wav",
+   "vol": 0.35
+  },
+  {
+   "at": 32.54,
+   "auto": "move:dr2",
+   "file": "military/drone-buzz.wav",
+   "vol": 0.35
+  },
+  {
+   "at": 34.82,
+   "auto": "hit:dr2",
+   "file": "impacts/impact-heavy-hard.wav",
+   "vol": 0.6
+  },
+  {
+   "at": 34.82,
+   "auto": "boom:dr2",
+   "file": "booms-and-bass/boom-hit-strong.wav",
+   "vol": 0.45
+  },
+  {
+   "at": 36.18,
+   "auto": "move:cm4",
+   "file": "military/cruise-missile.wav",
+   "vol": 0.35
+  },
+  {
+   "at": 42.2,
+   "file": "digital/digital-blip-clear.wav",
+   "vol": 0.22
+  },
+  {
+   "at": 50.9,
+   "file": "interface/click-tap-medium.wav",
+   "vol": 0.22
+  }
+ ],
+ "duration": 52.48,
+ "voice": {
+  "file": "../input/voice-ep03-tight.wav",
+  "from": 387.81,
+  "vol": 1
+ }
+}

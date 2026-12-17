@@ -1,0 +1,35 @@
+{
+ "cues": [
+  {
+   "at": 0.2,
+   "file": "whooshes/whoosh-slow-medium.wav",
+   "vol": 0.4
+  },
+  {
+   "at": 16.74,
+   "file": "impacts/impact-medium-soft.wav",
+   "vol": 0.25
+  },
+  {
+   "at": 18.24,
+   "file": "impacts/impact-medium-soft.wav",
+   "vol": 0.22
+  },
+  {
+   "at": 21.08,
+   "file": "impacts/impact-medium-soft.wav",
+   "vol": 0.22
+  },
+  {
+   "at": 31.02,
+   "file": "pops/pop-medium-in.wav",
+   "vol": 0.25
+  }
+ ],
+ "duration": 35.32,
+ "voice": {
+  "file": "../input/voice-ep03-tight.wav",
+  "from": 738.08,
+  "vol": 1
+ }
+}

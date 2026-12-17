@@ -1,0 +1,603 @@
+{
+ "chunks": [
+  {
+   "frames": 1577,
+   "id": "chunk-01",
+   "output": "chunk-01.mp4",
+   "parts": [
+    {
+     "frames": 1577,
+     "from": 0.0,
+     "full_scene": false,
+     "name": "s01",
+     "scene": 1,
+     "to": 52.566667
+    }
+   ],
+   "seconds": 52.566667
+  },
+  {
+   "frames": 1577,
+   "id": "chunk-02",
+   "output": "chunk-02.mp4",
+   "parts": [
+    {
+     "frames": 377,
+     "from": 52.566667,
+     "full_scene": false,
+     "name": "s01",
+     "scene": 1,
+     "to": 65.12
+    },
+    {
+     "frames": 1200,
+     "from": 0.0,
+     "full_scene": false,
+     "name": "s02",
+     "scene": 2,
+     "to": 40.0
+    }
+   ],
+   "seconds": 52.566667
+  },
+  {
+   "frames": 1577,
+   "id": "chunk-03",
+   "output": "chunk-03.mp4",
+   "parts": [
+    {
+     "frames": 1120,
+     "from": 40.0,
+     "full_scene": false,
+     "name": "s02",
+     "scene": 2,
+     "to": 77.34
+    },
+    {
+     "frames": 457,
+     "from": 0.0,
+     "full_scene": false,
+     "name": "s03",
+     "scene": 3,
+     "to": 15.233333
+    }
+   ],
+   "seconds": 52.566667
+  },
+  {
+   "frames": 1576,
+   "id": "chunk-04",
+   "output": "chunk-04.mp4",
+   "parts": [
+    {
+     "frames": 1048,
+     "from": 15.233333,
+     "full_scene": false,
+     "name": "s03",
+     "scene": 3,
+     "to": 50.18
+    },
+    {
+     "frames": 528,
+     "from": 0.0,
+     "full_scene": false,
+     "name": "s04",
+     "scene": 4,
+     "to": 17.6
+    }
+   ],
+   "seconds": 52.533333
+  },
+  {
+   "frames": 1577,
+   "id": "chunk-05",
+   "output": "chunk-05.mp4",
+   "parts": [
+    {
+     "frames": 1317,
+     "from": 17.6,
+     "full_scene": false,
+     "name": "s04",
+     "scene": 4,
+     "to": 61.5
+    },
+    {
+     "frames": 260,
+     "from": 0.0,
+     "full_scene": false,
+     "name": "s05",
+     "scene": 5,
+     "to": 8.666667
+    }
+   ],
+   "seconds": 52.566667
+  },
+  {
+   "frames": 1577,
+   "id": "chunk-06",
+   "output": "chunk-06.mp4",
+   "parts": [
+    {
+     "frames": 1241,
+     "from": 8.666667,
+     "full_scene": false,
+     "name": "s05",
+     "scene": 5,
+     "to": 50.02
+    },
+    {
+     "frames": 336,
+     "from": 0.0,
+     "full_scene": false,
+     "name": "s06",
+     "scene": 6,
+     "to": 11.2
+    }
+   ],
+   "seconds": 52.566667
+  },
+  {
+   "frames": 1577,
+   "id": "chunk-07",
+   "output": "chunk-07.mp4",
+   "parts": [
+    {
+     "frames": 1251,
+     "from": 11.2,
+     "full_scene": false,
+     "name": "s06",
+     "scene": 6,
+     "to": 52.89
+    },
+    {
+     "frames": 326,
+     "from": 0.0,
+     "full_scene": false,
+     "name": "s07",
+     "scene": 7,
+     "to": 10.866667
+    }
+   ],
+   "seconds": 52.566667
+  },
+  {
+   "frames": 1577,
+   "id": "chunk-08",
+   "output": "chunk-08.mp4",
+   "parts": [
+    {
+     "frames": 585,
+     "from": 10.866667,
+     "full_scene": false,
+     "name": "s07",
+     "scene": 7,
+     "to": 30.36
+    },
+    {
+     "frames": 992,
+     "from": 0.0,
+     "full_scene": false,
+     "name": "s08",
+     "scene": 8,
+     "to": 33.066667
+    }
+   ],
+   "seconds": 52.566667
+  },
+  {
+   "frames": 1577,
+   "id": "chunk-09",
+   "output": "chunk-09.mp4",
+   "parts": [
+    {
+     "frames": 582,
+     "from": 33.066667,
+     "full_scene": false,
+     "name": "s08",
+     "scene": 8,
+     "to": 52.48
+    },
+    {
+     "frames": 995,
+     "from": 0.0,
+     "full_scene": false,
+     "name": "s09",
+     "scene": 9,
+     "to": 33.166667
+    }
+   ],
+   "seconds": 52.566667
+  },
+  {
+   "frames": 1576,
+   "id": "chunk-10",
+   "output": "chunk-10.mp4",
+   "parts": [
+    {
+     "frames": 843,
+     "from": 33.166667,
+     "full_scene": false,
+     "name": "s09",
+     "scene": 9,
+     "to": 61.25
+    },
+    {
+     "frames": 733,
+     "from": 0.0,
+     "full_scene": false,
+     "name": "s10",
+     "scene": 10,
+     "to": 24.433333
+    }
+   ],
+   "seconds": 52.533333
+  },
+  {
+   "frames": 1577,
+   "id": "chunk-11",
+   "output": "chunk-11.mp4",
+   "parts": [
+    {
+     "frames": 6,
+     "from": 24.433333,
+     "full_scene": false,
+     "name": "s10",
+     "scene": 10,
+     "to": 24.62
+    },
+    {
+     "frames": 1006,
+     "from": 0.0,
+     "full_scene": true,
+     "name": "s11",
+     "scene": 11,
+     "to": 33.54
+    },
+    {
+     "frames": 565,
+     "from": 0.0,
+     "full_scene": false,
+     "name": "s12",
+     "scene": 12,
+     "to": 18.833333
+    }
+   ],
+   "seconds": 52.566667
+  },
+  {
+   "frames": 1577,
+   "id": "chunk-12",
+   "output": "chunk-12.mp4",
+   "parts": [
+    {
+     "frames": 1577,
+     "from": 18.833333,
+     "full_scene": false,
+     "name": "s12",
+     "scene": 12,
+     "to": 71.4
+    }
+   ],
+   "seconds": 52.566667
+  },
+  {
+   "frames": 1577,
+   "id": "chunk-13",
+   "output": "chunk-13.mp4",
+   "parts": [
+    {
+     "frames": 741,
+     "from": 71.4,
+     "full_scene": false,
+     "name": "s12",
+     "scene": 12,
+     "to": 96.1
+    },
+    {
+     "frames": 836,
+     "from": 0.0,
+     "full_scene": false,
+     "name": "s13",
+     "scene": 13,
+     "to": 27.866667
+    }
+   ],
+   "seconds": 52.566667
+  },
+  {
+   "frames": 1577,
+   "id": "chunk-14",
+   "output": "chunk-14.mp4",
+   "parts": [
+    {
+     "frames": 1212,
+     "from": 27.866667,
+     "full_scene": false,
+     "name": "s13",
+     "scene": 13,
+     "to": 68.26
+    },
+    {
+     "frames": 365,
+     "from": 0.0,
+     "full_scene": false,
+     "name": "s14",
+     "scene": 14,
+     "to": 12.166667
+    }
+   ],
+   "seconds": 52.566667
+  },
+  {
+   "frames": 1577,
+   "id": "chunk-15",
+   "output": "chunk-15.mp4",
+   "parts": [
+    {
+     "frames": 56,
+     "from": 12.166667,
+     "full_scene": false,
+     "name": "s14",
+     "scene": 14,
+     "to": 14.02
+    },
+    {
+     "frames": 1060,
+     "from": 0.0,
+     "full_scene": true,
+     "name": "s15",
+     "scene": 15,
+     "to": 35.32
+    },
+    {
+     "frames": 461,
+     "from": 0.0,
+     "full_scene": false,
+     "name": "s16",
+     "scene": 16,
+     "to": 15.366667
+    }
+   ],
+   "seconds": 52.566667
+  },
+  {
+   "frames": 1577,
+   "id": "chunk-16",
+   "output": "chunk-16.mp4",
+   "parts": [
+    {
+     "frames": 1065,
+     "from": 15.366667,
+     "full_scene": false,
+     "name": "s16",
+     "scene": 16,
+     "to": 50.86
+    },
+    {
+     "frames": 512,
+     "from": 0.0,
+     "full_scene": false,
+     "name": "s17",
+     "scene": 17,
+     "to": 17.066667
+    }
+   ],
+   "seconds": 52.566667
+  },
+  {
+   "frames": 1576,
+   "id": "chunk-17",
+   "output": "chunk-17.mp4",
+   "parts": [
+    {
+     "frames": 1138,
+     "from": 17.066667,
+     "full_scene": false,
+     "name": "s17",
+     "scene": 17,
+     "to": 55.0
+    },
+    {
+     "frames": 438,
+     "from": 0.0,
+     "full_scene": false,
+     "name": "s18",
+     "scene": 18,
+     "to": 14.6
+    }
+   ],
+   "seconds": 52.533333
+  },
+  {
+   "frames": 1577,
+   "id": "chunk-18",
+   "output": "chunk-18.mp4",
+   "parts": [
+    {
+     "frames": 568,
+     "from": 14.6,
+     "full_scene": false,
+     "name": "s18",
+     "scene": 18,
+     "to": 33.52
+    },
+    {
+     "frames": 1009,
+     "from": 0.0,
+     "full_scene": false,
+     "name": "s19",
+     "scene": 19,
+     "to": 33.633333
+    }
+   ],
+   "seconds": 52.566667
+  },
+  {
+   "frames": 1577,
+   "id": "chunk-19",
+   "output": "chunk-19.mp4",
+   "parts": [
+    {
+     "frames": 1577,
+     "from": 33.633333,
+     "full_scene": false,
+     "name": "s19",
+     "scene": 19,
+     "to": 86.2
+    }
+   ],
+   "seconds": 52.566667
+  },
+  {
+   "frames": 1577,
+   "id": "chunk-20",
+   "output": "chunk-20.mp4",
+   "parts": [
+    {
+     "frames": 39,
+     "from": 86.2,
+     "full_scene": false,
+     "name": "s19",
+     "scene": 19,
+     "to": 87.49
+    },
+    {
+     "frames": 1538,
+     "from": 0.0,
+     "full_scene": true,
+     "name": "s20",
+     "scene": 20,
+     "to": 51.272
+    }
+   ],
+   "seconds": 52.566667
+  }
+ ],
+ "episode": "ep03",
+ "fps": 30,
+ "scenes": [
+  {
+   "duration": 65.12,
+   "frames": 1954,
+   "name": "s01",
+   "scene": 1
+  },
+  {
+   "duration": 77.34,
+   "frames": 2320,
+   "name": "s02",
+   "scene": 2
+  },
+  {
+   "duration": 50.18,
+   "frames": 1505,
+   "name": "s03",
+   "scene": 3
+  },
+  {
+   "duration": 61.5,
+   "frames": 1845,
+   "name": "s04",
+   "scene": 4
+  },
+  {
+   "duration": 50.02,
+   "frames": 1501,
+   "name": "s05",
+   "scene": 5
+  },
+  {
+   "duration": 52.89,
+   "frames": 1587,
+   "name": "s06",
+   "scene": 6
+  },
+  {
+   "duration": 30.36,
+   "frames": 911,
+   "name": "s07",
+   "scene": 7
+  },
+  {
+   "duration": 52.48,
+   "frames": 1574,
+   "name": "s08",
+   "scene": 8
+  },
+  {
+   "duration": 61.25,
+   "frames": 1838,
+   "name": "s09",
+   "scene": 9
+  },
+  {
+   "duration": 24.62,
+   "frames": 739,
+   "name": "s10",
+   "scene": 10
+  },
+  {
+   "duration": 33.54,
+   "frames": 1006,
+   "name": "s11",
+   "scene": 11
+  },
+  {
+   "duration": 96.1,
+   "frames": 2883,
+   "name": "s12",
+   "scene": 12
+  },
+  {
+   "duration": 68.26,
+   "frames": 2048,
+   "name": "s13",
+   "scene": 13
+  },
+  {
+   "duration": 14.02,
+   "frames": 421,
+   "name": "s14",
+   "scene": 14
+  },
+  {
+   "duration": 35.32,
+   "frames": 1060,
+   "name": "s15",
+   "scene": 15
+  },
+  {
+   "duration": 50.86,
+   "frames": 1526,
+   "name": "s16",
+   "scene": 16
+  },
+  {
+   "duration": 55.0,
+   "frames": 1650,
+   "name": "s17",
+   "scene": 17
+  },
+  {
+   "duration": 33.52,
+   "frames": 1006,
+   "name": "s18",
+   "scene": 18
+  },
+  {
+   "duration": 87.49,
+   "frames": 2625,
+   "name": "s19",
+   "scene": 19
+  },
+  {
+   "duration": 51.272,
+   "frames": 1538,
+   "name": "s20",
+   "scene": 20
+  }
+ ],
+ "total_frames": 31537,
+ "total_seconds": 1051.233333,
+ "workers": 20
+}

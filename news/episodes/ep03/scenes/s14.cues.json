@@ -1,0 +1,25 @@
+{
+ "cues": [
+  {
+   "at": 0.2,
+   "file": "whooshes/whoosh-slow-medium.wav",
+   "vol": 0.4
+  },
+  {
+   "at": 6.94,
+   "file": "pops/pop-medium-in.wav",
+   "vol": 0.25
+  },
+  {
+   "at": 12.4,
+   "file": "whooshes/whoosh-fast-medium.wav",
+   "vol": 0.3
+  }
+ ],
+ "duration": 14.02,
+ "voice": {
+  "file": "../input/voice-ep03-tight.wav",
+  "from": 724.06,
+  "vol": 1
+ }
+}

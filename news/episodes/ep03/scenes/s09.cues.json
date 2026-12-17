@@ -1,0 +1,72 @@
+{
+ "cues": [
+  {
+   "at": 0.2,
+   "file": "whooshes/whoosh-slow-medium.wav",
+   "vol": 0.4
+  },
+  {
+   "at": 11.04,
+   "auto": "move:t1",
+   "file": "military/ship-horn.wav",
+   "vol": 0.35
+  },
+  {
+   "at": 13.3,
+   "auto": "move:t2",
+   "file": "military/ship-horn.wav",
+   "vol": 0.35
+  },
+  {
+   "at": 13.62,
+   "auto": "hit:t1",
+   "file": "impacts/impact-heavy-hard.wav",
+   "vol": 0.6
+  },
+  {
+   "at": 13.62,
+   "auto": "boom:t1",
+   "file": "booms-and-bass/boom-hit-strong.wav",
+   "vol": 0.45
+  },
+  {
+   "at": 20.04,
+   "auto": "move:t3",
+   "file": "military/ship-horn.wav",
+   "vol": 0.35
+  },
+  {
+   "at": 24.38,
+   "auto": "hit:t3",
+   "file": "impacts/impact-heavy-hard.wav",
+   "vol": 0.6
+  },
+  {
+   "at": 24.38,
+   "auto": "boom:t3",
+   "file": "booms-and-bass/boom-hit-strong.wav",
+   "vol": 0.45
+  },
+  {
+   "at": 30.02,
+   "file": "digital/digital-blip-clear.wav",
+   "vol": 0.22
+  },
+  {
+   "at": 40.56,
+   "file": "cinematic-hits/cinematic-drum-big.wav",
+   "vol": 0.3
+  },
+  {
+   "at": 57.33,
+   "file": "interface/click-tap-medium.wav",
+   "vol": 0.22
+  }
+ ],
+ "duration": 61.25,
+ "voice": {
+  "file": "../input/voice-ep03-tight.wav",
+  "from": 440.29,
+  "vol": 1
+ }
+}

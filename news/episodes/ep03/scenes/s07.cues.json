@@ -1,0 +1,36 @@
+{
+ "cues": [
+  {
+   "at": 0.2,
+   "file": "whooshes/whoosh-slow-medium.wav",
+   "vol": 0.4
+  },
+  {
+   "at": 6.98,
+   "file": "digital/digital-blip-clear.wav",
+   "vol": 0.25
+  },
+  {
+   "at": 22.1,
+   "file": "booms-and-bass/bass-rumble-medium.wav",
+   "vol": 0.4
+  },
+  {
+   "at": 22.1,
+   "auto": "move:tank",
+   "file": "military/tank-tracks.wav",
+   "vol": 0.35
+  },
+  {
+   "at": 28,
+   "file": "interface/click-tap-medium.wav",
+   "vol": 0.22
+  }
+ ],
+ "duration": 30.36,
+ "voice": {
+  "file": "../input/voice-ep03-tight.wav",
+  "from": 357.45,
+  "vol": 1
+ }
+}
