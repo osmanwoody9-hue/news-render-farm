@@ -64,6 +64,8 @@ const ffmpegBin = () => { const p = path.join(ROOT, '2D/tools/portable/ffmpeg/bi
   page.on('pageerror', e => console.log('[pageerror]', e.message));
   await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: 'load' });
   await page.evaluate(() => window.ready);
+  await page.addScriptTag({ url: '/units/units.js' });   // وحدات جنرالز (rules.js بيستخدم UNITS) — ١٧ ديسمبر
+  await page.evaluate(async () => { if (window.UNITS && UNITS.load) await UNITS.load(); });
   await page.addScriptTag({ url: '/rules.js' });   // أدوات القواعد (CAM / strikes / cards) — ١٧ ديسمبر ٢٠٢٦
   await page.addScriptTag({ url: `/scene/${path.basename(sceneFile)}` });
   await page.evaluate(async () => { if (window.SCENE.init) await window.SCENE.init(); });
