@@ -1,37 +1,43 @@
 {
  "cues": [
   {
-   "at": 7.06,
+   "at": 8.14,
    "auto": "move:hrm1",
    "file": "military/speedboat.wav",
    "vol": 0.35
   },
   {
-   "at": 11.8,
+   "at": 13.34,
    "auto": "move:hth1",
    "file": "military/missile-launch.wav",
    "vol": 0.35
   },
   {
-   "at": 12.34,
+   "at": 14.3,
    "auto": "move:hth2",
-   "file": "military/cruise-missile.wav",
+   "file": "military/drone-buzz.wav",
    "vol": 0.35
   },
   {
-   "at": 14.4,
+   "at": 15.14,
    "auto": "hit:hth1",
    "file": "military/intercept-blast.wav",
    "vol": 0.4
   },
   {
-   "at": 24.5,
+   "at": 16.1,
+   "auto": "hit:hth2",
+   "file": "military/intercept-blast.wav",
+   "vol": 0.4
+  },
+  {
+   "at": 24.9,
    "auto": "move:isr1",
    "file": "military/jet-flyby.wav",
    "vol": 0.35
   },
   {
-   "at": 25.12,
+   "at": 25.52,
    "auto": "move:isr2",
    "file": "military/jet-flyby.wav",
    "vol": 0.35
@@ -49,7 +55,25 @@
    "vol": 0.45
   },
   {
-   "at": 41.84,
+   "at": 27.32,
+   "auto": "hit:isr2",
+   "file": "impacts/impact-heavy-hard.wav",
+   "vol": 0.6
+  },
+  {
+   "at": 27.32,
+   "auto": "boom:isr2",
+   "file": "booms-and-bass/boom-hit-strong.wav",
+   "vol": 0.45
+  },
+  {
+   "at": 34.84,
+   "auto": "move:hrm_voice",
+   "file": "military/speedboat.wav",
+   "vol": 0.35
+  },
+  {
+   "at": 42.04,
    "auto": "move:hrm2",
    "file": "military/speedboat.wav",
    "vol": 0.35

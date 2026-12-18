@@ -48,6 +48,8 @@
       const same = Math.hypot(a.at[0] - h.at[0], a.at[1] - h.at[1]) < 1e-6;
       keys.push(K(t0, a));
       if (same) { keys.push(K(t1, h, { ease: E.inOut })); continue; }   // تقريب أو تبعيد على نفس المكان
+      // لو المكان الجديد لقطة أوسع بيبيّن المكانين: حركة واحدة ناعمة (زوم أوت مع تحريك)، من غير «إن» صغير ملوش لازمة في الآخر
+      if (h.z <= a.z - 0.5 && fitZoom(a.at, h.at) >= h.z - 0.3) { keys.push(K(t1, h, { ease: E.inOut })); continue; }
       const zw = Math.min(a.z, h.z, fitZoom(a.at, h.at)) - 0.25;
       keys.push(Object.assign(K(t0 + d * 0.3, a), { z: zw, ease: E.inOut }));   // أوت فوق القديم
       keys.push(Object.assign(K(t0 + d * 0.7, h), { z: zw, ease: E.inOut }));   // حركة على زوم واسع
@@ -55,7 +57,7 @@
     }
     const last = holds[holds.length - 1];
     keys.push(K(Math.max(last.to, last.from + 0.01), last));
-    const f = camPath(keys); f._rules = true; return f;
+    const f = camPath(keys); f._rules = true; f._holds = holds; return f;
   }
 
   // ---------- أصوات الوحدات ----------
@@ -118,13 +120,34 @@
       if (!COLS[c.side]) throw new Error(`card «${c.text || c.name}»: side لازم L أو R`);
       if (c.to <= c.from) throw new Error(`card «${c.text || c.name}»: to لازم أكبر من from`);
     });
-    for (const side of ['L', 'R']) {
-      const s = out.filter(c => c.side === side).sort((a, b) => a.from - b.from);
-      for (let i = 0; i < s.length - 1; i++) s[i].to = Math.min(s[i].to, s[i + 1].from - 0.2 - 0.35);   // ٠٫٣٥ = مدة الخروج
+    // كارت واحد في كل جنب، ما عدا الختم على صف تاني: ده ملحق بكارت الادعاء اللي فوقه «ما اتأكدش»
+    // (درس ١٨ ديسمبر: القص بالجنب بس كان بيمسح كارت الادعاء ويسيب الختم لوحده).
+    const companion = (a, b) => (a.kind === 'stamp') !== (b.kind === 'stamp') && (a.row || 0) !== (b.row || 0);
+    const clash = (a, b) => a.side === b.side && !companion(a, b);
+    const sorted = out.slice().sort((a, b) => a.from - b.from);
+    for (let i = 0; i < sorted.length; i++) {
+      for (let j = i + 1; j < sorted.length; j++) {
+        const a = sorted[i], b = sorted[j];
+        if (b.from >= a.to + 0.35) break;
+        if (clash(a, b)) { a.to = Math.min(a.to, b.from - 0.2 - 0.35); break; }   // ٠٫٣٥ = مدة الخروج
+      }
     }
     return out;
   }
+  // دايرة فسفوري ثابتة على المنطقة اللي بنتكلم عنها، طول ما الكاميرا ثابتة عليها (طلب صاحب المشروع ١٨ ديسمبر: عشان المشاهد يربط الكلام بالمكان).
+  // بتشتغل لوحدها مع كل hold زومه 7 أو أكتر. المكان = hold.focus لو موجود، غير كده hold.at. و hold.focus:false بيلغيها.
+  function drawFocus(t) {
+    const cam = G.SCENE && G.SCENE.camera; const hs = cam && cam._holds; if (!hs || typeof pulse !== 'function') return;
+    for (const h of hs) {
+      if (h.focus === false || h.cut) continue;
+      if (h.z < 7 && !h.focus) continue;
+      if (t < h.from || t > h.to) continue;
+      const o = sg(t, h.from, h.from + 0.4) * (1 - sg(t, h.to - 0.3, h.to));
+      if (o > 0.05) pulse(h.focus || h.at, t, { r: 24, rings: 2 });
+    }
+  }
   function drawCards(t, list) {
+    drawFocus(t);
     list = list || (G.SCENE && G.SCENE.cards) || [];
     const win = list._win || (list._win = cardWindows(list));
     for (const c of win) {

@@ -1,22 +1,10 @@
 {
  "cues": [
   {
-   "at": 13.9,
-   "auto": "move:drone1",
+   "at": 14.68,
+   "auto": "move:drone_eth",
    "file": "military/drone-buzz.wav",
    "vol": 0.35
-  },
-  {
-   "at": 16.1,
-   "auto": "hit:drone1",
-   "file": "impacts/impact-heavy-hard.wav",
-   "vol": 0.6
-  },
-  {
-   "at": 16.1,
-   "auto": "boom:drone1",
-   "file": "booms-and-bass/boom-hit-strong.wav",
-   "vol": 0.45
   }
  ],
  "duration": 33.52

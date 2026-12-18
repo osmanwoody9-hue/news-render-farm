@@ -16,19 +16,19 @@
    "vol": 0.35
   },
   {
-   "at": 15.05,
+   "at": 15.91,
    "auto": "move:hermonShell",
    "file": "military/artillery-fire.wav",
    "vol": 0.35
   },
   {
-   "at": 16.55,
+   "at": 17.41,
    "auto": "hit:hermonShell",
    "file": "impacts/impact-heavy-hard.wav",
    "vol": 0.6
   },
   {
-   "at": 16.55,
+   "at": 17.41,
    "auto": "boom:hermonShell",
    "file": "booms-and-bass/boom-hit-strong.wav",
    "vol": 0.45
@@ -44,13 +44,13 @@
    "vol": 0.35
   },
   {
-   "at": 22.32,
+   "at": 23.06,
    "auto": "move:riyadh1",
    "file": "military/cruise-missile.wav",
    "vol": 0.35
   },
   {
-   "at": 23.06,
+   "at": 23.54,
    "auto": "move:riyadh2",
    "file": "military/drone-buzz.wav",
    "vol": 0.35
@@ -62,16 +62,22 @@
    "vol": 0.35
   },
   {
-   "at": 23.92,
+   "at": 24.66,
    "auto": "hit:riyadh1",
    "file": "impacts/impact-heavy-hard.wav",
    "vol": 0.6
   },
   {
-   "at": 23.92,
+   "at": 24.66,
    "auto": "boom:riyadh1",
    "file": "booms-and-bass/boom-hit-strong.wav",
    "vol": 0.45
+  },
+  {
+   "at": 24.89,
+   "auto": "move:saudiAirDef",
+   "file": "military/intercept-launch.wav",
+   "vol": 0.35
   },
   {
    "at": 24.96,

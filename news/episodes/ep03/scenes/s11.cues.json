@@ -11,6 +11,24 @@
    "vol": 0.25
   },
   {
+   "at": 10.5,
+   "auto": "move:b1",
+   "file": "military/footsteps.wav",
+   "vol": 0.35
+  },
+  {
+   "at": 10.7,
+   "auto": "move:b2",
+   "file": "military/footsteps.wav",
+   "vol": 0.35
+  },
+  {
+   "at": 10.9,
+   "auto": "move:b3",
+   "file": "military/footsteps.wav",
+   "vol": 0.35
+  },
+  {
    "at": 18.74,
    "file": "time/time-alarm.wav",
    "vol": 0.2

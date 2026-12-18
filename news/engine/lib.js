@@ -180,18 +180,27 @@ function glowStroke(fn, color, width, glow = 14, alpha = 1) {
   ctx.beginPath(); fn(); ctx.stroke(); ctx.restore();
 }
 // دايرة نابضة على مكان
-function pulse(ll, t, { color = '#ff2d2d', r = 26, period = 1.6, alpha = 1, rings = 2 } = {}) {
+// طلب صاحب المشروع (١٨ ديسمبر): أماكن الضرب دواير بلون فسفوري واضح طول الحلقة، مش باهتة.
+// عشان كده اللون ثابت فسفوري، والشفافية ماتقلش عن 0.95، ونص القطر مايقلش عن 18 بكسل، أيا كان اللي المشهد باعته.
+const PULSE_NEON = '#ccff00';
+function pulse(ll, t, o = {}, ...rest) {
+  if (typeof ll === 'string') { ll = t; t = o; o = (typeof rest[2] === 'object' && rest[2]) || {}; }   // شكل قديم: pulse(id, ll, t, tin, tout, opts)
+  if (!Array.isArray(ll) || typeof t !== 'number') return;
+  let { r = 26, period = 1.6, rings = 2 } = o || {};
+  const color = PULSE_NEON, alpha = 1; r = Math.max(18, r); rings = Math.max(2, rings);
   const [x, y] = P(ll);
   ctx.save(); ctx.globalAlpha = alpha;
   for (let i = 0; i < rings; i++) {
     const k = ((t / period) + i / rings) % 1;
-    ctx.strokeStyle = color; ctx.lineWidth = 3 * (1 - k) + .5; ctx.globalAlpha = alpha * (1 - k) * .9;
+    ctx.strokeStyle = color; ctx.lineWidth = 4.5 * (1 - k) + 1.5; ctx.globalAlpha = Math.max(0.35, (1 - k)) * 0.95; ctx.shadowColor = color; ctx.shadowBlur = 14;
     ctx.beginPath(); ctx.arc(x, y, r + k * r * 2.2, 0, 7); ctx.stroke();
   }
   ctx.globalAlpha = alpha;
-  ctx.shadowColor = color; ctx.shadowBlur = 18; ctx.strokeStyle = color; ctx.lineWidth = 4;
+  ctx.shadowColor = 'rgba(0,0,0,.85)'; ctx.shadowBlur = 6; ctx.strokeStyle = 'rgba(0,0,0,.7)'; ctx.lineWidth = 8;
+  ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.stroke();   // حدود غامقة عشان الدايرة تبان على أي خلفية
+  ctx.shadowColor = color; ctx.shadowBlur = 24; ctx.strokeStyle = color; ctx.lineWidth = 5;
   ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.stroke();
-  ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x, y, 6, 0, 7); ctx.fill();
+  ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x, y, 7, 0, 7); ctx.fill();
   ctx.restore();
 }
 // سهم بيترسم لوحده على مسار دائرة عظمى مع ارتفاع

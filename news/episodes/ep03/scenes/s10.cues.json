@@ -35,9 +35,27 @@
    "vol": 0.45
   },
   {
+   "at": 7.88,
+   "auto": "move:a1",
+   "file": "military/artillery-fire.wav",
+   "vol": 0.35
+  },
+  {
    "at": 8.88,
    "file": "whooshes/whoosh-fast-hard.wav",
    "vol": 0.38
+  },
+  {
+   "at": 8.88,
+   "auto": "hit:a1",
+   "file": "impacts/impact-heavy-hard.wav",
+   "vol": 0.6
+  },
+  {
+   "at": 8.88,
+   "auto": "boom:a1",
+   "file": "booms-and-bass/boom-hit-strong.wav",
+   "vol": 0.45
   },
   {
    "at": 8.88,
@@ -46,7 +64,7 @@
    "vol": 0.35
   },
   {
-   "at": 9.4,
+   "at": 10.22,
    "auto": "move:m2",
    "file": "military/missile-launch.wav",
    "vol": 0.35

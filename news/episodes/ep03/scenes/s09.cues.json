@@ -12,12 +12,6 @@
    "vol": 0.35
   },
   {
-   "at": 13.3,
-   "auto": "move:t2",
-   "file": "military/ship-horn.wav",
-   "vol": 0.35
-  },
-  {
    "at": 13.62,
    "auto": "hit:t1",
    "file": "impacts/impact-heavy-hard.wav",
@@ -30,7 +24,25 @@
    "vol": 0.45
   },
   {
-   "at": 20.04,
+   "at": 15,
+   "auto": "move:t2",
+   "file": "military/ship-horn.wav",
+   "vol": 0.35
+  },
+  {
+   "at": 17.8,
+   "auto": "hit:t2",
+   "file": "impacts/impact-heavy-hard.wav",
+   "vol": 0.6
+  },
+  {
+   "at": 17.8,
+   "auto": "boom:t2",
+   "file": "booms-and-bass/boom-hit-strong.wav",
+   "vol": 0.45
+  },
+  {
+   "at": 21.18,
    "auto": "move:t3",
    "file": "military/ship-horn.wav",
    "vol": 0.35
@@ -56,6 +68,24 @@
    "at": 40.56,
    "file": "cinematic-hits/cinematic-drum-big.wav",
    "vol": 0.3
+  },
+  {
+   "at": 47.61,
+   "auto": "move:b1",
+   "file": "military/speedboat.wav",
+   "vol": 0.35
+  },
+  {
+   "at": 47.8,
+   "auto": "move:b2",
+   "file": "military/speedboat.wav",
+   "vol": 0.35
+  },
+  {
+   "at": 48.4,
+   "auto": "move:b3",
+   "file": "military/speedboat.wav",
+   "vol": 0.35
   },
   {
    "at": 57.33,

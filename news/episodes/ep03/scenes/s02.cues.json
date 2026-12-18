@@ -6,7 +6,7 @@
    "vol": 0.45
   },
   {
-   "at": 7.14,
+   "at": 7.04,
    "auto": "move:mawasi",
    "file": "military/jet-flyby.wav",
    "vol": 0.35
@@ -29,15 +29,15 @@
    "vol": 0.45
   },
   {
-   "at": 24.3,
-   "file": "time/time-alarm.wav",
-   "vol": 0.18
-  },
-  {
-   "at": 24.3,
+   "at": 17.56,
    "auto": "move:ambu",
    "file": "military/ambulance-siren.wav",
    "vol": 0.35
+  },
+  {
+   "at": 24.3,
+   "file": "time/time-alarm.wav",
+   "vol": 0.18
   },
   {
    "at": 29.18,

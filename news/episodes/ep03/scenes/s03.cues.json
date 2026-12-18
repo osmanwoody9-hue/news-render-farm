@@ -6,29 +6,45 @@
    "vol": 0.4
   },
   {
-   "at": 5.5,
-   "auto": "move:gazaDrone",
+   "at": 5.2,
+   "auto": "move:drone1",
    "file": "military/drone-buzz.wav",
    "vol": 0.35
   },
   {
-   "at": 6.2,
-   "file": "impacts/impact-light-firm.wav",
+   "at": 5.8,
+   "auto": "move:drone2",
+   "file": "military/drone-buzz.wav",
    "vol": 0.35
   },
   {
-   "at": 8.2,
-   "file": "impacts/impact-light-firm.wav",
+   "at": 7,
+   "auto": "move:drone3",
+   "file": "military/drone-buzz.wav",
+   "vol": 0.35
+  },
+  {
+   "at": 8.6,
+   "auto": "move:drone4",
+   "file": "military/drone-buzz.wav",
    "vol": 0.35
   },
   {
    "at": 9.8,
-   "file": "impacts/impact-light-firm.wav",
+   "auto": "move:drone5",
+   "file": "military/drone-buzz.wav",
    "vol": 0.35
   },
   {
-   "at": 12.4,
-   "file": "impacts/impact-light-firm.wav",
+   "at": 11.4,
+   "auto": "move:drone6",
+   "file": "military/drone-buzz.wav",
+   "vol": 0.35
+  },
+  {
+   "at": 12,
+   "auto": "move:drone7",
+   "file": "military/drone-buzz.wav",
    "vol": 0.35
   },
   {

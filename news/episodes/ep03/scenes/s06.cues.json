@@ -12,15 +12,15 @@
    "vol": 0.35
   },
   {
-   "at": 6.8,
-   "file": "whooshes/whoosh-fast-medium.wav",
-   "vol": 0.4
-  },
-  {
-   "at": 6.8,
+   "at": 6.76,
    "auto": "move:shell",
    "file": "military/missile-launch.wav",
    "vol": 0.35
+  },
+  {
+   "at": 6.8,
+   "file": "whooshes/whoosh-fast-medium.wav",
+   "vol": 0.4
   },
   {
    "at": 7.48,
@@ -35,6 +35,12 @@
    "vol": 0.45
   },
   {
+   "at": 9.9,
+   "auto": "move:unpos",
+   "file": "military/truck.wav",
+   "vol": 0.35
+  },
+  {
    "at": 22.5,
    "file": "digital/digital-scan-subtle.wav",
    "vol": 0.25
@@ -45,7 +51,7 @@
    "vol": 0.22
   },
   {
-   "at": 42.8,
+   "at": 37.8,
    "auto": "move:patrol",
    "file": "military/tank-tracks.wav",
    "vol": 0.35

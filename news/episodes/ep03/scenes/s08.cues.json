@@ -6,37 +6,103 @@
    "vol": 0.4
   },
   {
+   "at": 4.7,
+   "auto": "move:ad12",
+   "file": "military/intercept-launch.wav",
+   "vol": 0.35
+  },
+  {
+   "at": 7.34,
+   "auto": "move:bm12a",
+   "file": "military/missile-launch.wav",
+   "vol": 0.35
+  },
+  {
    "at": 7.54,
    "file": "whooshes/whoosh-fast-medium.wav",
    "vol": 0.4
   },
   {
-   "at": 7.54,
-   "auto": "move:cm1",
-   "file": "military/cruise-missile.wav",
-   "vol": 0.35
-  },
-  {
-   "at": 7.8,
-   "auto": "move:cm2",
-   "file": "military/cruise-missile.wav",
+   "at": 8.2,
+   "auto": "move:bm12b",
+   "file": "military/missile-launch.wav",
    "vol": 0.35
   },
   {
    "at": 8.6,
-   "auto": "move:ad",
-   "file": "military/intercept-launch.wav",
+   "auto": "move:dr12a",
+   "file": "military/drone-buzz.wav",
    "vol": 0.35
   },
   {
    "at": 9.54,
-   "auto": "hit:cm1",
+   "auto": "hit:bm12a",
    "file": "military/intercept-blast.wav",
    "vol": 0.4
   },
   {
-   "at": 9.88,
-   "auto": "move:dr1",
+   "at": 9.6,
+   "auto": "move:dr12b",
+   "file": "military/drone-buzz.wav",
+   "vol": 0.35
+  },
+  {
+   "at": 10.2,
+   "auto": "hit:bm12b",
+   "file": "military/intercept-blast.wav",
+   "vol": 0.4
+  },
+  {
+   "at": 11,
+   "auto": "hit:dr12a",
+   "file": "military/intercept-blast.wav",
+   "vol": 0.4
+  },
+  {
+   "at": 11.38,
+   "auto": "move:dr14",
+   "file": "military/drone-buzz.wav",
+   "vol": 0.35
+  },
+  {
+   "at": 11.8,
+   "auto": "hit:dr12b",
+   "file": "military/intercept-blast.wav",
+   "vol": 0.4
+  },
+  {
+   "at": 13.98,
+   "auto": "hit:dr14",
+   "file": "military/intercept-blast.wav",
+   "vol": 0.4
+  },
+  {
+   "at": 15.4,
+   "auto": "move:bm15",
+   "file": "military/missile-launch.wav",
+   "vol": 0.35
+  },
+  {
+   "at": 15.6,
+   "auto": "move:dr15a",
+   "file": "military/drone-buzz.wav",
+   "vol": 0.35
+  },
+  {
+   "at": 15.9,
+   "auto": "move:dr15b",
+   "file": "military/drone-buzz.wav",
+   "vol": 0.35
+  },
+  {
+   "at": 16.2,
+   "auto": "move:dr15c",
+   "file": "military/drone-buzz.wav",
+   "vol": 0.35
+  },
+  {
+   "at": 16.4,
+   "auto": "move:dr15d",
    "file": "military/drone-buzz.wav",
    "vol": 0.35
   },
@@ -46,9 +112,63 @@
    "vol": 0.3
   },
   {
-   "at": 16.7,
-   "auto": "move:bm",
-   "file": "military/missile-launch.wav",
+   "at": 16.9,
+   "auto": "move:dr15e",
+   "file": "military/drone-buzz.wav",
+   "vol": 0.35
+  },
+  {
+   "at": 17.2,
+   "auto": "move:dr15f",
+   "file": "military/drone-buzz.wav",
+   "vol": 0.35
+  },
+  {
+   "at": 17.8,
+   "auto": "hit:bm15",
+   "file": "military/intercept-blast.wav",
+   "vol": 0.4
+  },
+  {
+   "at": 18.4,
+   "auto": "hit:dr15a",
+   "file": "military/intercept-blast.wav",
+   "vol": 0.4
+  },
+  {
+   "at": 18.7,
+   "auto": "hit:dr15b",
+   "file": "military/intercept-blast.wav",
+   "vol": 0.4
+  },
+  {
+   "at": 19,
+   "auto": "hit:dr15c",
+   "file": "military/intercept-blast.wav",
+   "vol": 0.4
+  },
+  {
+   "at": 19.2,
+   "auto": "hit:dr15d",
+   "file": "military/intercept-blast.wav",
+   "vol": 0.4
+  },
+  {
+   "at": 19.5,
+   "auto": "hit:dr15e",
+   "file": "military/intercept-blast.wav",
+   "vol": 0.4
+  },
+  {
+   "at": 19.8,
+   "auto": "hit:dr15f",
+   "file": "military/intercept-blast.wav",
+   "vol": 0.4
+  },
+  {
+   "at": 20.2,
+   "auto": "move:cm16",
+   "file": "military/cruise-missile.wav",
    "vol": 0.35
   },
   {
@@ -57,32 +177,20 @@
    "vol": 0.3
   },
   {
-   "at": 21.2,
-   "auto": "move:cm3",
-   "file": "military/cruise-missile.wav",
-   "vol": 0.35
+   "at": 23,
+   "auto": "hit:cm16",
+   "file": "military/intercept-blast.wav",
+   "vol": 0.4
   },
   {
-   "at": 32.54,
-   "auto": "move:dr2",
+   "at": 31.6,
+   "auto": "move:drJ",
    "file": "military/drone-buzz.wav",
    "vol": 0.35
   },
   {
-   "at": 34.82,
-   "auto": "hit:dr2",
-   "file": "impacts/impact-heavy-hard.wav",
-   "vol": 0.6
-  },
-  {
-   "at": 34.82,
-   "auto": "boom:dr2",
-   "file": "booms-and-bass/boom-hit-strong.wav",
-   "vol": 0.45
-  },
-  {
-   "at": 36.18,
-   "auto": "move:cm4",
+   "at": 34.3,
+   "auto": "move:cmS",
    "file": "military/cruise-missile.wav",
    "vol": 0.35
   },
